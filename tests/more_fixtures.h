@@ -91,12 +91,58 @@ inline Patch vocoderStarter()
     return p;
 }
 
+// VocoderSuperb.pch (3.0, poly area): the voice from Input R (fed from host left, spec B2)
+// through FilterB 34, EqMid (70, gain 64, bandwidth 52, in 106) and Amplifier 107 to the
+// Vocoder; SpectralOsc (shape 127, partials 1, KBT on) as the carrier; Vocoder identity,
+// Level 100, emphasis off; Compressor (0/127/20/55/40/23), ADSR (Lin 26/77/127/70, keyboard),
+// FilterC 78 (res 0, GC off) with HP 67 / BP 127 / LP 108 mixed; StereoChorus bypassed (no
+// O9); 2Output 127. An EnvFollower on the Amplifier has no output cable. Header bend 2;
+// start keys 55, 50, 59, 48.
+inline Patch vocoderSuperb()
+{
+    Patch p;
+    p.midiBendRange = 2;
+    p.midiStartKey[0] = 55;
+    p.midiStartKey[1] = 50;
+    p.midiStartKey[2] = 59;
+    p.midiStartKey[3] = 48;
+    p.vfType = pv::vfFilterB;
+    p.vfFreqB = 34;
+    p.eqOn = 1;
+    p.eqFreq = 70;
+    p.eqGain = 64;
+    p.eqBw = 52;
+    p.eqInLevel = 106;
+    p.vgGain = GainStage {}.add (lawAmp, 107);
+    p.vgPosition = 1;
+    p.osc1 = OscParams { .type = pv::oscSpectral, .coarse = 64, .fine = 64, .kbt = 1, .shape = 127, .partials = 1 };
+    p.vcaOn = 0;
+    p.vocLevel = 100;
+    p.vocEmphasis = 0;
+    p.compOut = CompParams { .on = 1, .attack = 0, .release = 127, .threshold = 20, .ratio = 55, .refLevel = 40,
+                             .limiter = 23 };
+    p.compOutPosition = 1;
+    p.postOn = 1;
+    p.postPosition = pv::postBeforeDry;
+    p.post = EnvParams { .shape = 1, .attack = 26, .decay = 77, .sustain = 127, .release = 70 };
+    p.ofcOn = 1;
+    p.ofcFreq = 78;
+    p.ofcRes = 0;
+    p.ofcGc = 0;
+    p.ofcLevelHp = 67;
+    p.ofcLevelBp = 127;
+    p.ofcLevelLp = 108;
+    p.outLevel = 127;
+    return p;
+}
+
 using MoreFixtureFn = Patch (*)();
 
 inline MoreFixtureFn moreFixtureForPreset (std::string_view id)
 {
     if (id == "try-manhattantrans") return manhattanTrans;
     if (id == "try-vocoderstarter") return vocoderStarter;
+    if (id == "try-vocodersuperb") return vocoderSuperb;
     return nullptr;
 }
 
@@ -104,6 +150,7 @@ inline MoreFixtureFn moreFixtureForCase (std::string_view caseName)
 {
     if (caseName == "preset_try_manhattantrans") return manhattanTrans;
     if (caseName == "preset_try_vocoderstarter") return vocoderStarter;
+    if (caseName == "preset_try_vocodersuperb") return vocoderSuperb;
     return nullptr;
 }
 } // namespace syd::fixtures

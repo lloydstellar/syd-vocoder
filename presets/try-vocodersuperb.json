@@ -1,0 +1,286 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-vocodersuperb",
+ "name": "Try: VocoderSuperb",
+ "credit": "Klaus Haaning",
+ "source": {
+  "file": "VocoderSuperb.pch",
+  "format": "3.0",
+  "patchName": "VocoderSuperb",
+  "url": "https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder02/VocoderSuperb.pch"
+ },
+ "notes": "Source: https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder02/VocoderSuperb.pch. The design that Vocoder02 extends: highpass, EQ and gain on the voice, a SpectralOsc carrier, a compressor, an envelope and a filter after the vocoder. The patch has its chorus bypassed, so the preset has no chorus. Copyright 1999, Klaus Haaning\nwww.amp-studio.dk\n\nA basic vocoder patch (perhaps with a touch of Yellow Magic Orchestra...)\nThe settings of Eq, compressor and audio VCA should be adjusted with the input\nsignal to get the best results.\n\n(It is the question of this in guinine work WB)",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 4,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0,
+    "midi.startKey1": 55,
+    "midi.startKey2": 50,
+    "midi.startKey3": 59,
+    "midi.startKey4": 48
+   }
+  },
+  {
+   "block": "B4",
+   "modules": [
+    "FilterB1 (FilterB, type 87)"
+   ],
+   "fields": {
+    "vf.type": 1,
+    "vf.freqB": 34
+   }
+  },
+  {
+   "block": "B5",
+   "modules": [
+    "EqMid1 (EqMid, type 103)"
+   ],
+   "fields": {
+    "eq.on": 1,
+    "eq.freq": 70,
+    "eq.gain": 64,
+    "eq.bw": 52,
+    "eq.inLevel": 106
+   }
+  },
+  {
+   "block": "B3 after B5",
+   "modules": [
+    "Audio VCA (Amplifier, type 81)"
+   ],
+   "fields": {
+    "vg.gain": "amp:107",
+    "vg.position": 1
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "SpectralOsc1 (SpectralOsc, type 107)"
+   ],
+   "fields": {
+    "osc1.type": 4,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.shape": 127,
+    "osc1.partials": 1,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 100,
+    "voc.emphasis": 0,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O7 on the wet signal",
+   "modules": [
+    "Compressor1 (Compressor, type 21)"
+   ],
+   "fields": {
+    "comp.out.on": 1,
+    "comp.out.attack": 0,
+    "comp.out.release": 127,
+    "comp.out.threshold": 20,
+    "comp.out.ratio": 55,
+    "comp.out.refLevel": 40,
+    "comp.out.limiter": 23,
+    "comp.out.link": 0,
+    "comp.out.position": 1
+   }
+  },
+  {
+   "block": "O1 after O7",
+   "modules": [
+    "ADSR-Env1 (ADSR, type 20)"
+   ],
+   "fields": {
+    "post.shape": 1,
+    "post.attack": 26,
+    "post.decay": 77,
+    "post.sustain": 127,
+    "post.release": 70,
+    "post.invert": 0,
+    "post.on": 1,
+    "post.position": 3
+   }
+  },
+  {
+   "block": "O14",
+   "modules": [
+    "FilterC1 (FilterC, type 50)",
+    "Mixer1 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "ofc.on": 1,
+    "ofc.freq": 78,
+    "ofc.res": 0,
+    "ofc.gc": 0,
+    "ofc.levelHp": 67,
+    "ofc.levelBp": 127,
+    "ofc.levelLp": 108
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K2: EqMid1 / in level",
+  "K6: EqMid1 / bandwidth",
+  "K10: Mixer1 / in sense 1",
+  "K12: Mixer1 / in sense 3",
+  "K14: StereoChorus1 / detune",
+  "K15: StereoChorus1 / amount",
+  "K16: Compressor1 / bypass",
+  "K17: Vocoder1 / monitor",
+  "K18: 2 outputs1 / level"
+ ],
+ "knobs": [
+  {
+   "label": "Voice Gain",
+   "nord": "K1: Audio VCA / gain",
+   "targets": [
+    {
+     "field": "vg.gain[0]",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 107
+  },
+  {
+   "label": "Voice Highpass",
+   "nord": "K3: FilterB1 / frequency",
+   "targets": [
+    {
+     "field": "vf.freqB",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 34
+  },
+  {
+   "label": "EQ Freq",
+   "nord": "K4: EqMid1 / freq",
+   "targets": [
+    {
+     "field": "eq.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 70
+  },
+  {
+   "label": "EQ Gain",
+   "nord": "K5: EqMid1 / gain",
+   "targets": [
+    {
+     "field": "eq.gain",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "Filter Freq",
+   "nord": "K7: FilterC1 / freq",
+   "targets": [
+    {
+     "field": "ofc.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 78
+  },
+  {
+   "label": "Shape",
+   "nord": "K8: SpectralOsc1 / spectral shape",
+   "targets": [
+    {
+     "field": "osc1.shape",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Band Level",
+   "nord": "K11: Mixer1 / in sense 2",
+   "targets": [
+    {
+     "field": "ofc.levelBp",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [
+  "EnvFollower1 (EnvFollower, type 71): its output is not connected: no effect",
+  "StereoChorus1 (StereoChorus, type 94): Bypass on: both outputs carry the input unchanged, the same as the chain without O9"
+ ],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -3.6
+}

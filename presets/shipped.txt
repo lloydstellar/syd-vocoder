@@ -20,3 +20,4 @@ try-vocalencoder03
 vocoder-2
 try-wierdaccent
 try-vocoderstarter
+try-vocodersuperb

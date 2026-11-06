@@ -36,7 +36,7 @@ You need CMake 3.25 or newer and a C++20 compiler. JUCE 9.0.5 is downloaded duri
 
 Syd Vocoder is made by Lloyd Stellar: [lloydstellar.nl](https://lloydstellar.nl).
 
-The presets are based on Nord Modular vocoder patches shared by their authors in the late 1990s and early 2000s: Roland Kuit and Kees van der Maarel, jsd, Skeleton, James J. Clark, Wan Kemper, krc, Tommi Lindell, the Micro Modular factory bank by Clavia, and authors whose names were not in the patches. Each preset names its author. Deep Vocoder and Noise Choir are by Lloyd Stellar. The candidate presets are based on patches by Peter Gorges.
+The presets are based on Nord Modular vocoder patches shared by their authors in the late 1990s and early 2000s: Roland Kuit and Kees van der Maarel, jsd, Skeleton, James J. Clark, Wan Kemper, krc, Tommi Lindell, the Micro Modular factory bank by Clavia, and authors whose names were not in the patches. Each preset names its author. Deep Vocoder and Noise Choir are by Lloyd Stellar. The candidate presets are based on patches by Peter Gorges and Klaus Haaning.
 
 Built with [JUCE](https://juce.com) under its AGPLv3 licence option.
 
