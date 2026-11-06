@@ -1,0 +1,330 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-basicvocoder-peck",
+ "name": "Try: BasicVocoder (Peck)",
+ "credit": "David Peck",
+ "source": {
+  "file": "BasicVocoder.pch",
+  "format": "3.0",
+  "patchName": "BasicVocoder",
+  "url": "https://electro-music.org/nm_classic/011_1_patches/Peck_David/BasicVocoder.pch",
+  "sha256": "e867474aa78bbb611fff76026cd67469e470d1ddf9b607bb8b1fe10e0524b257"
+ },
+ "notes": "Source: https://electro-music.org/nm_classic/011_1_patches/Peck_David/BasicVocoder.pch. Not the BasicVocoder by jsd. Three slaves through a stereo chorus before the vocoder, the dry chord mixed in, and the output opened by the envelope of the voice, so the chord can drone and only sounds while you sing.",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B2",
+   "modules": [
+    "MONO SUM (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "io.voiceInput": 1,
+    "mod.mix": 1,
+    "mod.mixer.src1": 0,
+    "mod.mixer.src2": 1,
+    "mod.mixer.src3": 2,
+    "mod.mixer.level1": 127,
+    "mod.mixer.level2": 113,
+    "mod.mixer.level3": 113
+   }
+  },
+  {
+   "block": "C6 VEF",
+   "modules": [
+    "EnvFollower1 (EnvFollower, type 71)"
+   ],
+   "fields": {
+    "vef.attack": 0,
+    "vef.release": 38
+   }
+  },
+  {
+   "block": "B5b voice shelving",
+   "modules": [
+    "EqShelving3 (EqShelving, type 104)",
+    "EqShelving2 (EqShelving, type 104)"
+   ],
+   "fields": {
+    "vsh1.on": 1,
+    "vsh2.on": 1,
+    "vsh1.freq": 48,
+    "vsh1.gain": 50,
+    "vsh1.mode": 0,
+    "vsh1.inLevel": 127,
+    "vsh2.freq": 83,
+    "vsh2.gain": 64,
+    "vsh2.mode": 1,
+    "vsh2.inLevel": 110
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "MasterOsc1 (MasterOsc, type 97)",
+    "OscSlvC1 (OscSlvC, type 11)",
+    "OscSlvC2 (OscSlvC, type 11)",
+    "OscSlvC3 (OscSlvC, type 11)",
+    "Mixer1 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "osc1.type": 1,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "slv1.type": 1,
+    "slv1.master": 0,
+    "slv1.detune": 52,
+    "slv1.fine": 58,
+    "slv2.type": 1,
+    "slv2.master": 0,
+    "slv2.detune": 64,
+    "slv2.fine": 64,
+    "slv3.type": 1,
+    "slv3.master": 0,
+    "slv3.detune": 71,
+    "slv3.fine": 70,
+    "cmix.type": 1,
+    "cmix.src1": 2,
+    "slv1.level": 127,
+    "cmix.src2": 3,
+    "slv2.level": 120,
+    "cmix.src3": 4,
+    "slv3.level": 110,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "C14 carrier chorus",
+   "modules": [
+    "KNOBS 7 & 8 (StereoChorus, type 94)",
+    "MONO SUM (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "cch.on": 1,
+    "cch.detune": 99,
+    "cch.amount": 127,
+    "cch.levelR": 127,
+    "cch.levelL": 127
+   }
+  },
+  {
+   "block": "O3 on the carrier",
+   "modules": [
+    "EqShelving1 (EqShelving, type 104)"
+   ],
+   "fields": {
+    "shelf.position": 1,
+    "shelf.freq": 83,
+    "shelf.gain": 64,
+    "shelf.mode": 1,
+    "shelf.inLevel": 115
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 0,
+    "voc.band2": 1,
+    "voc.band3": 2,
+    "voc.band4": 3,
+    "voc.band5": 4,
+    "voc.band6": 5,
+    "voc.band7": 6,
+    "voc.band8": 7,
+    "voc.band9": 8,
+    "voc.band10": 9,
+    "voc.band11": 10,
+    "voc.band12": 11,
+    "voc.band13": 12,
+    "voc.band14": 13,
+    "voc.band15": 14,
+    "voc.band16": 15,
+    "voc.level": 77,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O2",
+   "modules": [
+    "MORE=KN1 (X-Fade, type 18)"
+   ],
+   "fields": {
+    "dry.mode": 1,
+    "dry.source": 3,
+    "dry.xfade": 124
+   }
+  },
+  {
+   "block": "O16",
+   "modules": [
+    "EnvFol/Kbd EG (1-4Switch, type 88)",
+    "GainControl1 (GainControl, type 44)"
+   ],
+   "fields": {
+    "osw.on": 1,
+    "osw.level": 127,
+    "ogc.on": 1,
+    "ogc.shift": 0,
+    "ogc.ctl": 3
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "ENV FOLLOW (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 110
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K4: A/R = KN 4/5 / attack",
+  "K5: A/R = KN 4/5 / release"
+ ],
+ "knobs": [
+  {
+   "label": "Vocoder Mix",
+   "nord": "K1: MORE=KN1 / crossfade",
+   "targets": [
+    {
+     "field": "dry.xfade",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 124
+  },
+  {
+   "label": "Chorus Rate",
+   "nord": "K7: KNOBS 7 & 8 / detune",
+   "targets": [
+    {
+     "field": "cch.detune",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 99
+  },
+  {
+   "label": "Chorus Amount",
+   "nord": "K8: KNOBS 7 & 8 / amount",
+   "targets": [
+    {
+     "field": "cch.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Follow Attack",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vef.attack",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 0
+  },
+  {
+   "label": "Follow Release",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vef.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 38
+  },
+  {
+   "label": "Treble Freq",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vsh2.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 83
+  },
+  {
+   "label": "Vocoder Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 77
+  }
+ ],
+ "morph": {
+  "label": "Treble",
+  "nord": "K2: Morph 1",
+  "value": 113,
+  "midi": "none",
+  "targets": [
+   {
+    "field": "shelf.gain",
+    "range": 25,
+    "law": "tab1",
+    "min": 0,
+    "max": 127,
+    "nord": "EqShelving1 / gain"
+   },
+   {
+    "field": "vsh2.gain",
+    "range": 25,
+    "law": "tab1",
+    "min": 0,
+    "max": 127,
+    "nord": "EqShelving2 / gain"
+   }
+  ]
+ },
+ "ignored": [
+  "A/R = KN 4/5 (ADSR, type 20): on the 1-4Switch's output 2, which Output sel 1 leaves at 0: adds nothing",
+  "KYBD EG (2Output, type 4): on the 1-4Switch's output 2, which Output sel 1 leaves at 0: adds nothing",
+  "EqShelving3 (EqShelving, type 104): gain 64, moved by morph group 2 at its stored value 63 (range -28) to 50"
+ ],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 5.1
+}

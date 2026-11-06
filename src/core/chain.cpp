@@ -456,7 +456,8 @@ void Chain::applyParams (const Patch& p, bool force) noexcept
     {
         const int levels[pv::numCarrierSources] = { p.osc1.level, p.osc2.level, p.slv[0].level, p.slv[1].level,
                                                     p.slv[2].level, p.noiseLevel, p.sbLevel, p.drumLevel,
-                                                    p.nkeyLevel, p.vdivALevel, p.vdivBLevel, p.slv4.level, p.spkLevel };
+                                                    p.nkeyLevel, p.vdivALevel, p.vdivBLevel, p.slv4.level, p.spkLevel,
+                                                    p.subLevel[0], p.subLevel[1] };
         for (int k = 0; k < 3; ++k)
         {
             const int src = p.cmixSrc[static_cast<std::size_t> (k)];
@@ -787,6 +788,7 @@ void Chain::applyParams (const Patch& p, bool force) noexcept
     }
 
     applyArchiveParams (p, force); // web archive candidates (chain_archive.cpp)
+    applyMoreParams (p, force);    // later candidates (chain_more.cpp)
 
     const bool kindsChanged = ! force && (p.lfo[0].slaveKind != o.lfo[0].slaveKind || p.lfo[1].slaveKind != o.lfo[1].slaveKind
                                           || p.olfo[0].slaveKind != o.olfo[0].slaveKind
@@ -949,7 +951,11 @@ void Chain::reset (uint32_t seed) noexcept
         v.slvC[3].reset (phs);
         v.slvB[3].reset (phs);
     }
+    // Later candidates: the C14 carrier chorus phase per voice, appended.
+    for (auto& v : voice)
+        v.cch.reset ((next() >> 8) & 0xffffff);
     resetArchive();
+    resetMore();
     setLfoKinds(); // slave LFOs: kind, then the start phase
 
     applyParams (cur, true);
@@ -987,6 +993,7 @@ Word Chain::routeValue (const Route& r, const Voice& v) const noexcept
         case pv::srcPitchTrack: return ptrkOut;
         case pv::srcVoiceIn: return voiceIn;
         case pv::srcVoicePitch: return vptOut;
+        case pv::srcVoiceEnvSmooth: return vsmOut; // later candidates
         default: return 0;
     }
 }
@@ -1035,6 +1042,8 @@ void Chain::controlTick() noexcept
 {
     // Runs between the block counter 4 sample and the next one.
     vefCtl = vef.value();
+    if (cur.vsmOn != 0)
+        vsmOut = vsmSm.tick (Amplifier::apply (vefCtl, vsmAmpW)); // later candidates: the smoothed voice envelope
     // Blocks added for further presets.
     tickOutputLfos();
     if (cur.ptrkOn != 0)
@@ -1097,7 +1106,7 @@ void Chain::controlTick() noexcept
             if (l.on == 0)
                 continue;
             const Word rst = l.resetOnGate != 0 ? g : 0;
-            Word y = l.mode == pv::lfoSlave ? v.lfoS[k].tick (LfoSlave::defaultMaster, rst) : v.lfoA[k].tick (0, 0, rst);
+            Word y = l.mode == pv::lfoSlave ? v.lfoS[k].tick (lfoMaster (l, v), rst) : v.lfoA[k].tick (0, 0, rst);
             if (l.unipolar != 0)
                 y = Diode::process (y, 2);
             v.lfoOut[k] = y;
@@ -1107,12 +1116,17 @@ void Chain::controlTick() noexcept
         if (cur.vcaOn != 0)
         {
             const Word vg = cur.vcaGate == pv::gateVoiceEnv ? vefGate : g;
-            v.vcaOut = cur.vcaModule == pv::envModEnv ? v.vcaM.tick (vg) : v.vca.tick (vg);
+            v.vcaOut = cur.vcaModule == pv::envModEnv     ? v.vcaM.tick (vg)
+                       : cur.vcaModule == pv::envSmoothGate ? v.vcaSm.tick (vg) // later candidates
+                                                            : v.vca.tick (vg);
         }
         if (cur.drumOn != 0)
             v.drum.controlTick (g, DrumSynth::velUnpatched, note);
         if (cur.spkOn != 0)
             v.spkInv = LogicInv::tick (v.spkSh.value()); // C11: the S&H output of the last sample
+        if (cur.subOn != 0)
+            for (int k = 0; k < 2; ++k)
+                v.subInv[k] = LogicInv::tick (v.subSh[k].value()); // C13: the toggles' last outputs
         if (! shared && cur.postOn != 0)
             v.postOut = v.post.tick (g); // O1 per voice, after the synthesis or after O3
     }
@@ -1186,6 +1200,8 @@ Word Chain::voiceCarrier (int i) noexcept
         src[pv::csrcNoise] = v.noise.processSample();
         if (cur.noiseHpOn != 0)
             src[pv::csrcNoise] = v.noiseHp.processSample (src[pv::csrcNoise]); // candidate: FilterB on the noise
+        if (cur.nshelfOn != 0)
+            src[pv::csrcNoise] = v.noiseShelf.processSample (src[pv::csrcNoise]); // later candidate: EqShelving
     }
     if (cur.spkOn != 0)
     {
@@ -1194,6 +1210,16 @@ Word Chain::voiceCarrier (int i) noexcept
         const Word sq = v.spkSh.processSample (t >= 0 && t < pv::numCarrierSources ? src[t] : 0, v.spkInv);
         const Word hp = v.spkF.processSample (sq, note, routeValue (cur.spkFm, v)).hp;
         src[pv::csrcSpike] = spkGc.processSample (hp, sq);
+    }
+    if (cur.subOn != 0)
+    {
+        // C13 sub-octave squares (later candidates): toggle A on the trigger source, toggle B
+        // on toggle A's output of this sample, each through its LevAdd.
+        const int t = cur.subTrig;
+        const Word a = v.subSh[0].processSample (t >= 0 && t < pv::numCarrierSources ? src[t] : 0, v.subInv[0]);
+        const Word b = v.subSh[1].processSample (a, v.subInv[1]);
+        src[pv::csrcSubA] = subAdd[0].processSample (a);
+        src[pv::csrcSubB] = subAdd[1].processSample (b);
     }
     if (cur.drumOn != 0)
         src[pv::csrcDrum] = v.drum.processSample();
@@ -1254,10 +1280,16 @@ Word Chain::voiceCarrier (int i) noexcept
         const Word un = cur.vuvNoiseDirect != 0 ? nz : uvMix.processSample (nz, nz, nz);
         s = cur.vuvSwap != 0 ? uvXf.processSample (un, s, uvCtl) : uvXf.processSample (s, un, uvCtl);
     }
+    if (cur.cchOn != 0)
+    {
+        // C14 carrier chorus (later candidates): its two outputs summed in a Mixer (3).
+        const auto y = v.cch.processSample (s);
+        s = cchMix.processSample (y.left, y.right, 0);
+    }
 
     const bool vca = cur.vcaOn != 0;
     if (vca && cur.vcaPosition == pv::vcaBeforeFilter)
-        s = Adsr::vca (s, v.vcaOut);
+        s = carrierVca (s, v);
     switch (cur.cfType)
     {
         case pv::cfFilterE:
@@ -1284,7 +1316,7 @@ Word Chain::voiceCarrier (int i) noexcept
     if (cur.shelfPosition == pv::shelfCarrier)
         s = v.shelf.processSample (s);
     if (vca && cur.vcaPosition != pv::vcaBeforeFilter)
-        s = Adsr::vca (s, v.vcaOut);
+        s = carrierVca (s, v);
     return s;
 }
 
@@ -1304,6 +1336,8 @@ Word Chain::modSource (int s, Word nordL, Word nordR, Word n1, Word n2) const no
 StereoWord Chain::outputChain (OutBlocks& ob, const Voice& v, Word postOut, Word x, Word processed, Word nordL) noexcept
 {
     using namespace dsp24;
+    if (cur.oeqOn != 0)
+        x = ob.oeq.processSample (x); // later candidate: the output EqMid, first in the section
     if (cur.compOut.on != 0 && cur.compOutPosition == 1)
         x = ob.comp.processSample (x, 0).left; // candidate: O7 on the wet input of O2
     if (cur.postOn != 0 && cur.postPosition == pv::postBeforeDry)
@@ -1320,7 +1354,8 @@ StereoWord Chain::outputChain (OutBlocks& ob, const Voice& v, Word postOut, Word
         Word dry = cur.drySource == pv::dryProcessed ? processed
                    : cur.drySource == pv::dryFilterE
                        ? dryF[sec].processSample (nordL, noteSignal (static_cast<int> (sec)), 0, 0, 0)
-                       : nordL;
+                   : cur.drySource == pv::dryCarrier ? carIn[sec] // later candidates
+                                                     : nordL;
         for (int k = 0; k < std::min (cur.dryHpStages, 2); ++k)
             dry = ob.dryHp[k].processSample (dry).hp; // candidate: FilterC highpasses on the dry path
         dry = dryGainProc.process (dry);
@@ -1329,8 +1364,13 @@ StereoWord Chain::outputChain (OutBlocks& ob, const Voice& v, Word postOut, Word
         if (cur.dryEnvOn != 0)
             dry = Adsr::vca (dry, ob.dryEnvOut);
         const Word a = cur.dryWetFirst != 0 ? x : dry, b = cur.dryWetFirst != 0 ? dry : x;
-        x = cur.dryMode == pv::dryXFade ? dryXf.processSample (a, b, 0) : dryMix.processSample (a, b, 0);
+        x = cur.dryMode == pv::dryXFade ? dryXf.processSample (a, b, routeValue (cur.dryXfMod, v))
+                                        : dryMix.processSample (a, b, 0);
     }
+    if (cur.oswOn != 0)
+        x = ob.osw.processSample (x); // O16 (later candidates): the 1-4Switch's selected output
+    if (cur.ogcOn != 0)
+        x = ogc.processSample (x, routeValue (Route { .src = cur.ogcCtl }, v)); // then the GainControl
     if (cur.shelfPosition == pv::shelfOutput)
         x = ob.shelf.processSample (x);
     if (cur.postOn != 0 && cur.postPosition == pv::postAfterShelf)
@@ -1414,12 +1454,17 @@ StereoWord Chain::processSample (Word inL, Word inR) noexcept
         m = pick (vfD.processSample (m, 0, 0), cur.vfOutD);
     else if (cur.vfType == pv::vfFilterF)
         m = vfF.processSample (m, noteSignal (0), 0, 0); // B4 FilterF, KBT on voice 0's note
+    else if (cur.vfType == pv::vfFilterA)
+        m = vfA.processSample (m); // B4 FilterA (later candidates)
     if (cur.ptrkOn != 0)
         ptrkEf.processSample (m); // pitch tracker: on the B4 output (Kurt Voco)
     if (cur.eqOn != 0)
         m = eq.processSample (m);
     if (cur.vgPosition != 0)
         m = vgGain.process (m); // candidate: B3 after B5 (Vocoder02)
+    for (int k = 0; k < 2; ++k)
+        if (cur.vshOn[static_cast<std::size_t> (k)] != 0)
+            m = vsh[k].processSample (m); // B5b voice shelving (later candidates)
     if (cur.foldOn != 0)
         m = fold.processSample (m, m); // B6: WaveWrap with its mod input on its own input (Cylon)
     m = vgPost.process (m); // web archive candidates: gain after B5/B6 (unity by default)
@@ -1488,6 +1533,7 @@ StereoWord Chain::processSample (Word inL, Word inR) noexcept
         Word c = cur.polyMixOn != 0 ? polyMix.processSample (polyIn, polyIn, 0) : polyIn; // L = R
         if (extUsed)
             c = satAdd (c, ext);
+        carIn[0] = c;
         Word y = sharedSyn.processAudio (c, latch);
         if (monitor)
             y = m;
@@ -1509,6 +1555,7 @@ StereoWord Chain::processSample (Word inL, Word inR) noexcept
             Word c = synthOn ? carSynth.process (voiceCarrier (i)) : 0;
             if (extUsed)
                 c = satAdd (c, ext);
+            carIn[static_cast<std::size_t> (i)] = c;
             Word y = v.syn.processAudio (c, latch);
             if (monitor)
                 y = m;

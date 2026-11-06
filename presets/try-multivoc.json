@@ -1,0 +1,255 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-multivoc",
+ "name": "Try: MultiVoc",
+ "credit": "Rob Hordijk",
+ "source": {
+  "file": "MultiVoc.pch",
+  "format": "3.0",
+  "patchName": "MultiVoc",
+  "url": "https://electro-music.org/nm_classic/011_1_patches/Hordijk_Rob/Proef_Modular_Event2001/MultiVoc.pch",
+  "sha256": "fc4144ead5cd2a3384f0eba9f206f1d32b24c75b18b71cfab3b11d701b46a3ed"
+ },
+ "notes": "Source: https://electro-music.org/nm_classic/011_1_patches/Hordijk_Rob/Proef_Modular_Event2001/MultiVoc.pch. A pulse wave plus two squares that two flip-flops divide from it, one and two octaves down, so they stay locked to the pulse; a smoothed key gate as the VCA; one vocoder for all voices.",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 32,
+  "micro": 2,
+  "default": 2
+ },
+ "synthesis": "shared",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 2,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 1
+   }
+  },
+  {
+   "block": "B4",
+   "modules": [
+    "FilterA1 (FilterA, type 86)"
+   ],
+   "fields": {
+    "vf.type": 4,
+    "vf.freqA": 88
+   }
+  },
+  {
+   "block": "C6",
+   "modules": [
+    "LFOSlvE1 (LFOSlvE, type 30)"
+   ],
+   "fields": {
+    "lfo1.on": 1,
+    "lfo1.mode": 1,
+    "lfo1.slaveKind": 3,
+    "lfo1.rate": 72,
+    "lfo1.master": 0
+   }
+  },
+  {
+   "block": "C2 C13 C5",
+   "modules": [
+    "MasterOsc1 (MasterOsc, type 97)",
+    "OscSlvB1 (OscSlvB, type 10)",
+    "Sample&Hold1 (Sample&Hold, type 53)",
+    "LogicInv1 (LogicInv, type 70)",
+    "LevAdd1 (LevAdd, type 112)",
+    "Sample&Hold1 (Sample&Hold, type 53)",
+    "LogicInv1 (LogicInv, type 70)",
+    "LevAdd2 (LevAdd, type 112)",
+    "Mixer2 (Mixer (3), type 19)",
+    "GainControl1 (GainControl, type 44)",
+    "Smooth1 (Smooth, type 39)"
+   ],
+   "fields": {
+    "osc1.type": 1,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "slv1.type": 2,
+    "slv1.master": 0,
+    "slv1.detune": 64,
+    "slv1.fine": 64,
+    "slv1.pw": 64,
+    "route.slv1.pwm.amount": 32,
+    "route.slv1.pwm.src": 1,
+    "sub.on": 1,
+    "sub.trig": 2,
+    "cmix.type": 1,
+    "cmix.src1": 2,
+    "cmix.src2": 13,
+    "cmix.src3": 14,
+    "slv1.level": 127,
+    "sub.offsetA": 32,
+    "sub.unipolarA": 0,
+    "sub.levelA": 127,
+    "sub.offsetB": 32,
+    "sub.unipolarB": 0,
+    "sub.levelB": 127,
+    "vca.on": 1,
+    "vca.module": 2,
+    "vca.gate": 0,
+    "vca.position": 1,
+    "vca.smooth": 42,
+    "vca.shift": 0
+   }
+  },
+  {
+   "block": "O11 shared",
+   "modules": [
+    "Rob Hordijk (1Output, type 5)",
+    "PolyAreaIn1 (PolyAreaIn, type 127)"
+   ],
+   "fields": {
+    "voice.outLevel": 115,
+    "voice.plus6": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 64,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Pulse Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "slv1.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Sub 1 Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "sub.levelA",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Sub 2 Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "sub.levelB",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "PWM Depth",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "route.slv1.pwm.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 32
+  },
+  {
+   "label": "PWM Rate",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "lfo1.rate",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 72
+  },
+  {
+   "label": "Gate Smooth",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vca.smooth",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 42
+  },
+  {
+   "label": "Voice Lowpass",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vf.freqA",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 88
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 9.9
+}

@@ -413,6 +413,20 @@ Pitch-bend range: 12 semitones in VC_WanVocoder2; 2 in cylon vocoder, HarmonySis
 
 Presets 5 and 19 mix the left and right input channels, as their patches mixed the Nord's two audio inputs. Send the voice on both channels (a mono voice track does this in most hosts), or the voice is quieter.
 
+### Candidates
+
+After the twenty presets come candidates whose names start with "Try:". They are converted with the same care as the others and are being tested before a release; some may become regular presets, others may go. They follow the same rules: seven knobs, Morph, calibrated levels.
+
+| # | Preset | Author | What it is | The knobs and Morph |
+|---|---|---|---|---|
+| 21 | Try: VocoderStarter | Peter Gorges | A teaching patch from 1998: a low and a high pulse wave whose pulse width moves at a rate that follows the key, plus noise through a treble boost for the "s" and "t" sounds. An envelope on the keys and an EQ after the vocoder. | Low Pulse, High Pulse, Noise Level, PWM Rate, Noise Bite, Attack, Release. No Morph. |
+| 22 | Try: VocoderSuperb | Klaus Haaning | One spectral oscillator as the carrier. The voice gets a highpass, an EQ and gain; after the vocoder come a compressor, an envelope on the keys and a filter whose low, band and high outputs are mixed. The patch has its chorus switched off, so this preset has none. | Voice Gain, Voice Highpass, EQ Freq, EQ Gain, Filter Freq, Shape, Band Level. No Morph. |
+| 23 | Try: MultiVoc | Rob Hordijk | A pulse wave plus two squares that are divided from it, one and two octaves lower, so they stay locked to the pulse: an organ-like sound. A short fade on the keys opens and closes each voice. A lowpass on the voice. One vocoder for all voices. | Pulse Level, Sub 1 Level, Sub 2 Level, PWM Depth, PWM Rate, Gate Smooth, Voice Lowpass. No Morph. |
+| 24 | Try: BasicVocoder (Peck) | David Peck | Drone. Three saws on one key through a chorus before the vocoder, so the bands filter a sound that already moves. A little of the dry chord is mixed in. The output opens with your voice, not with the keys, so the chord only sounds while you sing. Treble and bass shelving on the voice. Mixes both input channels. Not the BasicVocoder by jsd. | Vocoder Mix, Chorus Rate, Chorus Amount, Follow Attack, Follow Release, Treble Freq, Vocoder Level. Morph: Treble (more treble on the voice and the carrier; the preset starts with Morph at 113). |
+| 25 | Try: VocCarrierSwitch | Kees van der Maarel | Three saws: the root, an octave and a fifth above. While you sing you hear the vocoder; when you stop, a crossfade steered by your voice lets the synth itself through, so a held chord never goes silent. An envelope on the keys. This one is loud: it plays the synth at full level between phrases. | Vocoder Level, Sensitivity, Crossfade, Smoothing, Attack, Release, Fifth Level. No Morph. |
+
+Pitch-bend range of the candidates: 2 in VocoderSuperb, MultiVoc, BasicVocoder (Peck) and VocCarrierSwitch; 1 in VocoderStarter.
+
 ## 9. Tips for a good vocoder sound
 
 **Articulate the consonants.** The band followers are fastest in the high bands: the top band rises in about 0.4 ms and falls in about 8 ms, the lowest band takes about 5 ms and 67 ms. Consonants live high in the spectrum, so they come through sharply if you pronounce them clearly. Mumbled words turn into vowels.
@@ -486,7 +500,7 @@ If the audio drops out, lower VOICES to what you need (4 is enough for most chor
 
 Syd Vocoder is made by Lloyd Stellar: [lloydstellar.nl](https://lloydstellar.nl).
 
-The presets are based on Nord Modular vocoder patches shared by their authors: Roland Kuit and Kees van der Maarel (2vocringmod), jsd (BasicVocoder), Tommi Lindell (HarmonySisters), Skeleton (Squares), James J. Clark (unvoiced, UnvoicedVocoder02, VocalEncoder03), Wan Kemper (VC_WanVocoder2), krc (Vocoder 2), Clavia (the Micro Modular factory patches ChordVoc, ManhattanTrans, NoiseVoc, PulseVoc, RobotVoc, SawVoc and WierdAccent), and the unknown authors of WP Vocoder, cylon vocoder and keyedvocoder. Deep Vocoder and Noise Choir are by Lloyd Stellar.
+The presets are based on Nord Modular vocoder patches shared by their authors: Roland Kuit and Kees van der Maarel (2vocringmod), jsd (BasicVocoder), Tommi Lindell (HarmonySisters), Skeleton (Squares), James J. Clark (unvoiced, UnvoicedVocoder02, VocalEncoder03), Wan Kemper (VC_WanVocoder2), krc (Vocoder 2), Clavia (the Micro Modular factory patches ChordVoc, ManhattanTrans, NoiseVoc, PulseVoc, RobotVoc, SawVoc and WierdAccent), and the unknown authors of WP Vocoder, cylon vocoder and keyedvocoder. Deep Vocoder and Noise Choir are by Lloyd Stellar. The candidates are based on patches by Peter Gorges (VocoderStarter), Klaus Haaning (VocoderSuperb), Rob Hordijk (MultiVoc), David Peck (BasicVocoder (Peck)) and Kees van der Maarel (VocCarrierSwitch).
 
 Built with [JUCE](https://juce.com), used under its AGPLv3 licence option.
 

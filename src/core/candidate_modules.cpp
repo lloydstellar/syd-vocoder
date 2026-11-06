@@ -69,6 +69,29 @@ void Switch4::setLevel (int v) noexcept
 
 Switch4::Word Switch4::word() const noexcept { return modAmountWord (level); }
 
+// ---- LevAdd, 1-4Switch -------------------------------------------------------------------
+void LevAdd::setParams (int o, int u) noexcept
+{
+    offset = clamp127 (o);
+    unipolar = u != 0;
+    offsetW = word();
+}
+
+LevAdd::Word LevAdd::word() const noexcept
+{
+    if (offset >= 127)
+        return 0x200000;
+    return unipolar ? offset << 14 : (offset << 15) - 0x200000;
+}
+
+void Switch14::setLevel (int v) noexcept
+{
+    level = clamp127 (v);
+    levelW = word();
+}
+
+Switch14::Word Switch14::word() const noexcept { return modAmountWord (level); }
+
 // ---- FormantOsc ------------------------------------------------------------------------
 void FormantOsc::setParam (Param p, int v) noexcept
 {

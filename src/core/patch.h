@@ -64,8 +64,8 @@ enum { synthPerVoice = 0, synthShared = 1 };
 enum { modDirect = 0, modMixer3 = 1, modXFade = 2 };
 // mod.mixer.srcN
 enum { modSrcOff = 0, modSrcVoiceL = 1, modSrcVoiceR = 2, modSrcNoise1 = 3, modSrcNoise2 = 4 };
-// vf.type (vfFilterF: web archive presets)
-enum { vfOff = 0, vfFilterB = 1, vfFilterD = 2, vfFilterF = 3 };
+// vf.type (vfFilterF: web archive presets; vfFilterA: more candidate presets, MultiVoc)
+enum { vfOff = 0, vfFilterB = 1, vfFilterD = 2, vfFilterF = 3, vfFilterA = 4 };
 // vf.outD, cf.mode for FilterC/FilterD outputs
 enum { outLP = 0, outBP = 1, outHP = 2 };
 // oscN.type
@@ -84,6 +84,7 @@ enum { csrcOsc1 = 0, csrcOsc2 = 1, csrcSlv1 = 2, csrcSlv2 = 3, csrcSlv3 = 4, csr
        csrcDrum = 7, csrcNoiseKey = 8, csrcDivA = 9, csrcDivB = 10,
        csrcSlv4 = 11, // web archive presets: slave 4
        csrcSpike = 12, // candidate presets: the C11 spike pulse (PulseVocoder)
+       csrcSubA = 13, csrcSubB = 14, // more candidate presets: the C13 sub-octave squares (MultiVoc)
        numCarrierSources, csrcOff = 99 };
 // cf.type (cfFilterB: added for the web archive presets, FilterB 87 as the C4 carrier
 // filter, cf.freq is its Frequency; also used by hazardvocodermix3_V2) (cfFormantBank: the C4 formant bank, HarmonySisters)
@@ -96,6 +97,9 @@ enum { vcaAfterFilter = 0, vcaBeforeFilter = 1 };
 enum { gateKeyboard = 0, gateVoiceEnv = 1 };
 // lfoN.mode
 enum { lfoMaster = 0, lfoSlave = 1 };
+// lfoN.master (more candidate presets): a slave LFO's master is the default master word or
+// the Slv word of oscillator 1 or 2 of its voice
+enum { lfoMasterDefault = 0, lfoMasterOsc1 = 1, lfoMasterOsc2 = 2 };
 // lfoN.slaveKind, olfoN.slaveKind: LFOSlvA (80), LFOSlvB (27, saw), LFOSlvC (28, sine), LFOSlvE (30, tri)
 enum { slaveA = 0, slaveB = 1, slaveC = 2, slaveE = 3 };
 // olfoN.type: output LFOs (one common instance each)
@@ -104,14 +108,15 @@ enum { olfoOff = 0, olfoLfoA = 1, olfoLfoC = 2, olfoSlave = 3 };
 // postAfterOmix (candidate presets): after the O13 output mixer behind the chorus
 // postBeforeDry (candidate presets): on the wet input of O2, after O7 at comp.out.position 1
 enum { postAfterSynth = 0, postAfterShelf = 1, postAfterOmix = 2, postBeforeDry = 3 };
-// vca.module: the C5 envelope module
-enum { envAdsr = 0, envModEnv = 1 };
+// vca.module: the C5 envelope module (envSmoothGate: more candidate presets, MultiVoc)
+enum { envAdsr = 0, envModEnv = 1, envSmoothGate = 2 };
 // port.mode
 enum { portOff = 0, portA = 1, portB = 2 };
 // dry.mode
 enum { dryOff = 0, dryXFade = 1, dryMixer3 = 2 };
-// dry.source (dryFilterE: the raw voice through a FilterE, web archive candidates)
-enum { dryRaw = 0, dryProcessed = 1, dryFilterE = 2 };
+// dry.source (dryFilterE: the raw voice through a FilterE, web archive candidates; dryCarrier:
+// the section's carrier as it enters the vocoder synthesis, more candidate presets)
+enum { dryRaw = 0, dryProcessed = 1, dryFilterE = 2, dryCarrier = 3 };
 // slvN.master (slaveNoMaster: Mst unpatched, reads the default master word 0x01C20C, web archive presets)
 enum { slaveOsc1 = 0, slaveOsc2 = 1, slaveNoMaster = 2 };
 // vef.tap: after B3 (0) or after vg.postGain (1, web archive candidates)
@@ -125,6 +130,7 @@ enum { srcNone = 0, srcLfo1 = 1, srcLfo2 = 2, srcVoiceEnv = 3, srcModEnv = 4, sr
        srcOutEnv = 6, srcPortamento = 7, srcConst = 8, srcOutLfo1 = 9, srcOutLfo2 = 10, srcRingEnv = 11,
        srcPitchTrack = 12, srcVoiceIn = 13,
        srcVoicePitch = 14, // web archive candidates: the voice level path (vpt.*)
+       srcVoiceEnvSmooth = 15, // more candidate presets: the smoothed voice envelope (vsm.*)
        numRouteSources };
 } // namespace pv
 
@@ -204,6 +210,7 @@ struct LfoParams
     int rate = 64, range = 1, wave = 0, phase = 64, mono = 0;
     int unipolar = 0, resetOnGate = 0;
     int slaveKind = pv::slaveA; // mode slave: which slave module (added for the exact presets)
+    int master = pv::lfoMasterDefault; // mode slave: its master (more candidate presets)
     bool operator== (const LfoParams&) const = default;
 };
 
@@ -472,6 +479,43 @@ struct Patch
     // Mixer (3).
     int vgPosition = 0;
     int ofcOn = 0, ofcFreq = 60, ofcRes = 0, ofcGc = 1, ofcLevelHp = 127, ofcLevelBp = 127, ofcLevelLp = 127;
+
+    // ---- More candidate blocks ----
+    // Everything below defaults to off. Raw Nord values of the modules named. Also:
+    // lfoN.master (LfoParams::master).
+    // VocoderStarter (Peter Gorges): an EqShelving (type 104) on the C2 noise, after the
+    // noise highpass, per voice; an EqMid (type 103) in each output section, the first
+    // block of the output chain (on the wet signal, before O7 at comp.out.position 1 and
+    // before O2).
+    int nshelfOn = 0, nshelfFreq = 60, nshelfGain = 64, nshelfMode = 0, nshelfInLevel = 127;
+    int oeqOn = 0, oeqFreq = 60, oeqGain = 64, oeqBw = 0, oeqInLevel = 127;
+    // MultiVoc (Rob Hordijk): vf.type = pv::vfFilterA is a FilterA (type 86) on the voice
+    // with Frequency vfFreqA. C13 sub-octave squares, per voice: a Sample&Hold (53) triggered
+    // by carrier source subTrig samples a LogicInv (70, control rate) of its own output (a
+    // square an octave below the trigger); a second one triggered by the first (two octaves
+    // below); each through a LevAdd (112, Offset subOffset, Polarity subUnipolar) is carrier
+    // source csrcSubA / csrcSubB at mixer level subLevel. vca.module = pv::envSmoothGate: the C5
+    // VCA is a GainControl (44, Lvl Shift vcaShift) whose control is a Smooth (39, Time
+    // vcaSmooth) of the VCA's gate.
+    int vfFreqA = 64;
+    int subOn = 0, subTrig = pv::csrcSlv1;
+    std::array<int, 2> subOffset { 64, 64 }, subUnipolar { 0, 0 }, subLevel { 127, 127 };
+    int vcaSmooth = 64, vcaShift = 0;
+    // BasicVocoder (David Peck): B5b voice shelving, two EqShelving (type 104) in series on the
+    // voice after B5 (and B3 at vg.position 1), before B6. C14 carrier chorus, per voice: a
+    // StereoChorus (94) on the carrier after the mixer (and C12, C8), before C5 and C4, its two
+    // outputs summed in a Mixer (3) at cchLevelL and cchLevelR. dry.source = pv::dryCarrier. O16,
+    // per output section after O2: a 1-4Switch (88) whose selected output carries the signal at
+    // oswLevel, then a GainControl (44, Lvl Shift ogcShift) whose control is route source ogcCtl.
+    std::array<int, 2> vshOn { 0, 0 }, vshFreq { 60, 60 }, vshGain { 64, 64 }, vshMode { 0, 0 }, vshInLevel { 127, 127 };
+    int cchOn = 0, cchDetune = 64, cchAmount = 64, cchLevelL = 127, cchLevelR = 127;
+    int oswOn = 0, oswLevel = 127, ogcOn = 0, ogcShift = 0, ogcCtl = pv::srcNone;
+    // VocCarrierSwitch (Kees van der Maarel): route source srcVoiceEnvSmooth is the voice
+    // envelope (the VEF) through an Amplifier (type 81, Gain vsmAmp) and a Smooth (39, Time
+    // vsmTime) at control rate. dryXfMod: the O2 X-Fade's modulation input (amount = its
+    // Balance MA).
+    int vsmOn = 0, vsmAmp = 64, vsmTime = 64;
+    Route dryXfMod;
 
     bool operator== (const Patch&) const = default;
 };

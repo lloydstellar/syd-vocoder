@@ -1,0 +1,275 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-voccarrierswitch",
+ "name": "Try: VocCarrierSwitch",
+ "credit": "Kees van der Maarel",
+ "source": {
+  "file": "VocCarrierSwitch.pch",
+  "format": "3.0",
+  "patchName": "VocCarrierSwitch",
+  "url": "https://electro-music.org/nm_classic/011_1_patches/Maarel_Kees_van_der/VocCarrierSwitch.pch",
+  "sha256": "00b033cd9f73dee4fd4c6a4429c690145b7e14dcefd1c6f857129bb5dac0ec02"
+ },
+ "notes": "Source: https://electro-music.org/nm_classic/011_1_patches/Maarel_Kees_van_der/VocCarrierSwitch.pch. Three saws (root, octave, a fifth above); when you stop singing, a crossfade steered by the envelope of the voice lets the synth itself through. The patch's carrier switch can also take the right input as the carrier; this preset keeps the internal synth. (c) 1999 Kees van der Maarel\n\nWebsite: http://home.kabelfoon.nl/~maarel",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 4,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B3",
+   "modules": [
+    "Amplifier1 (Amplifier, type 81)",
+    "Amplifier2 (Amplifier, type 81)"
+   ],
+   "fields": {
+    "vg.gain": "amp:127,amp:127"
+   }
+  },
+  {
+   "block": "C6 VEF",
+   "modules": [
+    "EnvFollower1 (EnvFollower, type 71)"
+   ],
+   "fields": {
+    "vef.attack": 0,
+    "vef.release": 20
+   }
+  },
+  {
+   "block": "voice envelope, smoothed",
+   "modules": [
+    "Sensitivity (Amplifier, type 81)",
+    "Smooth1 (Smooth, type 39)"
+   ],
+   "fields": {
+    "vsm.on": 1,
+    "vsm.amp": 73,
+    "vsm.time": 58
+   }
+  },
+  {
+   "block": "C2 C12",
+   "modules": [
+    "MasterOsc1 (MasterOsc, type 97)",
+    "OscSlvC1 (OscSlvC, type 11)",
+    "OscSlvC2 (OscSlvC, type 11)",
+    "OscSlvC3 (OscSlvC, type 11)",
+    "Mixer1 (Mixer (3), type 19)",
+    "Carrier Select (4-1Switch, type 79)"
+   ],
+   "fields": {
+    "osc1.type": 1,
+    "osc1.coarse": 52,
+    "osc1.fine": 64,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "slv1.type": 1,
+    "slv1.master": 0,
+    "slv1.detune": 64,
+    "slv1.fine": 71,
+    "slv2.type": 1,
+    "slv2.master": 0,
+    "slv2.detune": 76,
+    "slv2.fine": 66,
+    "slv3.type": 1,
+    "slv3.master": 0,
+    "slv3.detune": 83,
+    "slv3.fine": 50,
+    "cmix.type": 1,
+    "cmix.src1": 2,
+    "slv1.level": 127,
+    "cmix.src2": 3,
+    "slv2.level": 127,
+    "cmix.src3": 4,
+    "slv3.level": 91,
+    "csw.on": 1,
+    "csw.level": 124,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 127,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O2",
+   "modules": [
+    "X-Fade1 (X-Fade, type 18)"
+   ],
+   "fields": {
+    "dry.mode": 1,
+    "dry.source": 3,
+    "dry.xfade": 39,
+    "route.dry.xfadeMod.src": 15,
+    "route.dry.xfadeMod.amount": 127
+   }
+  },
+  {
+   "block": "O1 after O2",
+   "modules": [
+    "ADSR-Env1 (ADSR, type 20)"
+   ],
+   "fields": {
+    "post.shape": 0,
+    "post.attack": 21,
+    "post.decay": 77,
+    "post.sustain": 127,
+    "post.release": 28,
+    "post.invert": 0,
+    "post.on": 1,
+    "post.position": 1
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "K. v.d. Maarel (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 115
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K3: Carrier Select / in"
+ ],
+ "knobs": [
+  {
+   "label": "Vocoder Level",
+   "nord": "K4: Vocoder1 / outgain",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Sensitivity",
+   "nord": "K6: Sensitivity / gain",
+   "targets": [
+    {
+     "field": "vsm.amp",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 73
+  },
+  {
+   "label": "Crossfade",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "dry.xfade",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 39
+  },
+  {
+   "label": "Smoothing",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vsm.time",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 58
+  },
+  {
+   "label": "Attack",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "post.attack",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 21
+  },
+  {
+   "label": "Release",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "post.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 28
+  },
+  {
+   "label": "Fifth Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "slv3.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 91
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -7.4
+}

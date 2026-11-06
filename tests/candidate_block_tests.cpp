@@ -1,5 +1,6 @@
 // Bit-exact tests of the modules of the candidate "Try:" presets: OscSlvE (type 13),
-// Sample&Hold (53), LogicInv (70), GainControl (44), 4-1Switch (79) and FormantOsc (96),
+// Sample&Hold (53), LogicInv (70), GainControl (44), 4-1Switch (79), FormantOsc (96), LevAdd (112)
+// and 1-4Switch (88),
 // against the reference vectors in tests/vectors/candidates. Every output word of every
 // row must be equal (0 LSB).
 #include "core/candidate_modules.h"
@@ -94,6 +95,11 @@ int main()
         syd::GainControl gc;
         syd::Switch4 sw;
         syd::FormantOsc fo;
+        syd::LevAdd la;
+        la.setParams (param (c, "offset", 64), param (c, "unipolar"));
+        syd::Switch14 s14;
+        s14.setLevel (param (c, "level", 127));
+        s14.setMute (param (c, "mute"));
         if (c.module == "OscSlvE")
         {
             slv.setParam (syd::OscSlvE::Param::detune, param (c, "detune", 64));
@@ -129,6 +135,10 @@ int main()
                 got[0] = gc.processSample (in[0], in[1]);
             else if (c.module == "Switch4")
                 got[0] = sw.processSample (in[0]);
+            else if (c.module == "LevAdd")
+                got[0] = la.processSample (in[0]);
+            else if (c.module == "Switch14")
+                got[0] = s14.processSample (in[0]);
             else
             {
                 if (i % 4 == 0)
