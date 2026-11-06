@@ -141,7 +141,7 @@ public:
     // Ramp slots of the web archive blocks (chain_archive.cpp), at the end of the slot table.
     static constexpr int archiveRampSlots = 24;
     // Ramp slots of the later candidate blocks (chain_more.cpp), after all others.
-    static constexpr int moreRampSlots = 4;
+    static constexpr int moreRampSlots = 8;
 
 private:
     struct Voice
@@ -182,6 +182,9 @@ private:
         PortamentoA portA;
         PortamentoB portB;
         EqShelving noiseShelf; // nshelf.on: EqShelving on the C2 noise (later candidates)
+        SampleHold subSh[2];   // C13 sub-octave squares: two toggles (later candidates)
+        Word subInv[2] {};     // their LogicInv outputs (control rate, held)
+        Smooth vcaSm;          // vca.module = smooth gate: the Smooth of the VCA's gate
         VocoderSynthesis syn;
         // Control-rate outputs (held between ticks) and the oscillators' Slv words.
         Word lfoOut[2] {}, menvOut = 0, vcaOut = 0, postOut = 0, portOut = 0;
@@ -320,6 +323,10 @@ private:
     void archiveRampWrite (int a, Word w) noexcept;
 
     // Blocks of the later candidate presets (chain_more.cpp)
+    FilterA vfA;          // B4 FilterA
+    LevAdd subAdd[2];     // C13: the LevAdd of each toggle (stateless)
+    GainControl vcaGc;    // C5 as a GainControl (stateless)
+    Word carrierVca (Word s, const Voice& v) const noexcept;
     void applyMoreParams (const Patch& p, bool force) noexcept;
     void resetMore() noexcept;
     Word lfoMaster (const LfoParams& l, const Voice& v) const noexcept;

@@ -456,7 +456,8 @@ void Chain::applyParams (const Patch& p, bool force) noexcept
     {
         const int levels[pv::numCarrierSources] = { p.osc1.level, p.osc2.level, p.slv[0].level, p.slv[1].level,
                                                     p.slv[2].level, p.noiseLevel, p.sbLevel, p.drumLevel,
-                                                    p.nkeyLevel, p.vdivALevel, p.vdivBLevel, p.slv4.level, p.spkLevel };
+                                                    p.nkeyLevel, p.vdivALevel, p.vdivBLevel, p.slv4.level, p.spkLevel,
+                                                    p.subLevel[0], p.subLevel[1] };
         for (int k = 0; k < 3; ++k)
         {
             const int src = p.cmixSrc[static_cast<std::size_t> (k)];
@@ -1109,12 +1110,17 @@ void Chain::controlTick() noexcept
         if (cur.vcaOn != 0)
         {
             const Word vg = cur.vcaGate == pv::gateVoiceEnv ? vefGate : g;
-            v.vcaOut = cur.vcaModule == pv::envModEnv ? v.vcaM.tick (vg) : v.vca.tick (vg);
+            v.vcaOut = cur.vcaModule == pv::envModEnv     ? v.vcaM.tick (vg)
+                       : cur.vcaModule == pv::envSmoothGate ? v.vcaSm.tick (vg) // later candidates
+                                                            : v.vca.tick (vg);
         }
         if (cur.drumOn != 0)
             v.drum.controlTick (g, DrumSynth::velUnpatched, note);
         if (cur.spkOn != 0)
             v.spkInv = LogicInv::tick (v.spkSh.value()); // C11: the S&H output of the last sample
+        if (cur.subOn != 0)
+            for (int k = 0; k < 2; ++k)
+                v.subInv[k] = LogicInv::tick (v.subSh[k].value()); // C13: the toggles' last outputs
         if (! shared && cur.postOn != 0)
             v.postOut = v.post.tick (g); // O1 per voice, after the synthesis or after O3
     }
@@ -1199,6 +1205,16 @@ Word Chain::voiceCarrier (int i) noexcept
         const Word hp = v.spkF.processSample (sq, note, routeValue (cur.spkFm, v)).hp;
         src[pv::csrcSpike] = spkGc.processSample (hp, sq);
     }
+    if (cur.subOn != 0)
+    {
+        // C13 sub-octave squares (later candidates): toggle A on the trigger source, toggle B
+        // on toggle A's output of this sample, each through its LevAdd.
+        const int t = cur.subTrig;
+        const Word a = v.subSh[0].processSample (t >= 0 && t < pv::numCarrierSources ? src[t] : 0, v.subInv[0]);
+        const Word b = v.subSh[1].processSample (a, v.subInv[1]);
+        src[pv::csrcSubA] = subAdd[0].processSample (a);
+        src[pv::csrcSubB] = subAdd[1].processSample (b);
+    }
     if (cur.drumOn != 0)
         src[pv::csrcDrum] = v.drum.processSample();
     // P2 blocks: C9 noise key (the C2 noise gated by the filtered voice), C10 voice divider.
@@ -1261,7 +1277,7 @@ Word Chain::voiceCarrier (int i) noexcept
 
     const bool vca = cur.vcaOn != 0;
     if (vca && cur.vcaPosition == pv::vcaBeforeFilter)
-        s = Adsr::vca (s, v.vcaOut);
+        s = carrierVca (s, v);
     switch (cur.cfType)
     {
         case pv::cfFilterE:
@@ -1288,7 +1304,7 @@ Word Chain::voiceCarrier (int i) noexcept
     if (cur.shelfPosition == pv::shelfCarrier)
         s = v.shelf.processSample (s);
     if (vca && cur.vcaPosition != pv::vcaBeforeFilter)
-        s = Adsr::vca (s, v.vcaOut);
+        s = carrierVca (s, v);
     return s;
 }
 
@@ -1420,6 +1436,8 @@ StereoWord Chain::processSample (Word inL, Word inR) noexcept
         m = pick (vfD.processSample (m, 0, 0), cur.vfOutD);
     else if (cur.vfType == pv::vfFilterF)
         m = vfF.processSample (m, noteSignal (0), 0, 0); // B4 FilterF, KBT on voice 0's note
+    else if (cur.vfType == pv::vfFilterA)
+        m = vfA.processSample (m); // B4 FilterA (later candidates)
     if (cur.ptrkOn != 0)
         ptrkEf.processSample (m); // pitch tracker: on the B4 output (Kurt Voco)
     if (cur.eqOn != 0)

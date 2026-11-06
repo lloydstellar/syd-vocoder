@@ -300,3 +300,7 @@ nshelf.freq
 nshelf.gain
 nshelf.inLevel
 oeq.inLevel
+vf.freqA
+sub.offsetA
+sub.offsetB
+vca.smooth

@@ -221,6 +221,10 @@ const Field fields[] = {
     FI ("nshelf.mode", p.nshelfMode), FI ("nshelf.inLevel", p.nshelfInLevel),
     FI ("oeq.on", p.oeqOn), FI ("oeq.freq", p.oeqFreq), FI ("oeq.gain", p.oeqGain), FI ("oeq.bw", p.oeqBw),
     FI ("oeq.inLevel", p.oeqInLevel),
+    FI ("vf.freqA", p.vfFreqA), FI ("sub.on", p.subOn), FI ("sub.trig", p.subTrig),
+    FI ("sub.offsetA", p.subOffset[0]), FI ("sub.unipolarA", p.subUnipolar[0]), FI ("sub.levelA", p.subLevel[0]),
+    FI ("sub.offsetB", p.subOffset[1]), FI ("sub.unipolarB", p.subUnipolar[1]), FI ("sub.levelB", p.subLevel[1]),
+    FI ("vca.smooth", p.vcaSmooth), FI ("vca.shift", p.vcaShift),
 };
 
 #undef FI

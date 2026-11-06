@@ -136,6 +136,45 @@ inline Patch vocoderSuperb()
     return p;
 }
 
+// MultiVoc.pch (3.0, Rob Hordijk): common area FilterA 88 on the voice, the Vocoder (identity,
+// Level 64, emphasis on) on PolyAreaIn left, 2Output 127. Poly area: MasterOsc (KBT on) ->
+// OscSlvB (64/64, PW 64, PW MA 32 from an LFOSlvE 72 on the default master); two
+// Sample&Hold / LogicInv toggles, the first triggered by the slave, the second by the first,
+// each through a LevAdd 32 (bipolar); Mixer3 127 / 127 / 127; GainControl (Lvl Shift off)
+// with a Smooth 42 of the keyboard gate; 1Output 115 to PolyAreaIn left. Bend 2, Micro 2 voices.
+inline Patch multiVoc()
+{
+    Patch p;
+    p.archSynthesis = pv::synthShared;
+    p.midiVoices = 2;
+    p.midiBendRange = 2;
+    p.vfType = pv::vfFilterA;
+    p.vfFreqA = 88;
+    p.vocLevel = 64;
+    p.vocEmphasis = 1;
+    p.osc1 = OscParams { .type = pv::oscMaster, .coarse = 64, .fine = 64, .kbt = 1 };
+    p.slv[0] = SlaveParams { .type = pv::slvPulse, .master = 0, .detune = 64, .fine = 64, .pw = 64, .level = 127,
+                             .pwm = Route { .src = pv::srcLfo1, .amount = 32 } };
+    p.lfo[0] = LfoParams { .on = 1, .mode = pv::lfoSlave, .rate = 72, .slaveKind = pv::slaveE };
+    p.subOn = 1;
+    p.subTrig = pv::csrcSlv1;
+    p.subOffset = { 32, 32 };
+    p.subUnipolar = { 0, 0 };
+    p.subLevel = { 127, 127 };
+    p.cmixType = pv::cmixMixer3;
+    p.cmixSrc = { pv::csrcSlv1, pv::csrcSubA, pv::csrcSubB };
+    p.vcaOn = 1;
+    p.vcaModule = pv::envSmoothGate;
+    p.vcaGate = pv::gateKeyboard;
+    p.vcaPosition = pv::vcaBeforeFilter;
+    p.vcaSmooth = 42;
+    p.vcaShift = 0;
+    p.voiceOutLevel = 115;
+    p.voicePlus6 = 0;
+    p.outLevel = 127;
+    return p;
+}
+
 using MoreFixtureFn = Patch (*)();
 
 inline MoreFixtureFn moreFixtureForPreset (std::string_view id)
@@ -143,6 +182,7 @@ inline MoreFixtureFn moreFixtureForPreset (std::string_view id)
     if (id == "try-manhattantrans") return manhattanTrans;
     if (id == "try-vocoderstarter") return vocoderStarter;
     if (id == "try-vocodersuperb") return vocoderSuperb;
+    if (id == "try-multivoc") return multiVoc;
     return nullptr;
 }
 
@@ -151,6 +191,7 @@ inline MoreFixtureFn moreFixtureForCase (std::string_view caseName)
     if (caseName == "preset_try_manhattantrans") return manhattanTrans;
     if (caseName == "preset_try_vocoderstarter") return vocoderStarter;
     if (caseName == "preset_try_vocodersuperb") return vocoderSuperb;
+    if (caseName == "preset_try_multivoc") return multiVoc;
     return nullptr;
 }
 } // namespace syd::fixtures

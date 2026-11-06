@@ -67,7 +67,7 @@ int main()
     // 20 shipped presets, Deep Vocoder first, then by name
     // (case-insensitive); the chosen candidates lost their "Try: " prefix, their ids stay.
     // After them the candidates offered for testing, named "Try: <name>", in a fixed order.
-    const char* tryIds[] = { "try-vocoderstarter", "try-vocodersuperb" };
+    const char* tryIds[] = { "try-vocoderstarter", "try-vocodersuperb", "try-multivoc" };
     constexpr int numTry = static_cast<int> (std::size (tryIds));
     expect (a->getNumPrograms() == 20 + numTry && a->numPresets() == 20 + numTry,
             "20 programs plus the candidates = the shipped presets");

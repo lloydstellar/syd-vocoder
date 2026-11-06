@@ -103,6 +103,51 @@ private:
     Word levelW = 0x7fffff, y1 = 0;
 };
 
+// ---- LevAdd (type 112), audio rate (later candidates) ----------------------------------
+// out = lim(in + offset). Offset word: 127 gives 1/4; else bipolar (v << 15) - 1/4,
+// unipolar v << 14. The Offset ramps (shift 4): word() and setWord().
+class LevAdd
+{
+public:
+    using Word = dsp24::Word;
+    void setParams (int offset, int unipolar) noexcept;
+    Word word() const noexcept;
+    void setWord (Word w) noexcept { offsetW = w; }
+    Word processSample (Word x) const noexcept
+    {
+        using namespace dsp24;
+        return accToWord (accFromWord (x) + accFromWord (offsetW));
+    }
+
+private:
+    int offset = 64;
+    bool unipolar = false;
+    Word offsetW = 0;
+};
+
+// ---- 1-4Switch (type 88), audio rate (later candidates) --------------------------------
+// The selected output carries lim(L x), a truncated product (at level 127, L = 0x7fffff, a
+// positive input loses one LSB); the other three outputs carry 0. The level ramps (shift 4).
+class Switch14
+{
+public:
+    using Word = dsp24::Word;
+    void setLevel (int v) noexcept;
+    Word word() const noexcept;
+    void setWord (Word w) noexcept { levelW = w; }
+    void setMute (int v) noexcept { mute = v != 0; }
+    Word processSample (Word x) const noexcept // the selected output
+    {
+        using namespace dsp24;
+        return mute ? 0 : accToWord (mpy (levelW, x));
+    }
+
+private:
+    int level = 127;
+    bool mute = false;
+    Word levelW = 0x7fffff;
+};
+
 // ---- FormantOsc (type 96) --------------------------------------------------------------
 // Control part (24 kHz): MasterOsc pitch -> frequency word f (also the Slv output) and the
 // timbre seed. Audio part: four sub-steps per sample of a one-pole lowpass towards a

@@ -116,7 +116,7 @@ bool archiveMixerMorphWord (const Patch& p, int k, dsp24::Word& w) noexcept
         const char* names[pv::numCarrierSources] = { "osc1.level", "osc2.level", "slv1.level", "slv2.level",
                                                      "slv3.level", "noise.level", "sb.level", "drum.level",
                                                      "nkey.level", "vdiv.aLevel", "vdiv.bLevel", "slv4.level",
-                                                     "spk.level" };
+                                                     "spk.level", "sub.levelA", "sub.levelB" };
         for (int n = 0; n < pv::numCarrierSources; ++n)
             i[static_cast<std::size_t> (n)] = patchValueIndex (names[n]);
         return i;

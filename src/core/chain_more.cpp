@@ -14,6 +14,7 @@ using dsp24::Word;
 enum MoreSlot
 {
     mNshelfFreq, mNshelfGain, mNshelfIn, mOeqIn,
+    mVfAFreq, mSubOffsetA, mSubOffsetB, mVcaSmooth,
     numMoreSlots
 };
 
@@ -23,7 +24,8 @@ static_assert (numMoreSlots == Chain::moreRampSlots);
 
 const char* moreRampSlotName (int a) noexcept
 {
-    static const char* names[numMoreSlots] = { "nshelf.freq", "nshelf.gain", "nshelf.inLevel", "oeq.inLevel" };
+    static const char* names[numMoreSlots] = { "nshelf.freq", "nshelf.gain", "nshelf.inLevel", "oeq.inLevel",
+                                               "vf.freqA", "sub.offsetA", "sub.offsetB", "vca.smooth" };
     return a >= 0 && a < numMoreSlots ? names[a] : "";
 }
 
@@ -38,10 +40,26 @@ Word Chain::lfoMaster (const LfoParams& l, const Voice& v) const noexcept
     return LfoSlave::defaultMaster;
 }
 
+// The C5 VCA: the ADSR or Mod-Env word as gain, or a GainControl with the smoothed gate.
+Word Chain::carrierVca (Word s, const Voice& v) const noexcept
+{
+    return cur.vcaModule == pv::envSmoothGate ? vcaGc.processSample (s, v.vcaOut) : Adsr::vca (s, v.vcaOut);
+}
+
 void Chain::applyMoreParams (const Patch& p, bool force) noexcept
 {
     const Patch& o = cur;
 #define CH(field) (force || p.field != o.field)
+    if (CH (vfFreqA)) vfA.setParam (FilterA::frequency, p.vfFreqA);
+    for (int k = 0; k < 2; ++k)
+    {
+        const auto u = static_cast<std::size_t> (k);
+        if (CH (subOffset[u]) || CH (subUnipolar[u]))
+            subAdd[k].setParams (p.subOffset[u], p.subUnipolar[u]);
+    }
+    if (CH (vcaShift)) vcaGc.setShift (p.vcaShift);
+    for (auto& v : voice)
+        if (CH (vcaSmooth)) v.vcaSm.setTime (p.vcaSmooth);
     for (auto& v : voice)
     {
         if (CH (nshelfFreq)) v.noiseShelf.setParam (EqShelving::freq, p.nshelfFreq);
@@ -61,8 +79,15 @@ void Chain::applyMoreParams (const Patch& p, bool force) noexcept
 
 void Chain::resetMore() noexcept
 {
+    vfA.reset();
     for (auto& v : voice)
+    {
         v.noiseShelf.reset();
+        v.subSh[0].reset();
+        v.subSh[1].reset();
+        v.subInv[0] = v.subInv[1] = 0;
+        v.vcaSm.reset();
+    }
     for (auto& ob : outs)
         ob.oeq.reset();
 }
@@ -76,6 +101,10 @@ int Chain::moreRampShift (int a) const noexcept
         case mNshelfGain:
         case mNshelfIn: return p.noiseOn != 0 && p.nshelfOn != 0 ? 5 : 0; // EqShelving: Freq, Gain, Input Lvl 5
         case mOeqIn: return p.oeqOn != 0 ? 4 : 0;                          // EqMid: Input Lvl 4, the others at once
+        case mVfAFreq: return p.vfType == pv::vfFilterA ? 4 : 0;          // FilterA Frequency 4
+        case mSubOffsetA:
+        case mSubOffsetB: return p.subOn != 0 ? 4 : 0;                    // LevAdd Offset 4
+        case mVcaSmooth: return p.vcaOn != 0 && p.vcaModule == pv::envSmoothGate ? 5 : 0; // Smooth Time 5
         default: return 0;
     }
 }
@@ -89,6 +118,10 @@ Word Chain::moreRampTarget (int a) const noexcept
         case mNshelfGain:
         case mNshelfIn: return v.noiseShelf.word (nshelfParam[a - mNshelfFreq]);
         case mOeqIn: return outs[0].oeq.word (EqMid::inputLevel);
+        case mVfAFreq: return vfA.word (FilterA::frequency);
+        case mSubOffsetA:
+        case mSubOffsetB: return subAdd[a - mSubOffsetA].word();
+        case mVcaSmooth: return v.vcaSm.word();
         default: return 0;
     }
 }
@@ -106,6 +139,13 @@ void Chain::moreRampWrite (int a, Word w) noexcept
         case mOeqIn:
             for (auto& ob : outs)
                 ob.oeq.setWord (EqMid::inputLevel, w);
+            break;
+        case mVfAFreq: vfA.setWord (FilterA::frequency, w); break;
+        case mSubOffsetA:
+        case mSubOffsetB: subAdd[a - mSubOffsetA].setWord (w); break;
+        case mVcaSmooth:
+            for (auto& v : voice)
+                v.vcaSm.setWord (w);
             break;
         default: break;
     }

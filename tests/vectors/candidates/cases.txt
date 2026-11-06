@@ -93,3 +93,27 @@ p pma1 0
 p pma2 90
 p phase 3759363
 end
+case levadd_bipolar32 LevAdd 6000
+in in
+out out
+p offset 32
+p unipolar 0
+end
+case levadd_bipolar127 LevAdd 6000
+in in
+out out
+p offset 127
+p unipolar 0
+end
+case levadd_unipolar90 LevAdd 6000
+in in
+out out
+p offset 90
+p unipolar 1
+end
+case levadd_bipolar0 LevAdd 6000
+in in
+out out
+p offset 0
+p unipolar 0
+end

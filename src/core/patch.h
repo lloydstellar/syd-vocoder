@@ -64,8 +64,8 @@ enum { synthPerVoice = 0, synthShared = 1 };
 enum { modDirect = 0, modMixer3 = 1, modXFade = 2 };
 // mod.mixer.srcN
 enum { modSrcOff = 0, modSrcVoiceL = 1, modSrcVoiceR = 2, modSrcNoise1 = 3, modSrcNoise2 = 4 };
-// vf.type (vfFilterF: web archive presets)
-enum { vfOff = 0, vfFilterB = 1, vfFilterD = 2, vfFilterF = 3 };
+// vf.type (vfFilterF: web archive presets; vfFilterA: more candidate presets, MultiVoc)
+enum { vfOff = 0, vfFilterB = 1, vfFilterD = 2, vfFilterF = 3, vfFilterA = 4 };
 // vf.outD, cf.mode for FilterC/FilterD outputs
 enum { outLP = 0, outBP = 1, outHP = 2 };
 // oscN.type
@@ -84,6 +84,7 @@ enum { csrcOsc1 = 0, csrcOsc2 = 1, csrcSlv1 = 2, csrcSlv2 = 3, csrcSlv3 = 4, csr
        csrcDrum = 7, csrcNoiseKey = 8, csrcDivA = 9, csrcDivB = 10,
        csrcSlv4 = 11, // web archive presets: slave 4
        csrcSpike = 12, // candidate presets: the C11 spike pulse (PulseVocoder)
+       csrcSubA = 13, csrcSubB = 14, // more candidate presets: the C13 sub-octave squares (MultiVoc)
        numCarrierSources, csrcOff = 99 };
 // cf.type (cfFilterB: added for the web archive presets, FilterB 87 as the C4 carrier
 // filter, cf.freq is its Frequency; also used by hazardvocodermix3_V2) (cfFormantBank: the C4 formant bank, HarmonySisters)
@@ -107,8 +108,8 @@ enum { olfoOff = 0, olfoLfoA = 1, olfoLfoC = 2, olfoSlave = 3 };
 // postAfterOmix (candidate presets): after the O13 output mixer behind the chorus
 // postBeforeDry (candidate presets): on the wet input of O2, after O7 at comp.out.position 1
 enum { postAfterSynth = 0, postAfterShelf = 1, postAfterOmix = 2, postBeforeDry = 3 };
-// vca.module: the C5 envelope module
-enum { envAdsr = 0, envModEnv = 1 };
+// vca.module: the C5 envelope module (envSmoothGate: more candidate presets, MultiVoc)
+enum { envAdsr = 0, envModEnv = 1, envSmoothGate = 2 };
 // port.mode
 enum { portOff = 0, portA = 1, portB = 2 };
 // dry.mode
@@ -486,6 +487,18 @@ struct Patch
     // before O2).
     int nshelfOn = 0, nshelfFreq = 60, nshelfGain = 64, nshelfMode = 0, nshelfInLevel = 127;
     int oeqOn = 0, oeqFreq = 60, oeqGain = 64, oeqBw = 0, oeqInLevel = 127;
+    // MultiVoc (Rob Hordijk): vf.type = pv::vfFilterA is a FilterA (type 86) on the voice
+    // with Frequency vfFreqA. C13 sub-octave squares, per voice: a Sample&Hold (53) triggered
+    // by carrier source subTrig samples a LogicInv (70, control rate) of its own output (a
+    // square an octave below the trigger); a second one triggered by the first (two octaves
+    // below); each through a LevAdd (112, Offset subOffset, Polarity subUnipolar) is carrier
+    // source csrcSubA / csrcSubB at mixer level subLevel. vca.module = pv::envSmoothGate: the C5
+    // VCA is a GainControl (44, Lvl Shift vcaShift) whose control is a Smooth (39, Time
+    // vcaSmooth) of the VCA's gate.
+    int vfFreqA = 64;
+    int subOn = 0, subTrig = pv::csrcSlv1;
+    std::array<int, 2> subOffset { 64, 64 }, subUnipolar { 0, 0 }, subLevel { 127, 127 };
+    int vcaSmooth = 64, vcaShift = 0;
 
     bool operator== (const Patch&) const = default;
 };
