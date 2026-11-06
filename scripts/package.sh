@@ -74,10 +74,13 @@ mkdir -p dist
 if [ "$OS" = macos ]; then
     BIN="$STAGE/$TOP/Syd Vocoder.vst3/Contents/MacOS/Syd Vocoder"
     ARCHS=$(lipo -archs "$BIN")
-    case " $ARCHS " in
-        *" arm64 "*" x86_64 "*|*" x86_64 "*" arm64 "*) ARCH=universal ;;
-        *) ARCH=$(echo "$ARCHS" | tr ' ' '-'); echo "warning: not a universal binary ($ARCHS)" >&2 ;;
-    esac
+    case " $ARCHS " in *" arm64 "*) HAS_ARM=1 ;; *) HAS_ARM=0 ;; esac
+    case " $ARCHS " in *" x86_64 "*) HAS_X86=1 ;; *) HAS_X86=0 ;; esac
+    if [ "$HAS_ARM$HAS_X86" = 11 ]; then
+        ARCH=universal
+    else
+        ARCH=$(echo "$ARCHS" | tr ' ' '-'); echo "warning: not a universal binary ($ARCHS)" >&2
+    fi
     xattr -cr "$STAGE/$TOP/Syd Vocoder.vst3" 2>/dev/null || true
     codesign --force --deep -s - "$STAGE/$TOP/Syd Vocoder.vst3"
     codesign --verify --deep --strict "$STAGE/$TOP/Syd Vocoder.vst3"
