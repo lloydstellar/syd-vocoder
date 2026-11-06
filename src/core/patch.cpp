@@ -233,6 +233,8 @@ const Field fields[] = {
     FI ("cch.levelL", p.cchLevelL), FI ("cch.levelR", p.cchLevelR),
     FI ("osw.on", p.oswOn), FI ("osw.level", p.oswLevel), FI ("ogc.on", p.ogcOn), FI ("ogc.shift", p.ogcShift),
     FI ("ogc.ctl", p.ogcCtl),
+    FI ("vsm.on", p.vsmOn), FI ("vsm.amp", p.vsmAmp), FI ("vsm.time", p.vsmTime),
+    FROUTE ("route.dry.xfadeMod", p.dryXfMod),
 };
 
 #undef FI

@@ -141,7 +141,7 @@ public:
     // Ramp slots of the web archive blocks (chain_archive.cpp), at the end of the slot table.
     static constexpr int archiveRampSlots = 24;
     // Ramp slots of the later candidate blocks (chain_more.cpp), after all others.
-    static constexpr int moreRampSlots = 19;
+    static constexpr int moreRampSlots = 22;
 
 private:
     struct Voice
@@ -331,6 +331,8 @@ private:
     EqShelving vsh[2];    // B5b voice shelving
     Mixer3 cchMix;        // C14: the sum of the carrier chorus outputs (stateless)
     GainControl ogc;      // O16 GainControl (stateless)
+    Smooth vsmSm;         // the smoothed voice envelope (route source srcVoiceEnvSmooth)
+    Word vsmAmpW = 0, vsmOut = 0;
     std::array<Word, maxPerVoiceVoices> carIn {}; // each section's carrier into the synthesis (dry.source carrier)
     Word carrierVca (Word s, const Voice& v) const noexcept;
     void applyMoreParams (const Patch& p, bool force) noexcept;

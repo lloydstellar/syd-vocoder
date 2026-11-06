@@ -231,6 +231,44 @@ inline Patch basicVocoderPeck()
     return p;
 }
 
+// VocCarrierSwitch.pch (3.0, all in the poly area): two Amplifiers 127 on the voice; an
+// EnvFollower (0/20) after them, through an Amplifier 73 and a Smooth 58 into the X-Fade's
+// modulation input (MA 127). MasterOsc (pitch 52, KBT on) with three OscSlvC (64/71, 76/66,
+// 83/50) in a Mixer3 127 / 127 / 91, a 4-1Switch (input 1, level 124) to the Vocoder and the
+// X-Fade's input 1. Vocoder identity, Level 127, emphasis on, to input 2 (crossfade 39). ADSR
+// (Log 21/77/127/28, keyboard) after the X-Fade; 2Output 115. Bend 2.
+inline Patch vocCarrierSwitch()
+{
+    Patch p;
+    p.midiBendRange = 2;
+    p.vgGain = GainStage {}.add (lawAmp, 127).add (lawAmp, 127);
+    p.vefAttack = 0;
+    p.vefRelease = 20;
+    p.vsmOn = 1;
+    p.vsmAmp = 73;
+    p.vsmTime = 58;
+    p.osc1 = OscParams { .type = pv::oscMaster, .coarse = 52, .fine = 64, .kbt = 1 };
+    p.slv[0] = SlaveParams { .type = pv::slvSaw, .master = 0, .detune = 64, .fine = 71, .level = 127 };
+    p.slv[1] = SlaveParams { .type = pv::slvSaw, .master = 0, .detune = 76, .fine = 66, .level = 127 };
+    p.slv[2] = SlaveParams { .type = pv::slvSaw, .master = 0, .detune = 83, .fine = 50, .level = 91 };
+    p.cmixType = pv::cmixMixer3;
+    p.cmixSrc = { pv::csrcSlv1, pv::csrcSlv2, pv::csrcSlv3 };
+    p.cswOn = 1;
+    p.cswLevel = 124;
+    p.vcaOn = 0;
+    p.vocLevel = 127;
+    p.vocEmphasis = 1;
+    p.dryMode = pv::dryXFade;
+    p.drySource = pv::dryCarrier;
+    p.dryXFade = 39;
+    p.dryXfMod = Route { .src = pv::srcVoiceEnvSmooth, .amount = 127 };
+    p.postOn = 1;
+    p.postPosition = pv::postAfterShelf;
+    p.post = EnvParams { .shape = 0, .attack = 21, .decay = 77, .sustain = 127, .release = 28 };
+    p.outLevel = 115;
+    return p;
+}
+
 using MoreFixtureFn = Patch (*)();
 
 inline MoreFixtureFn moreFixtureForPreset (std::string_view id)
@@ -240,6 +278,7 @@ inline MoreFixtureFn moreFixtureForPreset (std::string_view id)
     if (id == "try-vocodersuperb") return vocoderSuperb;
     if (id == "try-multivoc") return multiVoc;
     if (id == "try-basicvocoder-peck") return basicVocoderPeck;
+    if (id == "try-voccarrierswitch") return vocCarrierSwitch;
     return nullptr;
 }
 
@@ -250,6 +289,7 @@ inline MoreFixtureFn moreFixtureForCase (std::string_view caseName)
     if (caseName == "preset_try_vocodersuperb") return vocoderSuperb;
     if (caseName == "preset_try_multivoc") return multiVoc;
     if (caseName == "preset_try_basicvocoder_peck") return basicVocoderPeck;
+    if (caseName == "preset_try_voccarrierswitch") return vocCarrierSwitch;
     return nullptr;
 }
 } // namespace syd::fixtures

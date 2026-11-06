@@ -993,6 +993,7 @@ Word Chain::routeValue (const Route& r, const Voice& v) const noexcept
         case pv::srcPitchTrack: return ptrkOut;
         case pv::srcVoiceIn: return voiceIn;
         case pv::srcVoicePitch: return vptOut;
+        case pv::srcVoiceEnvSmooth: return vsmOut; // later candidates
         default: return 0;
     }
 }
@@ -1041,6 +1042,8 @@ void Chain::controlTick() noexcept
 {
     // Runs between the block counter 4 sample and the next one.
     vefCtl = vef.value();
+    if (cur.vsmOn != 0)
+        vsmOut = vsmSm.tick (Amplifier::apply (vefCtl, vsmAmpW)); // later candidates: the smoothed voice envelope
     // Blocks added for further presets.
     tickOutputLfos();
     if (cur.ptrkOn != 0)
@@ -1361,7 +1364,8 @@ StereoWord Chain::outputChain (OutBlocks& ob, const Voice& v, Word postOut, Word
         if (cur.dryEnvOn != 0)
             dry = Adsr::vca (dry, ob.dryEnvOut);
         const Word a = cur.dryWetFirst != 0 ? x : dry, b = cur.dryWetFirst != 0 ? dry : x;
-        x = cur.dryMode == pv::dryXFade ? dryXf.processSample (a, b, 0) : dryMix.processSample (a, b, 0);
+        x = cur.dryMode == pv::dryXFade ? dryXf.processSample (a, b, routeValue (cur.dryXfMod, v))
+                                        : dryMix.processSample (a, b, 0);
     }
     if (cur.oswOn != 0)
         x = ob.osw.processSample (x); // O16 (later candidates): the 1-4Switch's selected output

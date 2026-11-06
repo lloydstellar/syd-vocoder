@@ -130,6 +130,7 @@ enum { srcNone = 0, srcLfo1 = 1, srcLfo2 = 2, srcVoiceEnv = 3, srcModEnv = 4, sr
        srcOutEnv = 6, srcPortamento = 7, srcConst = 8, srcOutLfo1 = 9, srcOutLfo2 = 10, srcRingEnv = 11,
        srcPitchTrack = 12, srcVoiceIn = 13,
        srcVoicePitch = 14, // web archive candidates: the voice level path (vpt.*)
+       srcVoiceEnvSmooth = 15, // more candidate presets: the smoothed voice envelope (vsm.*)
        numRouteSources };
 } // namespace pv
 
@@ -509,6 +510,12 @@ struct Patch
     std::array<int, 2> vshOn { 0, 0 }, vshFreq { 60, 60 }, vshGain { 64, 64 }, vshMode { 0, 0 }, vshInLevel { 127, 127 };
     int cchOn = 0, cchDetune = 64, cchAmount = 64, cchLevelL = 127, cchLevelR = 127;
     int oswOn = 0, oswLevel = 127, ogcOn = 0, ogcShift = 0, ogcCtl = pv::srcNone;
+    // VocCarrierSwitch (Kees van der Maarel): route source srcVoiceEnvSmooth is the voice
+    // envelope (the VEF) through an Amplifier (type 81, Gain vsmAmp) and a Smooth (39, Time
+    // vsmTime) at control rate. dryXfMod: the O2 X-Fade's modulation input (amount = its
+    // Balance MA).
+    int vsmOn = 0, vsmAmp = 64, vsmTime = 64;
+    Route dryXfMod;
 
     bool operator== (const Patch&) const = default;
 };

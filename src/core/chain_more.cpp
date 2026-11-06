@@ -16,7 +16,7 @@ enum MoreSlot
     mNshelfFreq, mNshelfGain, mNshelfIn, mOeqIn,
     mVfAFreq, mSubOffsetA, mSubOffsetB, mVcaSmooth,
     mVsh1Freq, mVsh1Gain, mVsh1In, mVsh2Freq, mVsh2Gain, mVsh2In, mCchDetune, mCchAmount, mCchLevelL, mCchLevelR,
-    mOswLevel,
+    mOswLevel, mDryXfMod, mVsmAmp, mVsmTime,
     numMoreSlots
 };
 
@@ -30,7 +30,7 @@ const char* moreRampSlotName (int a) noexcept
                                                "vf.freqA", "sub.offsetA", "sub.offsetB", "vca.smooth",
                                                "vsh1.freq", "vsh1.gain", "vsh1.inLevel", "vsh2.freq", "vsh2.gain",
                                                "vsh2.inLevel", "cch.detune", "cch.amount", "cch.levelL", "cch.levelR",
-                                               "osw.level" };
+                                               "osw.level", "dry.xfadeMod", "vsm.amp", "vsm.time" };
     return a >= 0 && a < numMoreSlots ? names[a] : "";
 }
 
@@ -82,6 +82,9 @@ void Chain::applyMoreParams (const Patch& p, bool force) noexcept
     for (auto& ob : outs)
         if (CH (oswLevel)) ob.osw.setLevel (p.oswLevel);
     if (CH (ogcShift)) ogc.setShift (p.ogcShift);
+    if (CH (vsmAmp)) vsmAmpW = Amplifier::gainWord (p.vsmAmp);
+    if (CH (vsmTime)) vsmSm.setTime (p.vsmTime);
+    if (CH (dryXfMod.amount)) dryXf.setParam (XFade::mod, p.dryXfMod.amount); // after chain.cpp's MA 0
     for (auto& v : voice)
         if (CH (vcaSmooth)) v.vcaSm.setTime (p.vcaSmooth);
     for (auto& v : voice)
@@ -107,6 +110,8 @@ void Chain::resetMore() noexcept
     vsh[0].reset();
     vsh[1].reset();
     carIn.fill (0);
+    vsmSm.reset();
+    vsmOut = 0;
     for (auto& v : voice)
     {
         v.noiseShelf.reset();
@@ -143,6 +148,9 @@ int Chain::moreRampShift (int a) const noexcept
         case mCchLevelL:
         case mCchLevelR: return p.cchOn != 0 ? 5 : 0;  // Mixer (3) levels 5
         case mOswLevel: return p.oswOn != 0 ? 4 : 0;   // 1-4Switch level 4
+        case mDryXfMod: return p.dryMode == pv::dryXFade ? 6 : 0; // X-Fade Balance MA 6
+        case mVsmAmp: return p.vsmOn != 0 ? 5 : 0;     // Amplifier Gain 5
+        case mVsmTime: return p.vsmOn != 0 ? 5 : 0;    // Smooth Time 5
         default: return 0;
     }
 }
@@ -171,6 +179,9 @@ Word Chain::moreRampTarget (int a) const noexcept
         case mCchLevelL: return cchMix.word (Mixer3::level1);
         case mCchLevelR: return cchMix.word (Mixer3::level2);
         case mOswLevel: return outs[0].osw.word();
+        case mDryXfMod: return dryXf.word (XFade::mod);
+        case mVsmAmp: return Amplifier::gainWord (cur.vsmAmp);
+        case mVsmTime: return vsmSm.word();
         default: return 0;
     }
 }
@@ -213,6 +224,9 @@ void Chain::moreRampWrite (int a, Word w) noexcept
             for (auto& ob : outs)
                 ob.osw.setWord (w);
             break;
+        case mDryXfMod: dryXf.setWord (XFade::mod, w); break;
+        case mVsmAmp: vsmAmpW = w; break;
+        case mVsmTime: vsmSm.setWord (w); break;
         default: break;
     }
 }

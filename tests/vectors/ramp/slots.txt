@@ -315,3 +315,6 @@ cch.amount
 cch.levelL
 cch.levelR
 osw.level
+dry.xfadeMod
+vsm.amp
+vsm.time
