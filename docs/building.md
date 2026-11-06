@@ -158,3 +158,7 @@ To make a release:
 The macOS package is signed ad hoc, not with a Developer ID, and not notarized. Users have to remove the quarantine flag once (see `packaging/INSTALL-macos.txt`).
 
 `.github/workflows/ci.yml` builds and tests on Linux for pull requests.
+
+### GitLab
+
+`.gitlab-ci.yml` runs the same builds on GitLab.com, for a private copy of the repository. A merge request or Build > Pipelines > Run pipeline builds and tests on Linux; the Windows build is a manual job (play button). A tag `v*` creates a GitLab release with the packages, stored in the project's package registry. In a tag pipeline the Windows job only runs when the CI/CD variable `WINDOWS_BUILDS` is `true`, and the macOS job only when `MACOS_BUILDS` is `true` (GitLab's hosted macOS runners are not available on every plan). Set them under Settings > CI/CD > Variables.
