@@ -296,3 +296,7 @@ ofc.res
 ofc.levelHp
 ofc.levelBp
 ofc.levelLp
+nshelf.freq
+nshelf.gain
+nshelf.inLevel
+oeq.inLevel

@@ -413,6 +413,14 @@ Pitch-bend range: 12 semitones in VC_WanVocoder2; 2 in cylon vocoder, HarmonySis
 
 Presets 5 and 19 mix the left and right input channels, as their patches mixed the Nord's two audio inputs. Send the voice on both channels (a mono voice track does this in most hosts), or the voice is quieter.
 
+### Candidates
+
+After the twenty presets come candidates whose names start with "Try:". They are converted with the same care as the others and are being tested before a release; some may become regular presets, others may go. They follow the same rules: seven knobs, Morph, calibrated levels.
+
+| # | Preset | Author | What it is | The knobs and Morph |
+|---|---|---|---|---|
+| 21 | Try: VocoderStarter | Peter Gorges | A teaching patch from 1998: a low and a high pulse wave whose pulse width moves at a rate that follows the key, plus noise through a treble boost for the "s" and "t" sounds. An envelope on the keys and an EQ after the vocoder. | Low Pulse, High Pulse, Noise Level, PWM Rate, Noise Bite, Attack, Release. No Morph. |
+
 ## 9. Tips for a good vocoder sound
 
 **Articulate the consonants.** The band followers are fastest in the high bands: the top band rises in about 0.4 ms and falls in about 8 ms, the lowest band takes about 5 ms and 67 ms. Consonants live high in the spectrum, so they come through sharply if you pronounce them clearly. Mumbled words turn into vowels.
@@ -486,7 +494,7 @@ If the audio drops out, lower VOICES to what you need (4 is enough for most chor
 
 Syd Vocoder is made by Lloyd Stellar: [lloydstellar.nl](https://lloydstellar.nl).
 
-The presets are based on Nord Modular vocoder patches shared by their authors: Roland Kuit and Kees van der Maarel (2vocringmod), jsd (BasicVocoder), Tommi Lindell (HarmonySisters), Skeleton (Squares), James J. Clark (unvoiced, UnvoicedVocoder02, VocalEncoder03), Wan Kemper (VC_WanVocoder2), krc (Vocoder 2), Clavia (the Micro Modular factory patches ChordVoc, ManhattanTrans, NoiseVoc, PulseVoc, RobotVoc, SawVoc and WierdAccent), and the unknown authors of WP Vocoder, cylon vocoder and keyedvocoder. Deep Vocoder and Noise Choir are by Lloyd Stellar.
+The presets are based on Nord Modular vocoder patches shared by their authors: Roland Kuit and Kees van der Maarel (2vocringmod), jsd (BasicVocoder), Tommi Lindell (HarmonySisters), Skeleton (Squares), James J. Clark (unvoiced, UnvoicedVocoder02, VocalEncoder03), Wan Kemper (VC_WanVocoder2), krc (Vocoder 2), Clavia (the Micro Modular factory patches ChordVoc, ManhattanTrans, NoiseVoc, PulseVoc, RobotVoc, SawVoc and WierdAccent), and the unknown authors of WP Vocoder, cylon vocoder and keyedvocoder. Deep Vocoder and Noise Choir are by Lloyd Stellar. The candidates are based on patches by Peter Gorges (VocoderStarter).
 
 Built with [JUCE](https://juce.com), used under its AGPLv3 licence option.
 

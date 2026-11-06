@@ -215,6 +215,12 @@ const Field fields[] = {
     FI ("vg.position", p.vgPosition), FI ("ofc.on", p.ofcOn), FI ("ofc.freq", p.ofcFreq), FI ("ofc.res", p.ofcRes),
     FI ("ofc.gc", p.ofcGc), FI ("ofc.levelHp", p.ofcLevelHp), FI ("ofc.levelBp", p.ofcLevelBp),
     FI ("ofc.levelLp", p.ofcLevelLp),
+    // More candidate blocks
+    FI ("lfo1.master", p.lfo[0].master), FI ("lfo2.master", p.lfo[1].master),
+    FI ("nshelf.on", p.nshelfOn), FI ("nshelf.freq", p.nshelfFreq), FI ("nshelf.gain", p.nshelfGain),
+    FI ("nshelf.mode", p.nshelfMode), FI ("nshelf.inLevel", p.nshelfInLevel),
+    FI ("oeq.on", p.oeqOn), FI ("oeq.freq", p.oeqFreq), FI ("oeq.gain", p.oeqGain), FI ("oeq.bw", p.oeqBw),
+    FI ("oeq.inLevel", p.oeqInLevel),
 };
 
 #undef FI

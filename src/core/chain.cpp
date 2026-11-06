@@ -787,6 +787,7 @@ void Chain::applyParams (const Patch& p, bool force) noexcept
     }
 
     applyArchiveParams (p, force); // web archive candidates (chain_archive.cpp)
+    applyMoreParams (p, force);    // later candidates (chain_more.cpp)
 
     const bool kindsChanged = ! force && (p.lfo[0].slaveKind != o.lfo[0].slaveKind || p.lfo[1].slaveKind != o.lfo[1].slaveKind
                                           || p.olfo[0].slaveKind != o.olfo[0].slaveKind
@@ -950,6 +951,7 @@ void Chain::reset (uint32_t seed) noexcept
         v.slvB[3].reset (phs);
     }
     resetArchive();
+    resetMore();
     setLfoKinds(); // slave LFOs: kind, then the start phase
 
     applyParams (cur, true);
@@ -1097,7 +1099,7 @@ void Chain::controlTick() noexcept
             if (l.on == 0)
                 continue;
             const Word rst = l.resetOnGate != 0 ? g : 0;
-            Word y = l.mode == pv::lfoSlave ? v.lfoS[k].tick (LfoSlave::defaultMaster, rst) : v.lfoA[k].tick (0, 0, rst);
+            Word y = l.mode == pv::lfoSlave ? v.lfoS[k].tick (lfoMaster (l, v), rst) : v.lfoA[k].tick (0, 0, rst);
             if (l.unipolar != 0)
                 y = Diode::process (y, 2);
             v.lfoOut[k] = y;
@@ -1186,6 +1188,8 @@ Word Chain::voiceCarrier (int i) noexcept
         src[pv::csrcNoise] = v.noise.processSample();
         if (cur.noiseHpOn != 0)
             src[pv::csrcNoise] = v.noiseHp.processSample (src[pv::csrcNoise]); // candidate: FilterB on the noise
+        if (cur.nshelfOn != 0)
+            src[pv::csrcNoise] = v.noiseShelf.processSample (src[pv::csrcNoise]); // later candidate: EqShelving
     }
     if (cur.spkOn != 0)
     {
@@ -1304,6 +1308,8 @@ Word Chain::modSource (int s, Word nordL, Word nordR, Word n1, Word n2) const no
 StereoWord Chain::outputChain (OutBlocks& ob, const Voice& v, Word postOut, Word x, Word processed, Word nordL) noexcept
 {
     using namespace dsp24;
+    if (cur.oeqOn != 0)
+        x = ob.oeq.processSample (x); // later candidate: the output EqMid, first in the section
     if (cur.compOut.on != 0 && cur.compOutPosition == 1)
         x = ob.comp.processSample (x, 0).left; // candidate: O7 on the wet input of O2
     if (cur.postOn != 0 && cur.postPosition == pv::postBeforeDry)

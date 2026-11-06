@@ -96,6 +96,9 @@ enum { vcaAfterFilter = 0, vcaBeforeFilter = 1 };
 enum { gateKeyboard = 0, gateVoiceEnv = 1 };
 // lfoN.mode
 enum { lfoMaster = 0, lfoSlave = 1 };
+// lfoN.master (more candidate presets): a slave LFO's master is the default master word or
+// the Slv word of oscillator 1 or 2 of its voice
+enum { lfoMasterDefault = 0, lfoMasterOsc1 = 1, lfoMasterOsc2 = 2 };
 // lfoN.slaveKind, olfoN.slaveKind: LFOSlvA (80), LFOSlvB (27, saw), LFOSlvC (28, sine), LFOSlvE (30, tri)
 enum { slaveA = 0, slaveB = 1, slaveC = 2, slaveE = 3 };
 // olfoN.type: output LFOs (one common instance each)
@@ -204,6 +207,7 @@ struct LfoParams
     int rate = 64, range = 1, wave = 0, phase = 64, mono = 0;
     int unipolar = 0, resetOnGate = 0;
     int slaveKind = pv::slaveA; // mode slave: which slave module (added for the exact presets)
+    int master = pv::lfoMasterDefault; // mode slave: its master (more candidate presets)
     bool operator== (const LfoParams&) const = default;
 };
 
@@ -472,6 +476,16 @@ struct Patch
     // Mixer (3).
     int vgPosition = 0;
     int ofcOn = 0, ofcFreq = 60, ofcRes = 0, ofcGc = 1, ofcLevelHp = 127, ofcLevelBp = 127, ofcLevelLp = 127;
+
+    // ---- More candidate blocks ----
+    // Everything below defaults to off. Raw Nord values of the modules named. Also:
+    // lfoN.master (LfoParams::master).
+    // VocoderStarter (Peter Gorges): an EqShelving (type 104) on the C2 noise, after the
+    // noise highpass, per voice; an EqMid (type 103) in each output section, the first
+    // block of the output chain (on the wet signal, before O7 at comp.out.position 1 and
+    // before O2).
+    int nshelfOn = 0, nshelfFreq = 60, nshelfGain = 64, nshelfMode = 0, nshelfInLevel = 127;
+    int oeqOn = 0, oeqFreq = 60, oeqGain = 64, oeqBw = 0, oeqInLevel = 127;
 
     bool operator== (const Patch&) const = default;
 };

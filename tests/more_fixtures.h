@@ -49,17 +49,61 @@ inline Patch manhattanTrans()
     return p;
 }
 
+// VocoderStarter.pch (3.0, all in the poly area): Amplifier 63 on the voice; OscA (square,
+// PW 49, PW MA 30) and OscB (coarse 76, square, PW MA 45), both PW mod inputs from an
+// LFOSlvC (rate 45) whose master is OscA's Slv output; Noise (color 0) through an
+// EqShelving (111, gain 102, high, in 127); Mixer3 106 / 80 / 61; Vocoder identity, Level
+// 114, emphasis off; ADSR (Log 70/77/127/83, keyboard) on the vocoder output; EqMid (89, 77,
+// 64, in 127); 2Output 127. Header bend 1, octave 2; no start keys.
+inline Patch vocoderStarter()
+{
+    Patch p;
+    p.midiBendRange = 1;
+    p.vgGain = GainStage {}.add (lawAmp, 63);
+    p.vocLevel = 114;
+    p.vocEmphasis = 0;
+    p.osc1 = OscParams { .type = pv::oscA, .wave = 3, .coarse = 64, .fine = 64, .kbt = 64, .pw = 49, .level = 106,
+                         .pwm = Route { .src = pv::srcLfo1, .amount = 30 } };
+    p.osc2 = OscParams { .type = pv::oscB, .wave = 3, .coarse = 76, .fine = 64, .kbt = 64, .level = 80,
+                         .pwm = Route { .src = pv::srcLfo1, .amount = 45 } };
+    p.lfo[0] = LfoParams { .on = 1, .mode = pv::lfoSlave, .rate = 45, .slaveKind = pv::slaveC,
+                           .master = pv::lfoMasterOsc1 };
+    p.noiseOn = 1;
+    p.noiseColor = 0;
+    p.noiseLevel = 61;
+    p.nshelfOn = 1;
+    p.nshelfFreq = 111;
+    p.nshelfGain = 102;
+    p.nshelfMode = 1;
+    p.nshelfInLevel = 127;
+    p.cmixType = pv::cmixMixer3;
+    p.cmixSrc = { pv::csrcOsc1, pv::csrcOsc2, pv::csrcNoise };
+    p.vcaOn = 0;
+    p.postOn = 1;
+    p.postPosition = pv::postAfterSynth;
+    p.post = EnvParams { .shape = 0, .attack = 70, .decay = 77, .sustain = 127, .release = 83 };
+    p.oeqOn = 1;
+    p.oeqFreq = 89;
+    p.oeqGain = 77;
+    p.oeqBw = 64;
+    p.oeqInLevel = 127;
+    p.outLevel = 127;
+    return p;
+}
+
 using MoreFixtureFn = Patch (*)();
 
 inline MoreFixtureFn moreFixtureForPreset (std::string_view id)
 {
     if (id == "try-manhattantrans") return manhattanTrans;
+    if (id == "try-vocoderstarter") return vocoderStarter;
     return nullptr;
 }
 
 inline MoreFixtureFn moreFixtureForCase (std::string_view caseName)
 {
     if (caseName == "preset_try_manhattantrans") return manhattanTrans;
+    if (caseName == "preset_try_vocoderstarter") return vocoderStarter;
     return nullptr;
 }
 } // namespace syd::fixtures

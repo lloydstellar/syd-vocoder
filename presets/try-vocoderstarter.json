@@ -1,0 +1,275 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-vocoderstarter",
+ "name": "Try: VocoderStarter",
+ "credit": "Peter Gorges",
+ "source": {
+  "file": "VocoderStarter.pch",
+  "format": "3.0",
+  "patchName": "VocoderStarter",
+  "url": "https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder02/VocoderStarter.pch"
+ },
+ "notes": "Source: https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder02/VocoderStarter.pch. A teaching patch: a low and a high pulse with a key-following PWM plus noise for the unvoiced sounds, an envelope and an EQ after the vocoder. (c) 1998 Wizoo\n\nPatch programmed by Peter Gorges\n\nSimple Vocoder using Low and High Voice plus Unvoiced (Noise).\nChorus Effect by PWM\n\nUse this patch as a starting point for your own vocoder creations",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 8,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B3",
+   "modules": [
+    "Gain (Amplifier, type 81)"
+   ],
+   "fields": {
+    "vg.gain": "amp:63"
+   }
+  },
+  {
+   "block": "C6",
+   "modules": [
+    "PWM Rate (LFOSlvC, type 28)"
+   ],
+   "fields": {
+    "lfo1.on": 1,
+    "lfo1.mode": 1,
+    "lfo1.slaveKind": 2,
+    "lfo1.rate": 45,
+    "lfo1.master": 1
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "Voice Lo (OscA, type 7)",
+    "Voice Hi (OscB, type 8)",
+    "Unvoiced (Noise, type 31)",
+    "UV Bite (EqShelving, type 104)",
+    "Carrier Mix (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "osc1.type": 2,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 64,
+    "osc1.pw": 49,
+    "osc1.wave": 3,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "route.osc1.pwm.amount": 30,
+    "route.osc1.pwm.src": 1,
+    "osc2.type": 3,
+    "osc2.coarse": 76,
+    "osc2.fine": 64,
+    "osc2.kbt": 64,
+    "osc2.wave": 3,
+    "route.osc2.pitch1.amount": 0,
+    "route.osc2.pitch1.src": 0,
+    "route.osc2.pitch2.amount": 0,
+    "route.osc2.pitch2.src": 0,
+    "route.osc2.pwm.amount": 45,
+    "route.osc2.pwm.src": 1,
+    "noise.on": 1,
+    "noise.color": 0,
+    "nshelf.on": 1,
+    "nshelf.freq": 111,
+    "nshelf.gain": 102,
+    "nshelf.mode": 1,
+    "nshelf.inLevel": 127,
+    "cmix.type": 1,
+    "cmix.src1": 0,
+    "osc1.level": 106,
+    "cmix.src2": 1,
+    "osc2.level": 80,
+    "cmix.src3": 5,
+    "noise.level": 61,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 114,
+    "voc.emphasis": 0,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O1",
+   "modules": [
+    "ADSR (ADSR, type 20)"
+   ],
+   "fields": {
+    "post.shape": 0,
+    "post.attack": 70,
+    "post.decay": 77,
+    "post.sustain": 127,
+    "post.release": 83,
+    "post.invert": 0,
+    "post.on": 1,
+    "post.position": 0
+   }
+  },
+  {
+   "block": "O15 output EqMid",
+   "modules": [
+    "EQ (EqMid, type 103)"
+   ],
+   "fields": {
+    "oeq.on": 1,
+    "oeq.freq": 89,
+    "oeq.gain": 77,
+    "oeq.bw": 64,
+    "oeq.inLevel": 127
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K1: 2 outputs1 / level",
+  "K2: Gain / gain",
+  "K3: Vocoder / outgain",
+  "K12: ADSR / decay",
+  "K15: ADSR / sustain"
+ ],
+ "knobs": [
+  {
+   "label": "Low Pulse",
+   "nord": "K4: Carrier Mix / in sense 1",
+   "targets": [
+    {
+     "field": "osc1.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 106
+  },
+  {
+   "label": "High Pulse",
+   "nord": "K5: Carrier Mix / in sense 2",
+   "targets": [
+    {
+     "field": "osc2.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 80
+  },
+  {
+   "label": "Noise Level",
+   "nord": "K6: Carrier Mix / in sense 3",
+   "targets": [
+    {
+     "field": "noise.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 61
+  },
+  {
+   "label": "PWM Rate",
+   "nord": "K7: PWM Rate / rate",
+   "targets": [
+    {
+     "field": "lfo1.rate",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 45
+  },
+  {
+   "label": "Noise Bite",
+   "nord": "K8: UV Bite / gain",
+   "targets": [
+    {
+     "field": "nshelf.gain",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 102
+  },
+  {
+   "label": "Attack",
+   "nord": "K9: ADSR / attack",
+   "targets": [
+    {
+     "field": "post.attack",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 70
+  },
+  {
+   "label": "Release",
+   "nord": "K18: ADSR / release",
+   "targets": [
+    {
+     "field": "post.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 83
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -0.1
+}

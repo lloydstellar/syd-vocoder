@@ -18,7 +18,8 @@
 // More blocks: B6 voice fold after B5 (Cylon), the C9 noise
 // key (Smoky Robot MJ) and the C10 voice divider (VoiceOctivider) as carrier sources.
 // And: the carrier FilterB and the O13
-// output mixer after the chorus (hazardvocodermix3_V2).
+// output mixer after the chorus (hazardvocodermix3_V2). The blocks of the later candidate
+// presets are in chain_more.cpp.
 //
 // The order of the modules within one sample and the control-rate timing are fixed;
 // tests/chain_tests.cpp checks the chain against tests/vectors/chain at 0 LSB difference.
@@ -139,6 +140,8 @@ public:
     int voiceCount() const noexcept { return numVoices; } // midi.voices after the per-voice cap
     // Ramp slots of the web archive blocks (chain_archive.cpp), at the end of the slot table.
     static constexpr int archiveRampSlots = 24;
+    // Ramp slots of the later candidate blocks (chain_more.cpp), after all others.
+    static constexpr int moreRampSlots = 4;
 
 private:
     struct Voice
@@ -178,6 +181,7 @@ private:
         FilterD fbD;
         PortamentoA portA;
         PortamentoB portB;
+        EqShelving noiseShelf; // nshelf.on: EqShelving on the C2 noise (later candidates)
         VocoderSynthesis syn;
         // Control-rate outputs (held between ticks) and the oscillators' Slv words.
         Word lfoOut[2] {}, menvOut = 0, vcaOut = 0, postOut = 0, portOut = 0;
@@ -209,6 +213,7 @@ private:
         Adsr dryEnv;
         Word dryEnvOut = 0;
         FilterC ofcF;
+        EqMid oeq; // oeq.on: the output EqMid (later candidates)
     };
     static constexpr int numOuts = maxPerVoiceVoices;
 
@@ -313,10 +318,18 @@ private:
     int archiveRampShift (int a) const noexcept;
     Word archiveRampTarget (int a) const noexcept;
     void archiveRampWrite (int a, Word w) noexcept;
+
+    // Blocks of the later candidate presets (chain_more.cpp)
+    void applyMoreParams (const Patch& p, bool force) noexcept;
+    void resetMore() noexcept;
+    Word lfoMaster (const LfoParams& l, const Voice& v) const noexcept;
+    int moreRampShift (int a) const noexcept;
+    Word moreRampTarget (int a) const noexcept;
+    void moreRampWrite (int a, Word w) noexcept;
     int64_t n = 0;
 
     // Parameter ramp (chain_ramps.cpp)
-    static constexpr int maxRampSlots = 320;
+    static constexpr int maxRampSlots = 384;
     static constexpr int numConstRoutes = 32;
     ParamRamp ramp;
     std::array<int32_t, maxRampSlots> rampCur {}, rampLast {};

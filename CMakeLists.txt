@@ -101,6 +101,7 @@ include(cmake/ramp.cmake)
 include(cmake/converters.cmake)
 include(cmake/blocks_archive.cmake)
 include(cmake/blocks_candidates.cmake)
+include(cmake/blocks_more.cmake)
 
 if(NOT SYD_BUILD_PLUGIN)
     return()

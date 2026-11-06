@@ -18,6 +18,7 @@
 namespace syd
 {
 const char* archiveRampSlotName (int a) noexcept; // chain_archive.cpp
+const char* moreRampSlotName (int a) noexcept;    // chain_more.cpp
 bool archiveMixerMorphWord (const Patch& p, int k, dsp24::Word& w) noexcept;
 
 namespace
@@ -109,6 +110,7 @@ enum class K : uint8_t
     dryVowel,  // a: 0 Level, 1 Navigator, 2 Frequency, 3 Resonance of the dry VocalFilter
     ofc,       // a: O14 FilterC 0 freq, 1 resonance
     ofcMix,    // a: O14 mixer level 0 HP, 1 BP, 2 LP
+    more,      // a: slot of the later candidate blocks (chain_more.cpp)
 };
 
 enum GainSel { gModL, gModR, gVg, gCarSynth, gCarScR, gCarMainL, gPg, gPtrk, gDry, numGainSel };
@@ -133,7 +135,7 @@ struct Slot
 
 struct Table
 {
-    std::array<Slot, 320> s {};
+    std::array<Slot, 384> s {};
     int n = 0;
     constexpr void add (K k, int a = 0, int b = 0) { s[static_cast<std::size_t> (n++)] = { k, static_cast<int8_t> (a), static_cast<int8_t> (b) }; }
 };
@@ -270,11 +272,13 @@ constexpr Table makeTable()
     t.add (K::ofc, 1);
     for (int a = 0; a < 3; ++a)
         t.add (K::ofcMix, a);
+    for (int a = 0; a < Chain::moreRampSlots; ++a) // later candidate blocks
+        t.add (K::more, a);
     return t;
 }
 
 constexpr Table table = makeTable();
-static_assert (table.n <= 320);
+static_assert (table.n <= 384);
 
 const Slot& slotAt (int i) noexcept { return table.s[static_cast<std::size_t> (i)]; }
 
@@ -446,7 +450,7 @@ int Chain::rampSlotCount() noexcept { return table.n; }
 const char* Chain::rampSlotName (int slot) noexcept
 {
     static const auto names = [] {
-        std::array<std::array<char, 32>, 320> n {};
+        std::array<std::array<char, 32>, 384> n {};
         static const char* gains[numGainSel] = { "mod.gainL", "mod.gainR", "vg.gain", "carrier.synthGain",
                                                   "carrier.scR", "carrier.mainL", "pg.gain", "ptrk.gain", "dry.gain" };
         static const char* oscp[numOscP] = { "fine", "kbt", "pw", "pma1", "pma2", "pwma", "shape" };
@@ -510,6 +514,7 @@ const char* Chain::rampSlotName (int slot) noexcept
                     break;
                 }
                 case K::arc: std::snprintf (b, sz, "%s", archiveRampSlotName (s.a)); break;
+                case K::more: std::snprintf (b, sz, "%s", moreRampSlotName (s.a)); break;
                 case K::omix:
                 {
                     static const char* n3[] = { "omix.levelDry", "omix.levelL", "omix.levelR" };
@@ -678,6 +683,7 @@ int Chain::rampShift (int slot) const noexcept
         case K::vdivTrim:
         case K::vdivF: return p.vdivOn ? 4 : 0;
         case K::arc: return archiveRampShift (s.a);
+        case K::more: return moreRampShift (s.a);
         case K::omix: return p.omixOn ? 5 : 0; // Mixer (3) levels, as the dry Mixer3
         case K::noiseHp: return p.noiseOn && p.noiseHpOn ? 4 : 0;
         case K::spkF: return p.spkOn ? 4 : 0;
@@ -851,6 +857,7 @@ Word Chain::rampTarget (int slot) const noexcept
         case K::vdivTrim: return vdivTrim.word (s.a ? FilterC::resonance : FilterC::frequency);
         case K::vdivF: return v.vdivF[s.a].word (vdivParam[s.b]);
         case K::arc: return archiveRampTarget (s.a);
+        case K::more: return moreRampTarget (s.a);
         case K::omix: return omix.word (static_cast<Mixer3::Param> (s.a));
         case K::noiseHp: return v.noiseHp.word (FilterB::frequency);
         case K::spkF: return v.spkF.word (vdivParam[s.a]);
@@ -1064,6 +1071,7 @@ void Chain::rampWrite (int slot, Word w) noexcept
                 v.vdivF[s.a].setWord (vdivParam[s.b], w);
             break;
         case K::arc: archiveRampWrite (s.a, w); break;
+        case K::more: moreRampWrite (s.a, w); break;
         case K::omix: omix.setWord (static_cast<Mixer3::Param> (s.a), w); break;
         case K::noiseHp:
             for (auto& v : voice)
