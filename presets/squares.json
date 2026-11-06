@@ -1,0 +1,229 @@
+{
+ "format": "syd-preset 1",
+ "id": "squares",
+ "name": "Squares",
+ "credit": "Skeleton",
+ "source": {
+  "file": "Squares.pch",
+  "format": "3.0",
+  "patchName": "Squares"
+ },
+ "notes": "",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 4,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "C6",
+   "modules": [
+    "LFOSlvC1 (LFOSlvC, type 28)",
+    "LFOSlvC2 (LFOSlvC, type 28)"
+   ],
+   "fields": {
+    "lfo1.on": 1,
+    "lfo1.mode": 1,
+    "lfo1.slaveKind": 2,
+    "lfo1.rate": 64,
+    "lfo2.on": 1,
+    "lfo2.mode": 1,
+    "lfo2.slaveKind": 2,
+    "lfo2.rate": 64
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "OscA1 (OscA, type 7)",
+    "OscA2 (OscA, type 7)",
+    "Noise1 (Noise, type 31)",
+    "Mixer1 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "osc1.type": 2,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 64,
+    "osc1.pw": 64,
+    "osc1.wave": 3,
+    "route.osc1.pitch1.amount": 23,
+    "route.osc1.pitch1.src": 1,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "route.osc1.pwm.amount": 66,
+    "route.osc1.pwm.src": 2,
+    "osc2.type": 2,
+    "osc2.coarse": 64,
+    "osc2.fine": 64,
+    "osc2.kbt": 64,
+    "osc2.pw": 64,
+    "osc2.wave": 3,
+    "route.osc2.pitch1.amount": 0,
+    "route.osc2.pitch1.src": 0,
+    "route.osc2.pitch2.amount": 25,
+    "route.osc2.pitch2.src": 2,
+    "route.osc2.pwm.amount": 67,
+    "route.osc2.pwm.src": 1,
+    "noise.on": 1,
+    "noise.color": 33,
+    "cmix.type": 1,
+    "cmix.src1": 0,
+    "osc1.level": 127,
+    "cmix.src2": 5,
+    "noise.level": 29,
+    "cmix.src3": 1,
+    "osc2.level": 127,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 65,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "SILVERMAN (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 78
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Vibrato 1",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "route.osc1.pitch1.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 23
+  },
+  {
+   "label": "Vibrato 2",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "route.osc2.pitch2.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 25
+  },
+  {
+   "label": "PWM 1",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "route.osc1.pwm.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 66
+  },
+  {
+   "label": "PWM 2",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "route.osc2.pwm.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 67
+  },
+  {
+   "label": "LFO 1 Rate",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "lfo1.rate",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "LFO 2 Rate",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "lfo2.rate",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "Noise Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "noise.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 29
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 17.1
+}

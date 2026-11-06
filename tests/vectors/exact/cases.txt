@@ -1,0 +1,300 @@
+# Vectors for RingMod, ModEnv, DrumSynth and WaveWrap. Generated, do not edit.
+# Format: see tests/exact_block_tests.cpp.
+case RingMod_2vocringmod RingMod 6000
+in in mod depth_mod
+out out
+p depth 127
+p depth_mod 31
+end
+case RingMod_ends RingMod 6000
+in in mod depth_mod
+out out
+p depth 0
+p depth_mod 127
+set 1000 depth 64
+set 2000 depth_mod 0
+set 3000 depth 127
+set 4000 depth_mod 127
+set 5000 depth 1
+end
+case RingMod_sweep RingMod 8000
+in in mod depth_mod
+out out
+p depth 64
+p depth_mod 64
+set 400 depth 74
+set 800 depth_mod 21
+set 1200 depth 4
+set 1600 depth_mod 78
+set 2000 depth 108
+set 2400 depth_mod 97
+set 2800 depth 91
+set 3200 depth_mod 33
+set 3600 depth 49
+set 4000 depth_mod 68
+set 4400 depth 113
+set 4800 depth_mod 3
+set 5200 depth 56
+set 5600 depth_mod 116
+set 6000 depth 6
+set 6400 depth_mod 27
+set 6800 depth 21
+set 7200 depth_mod 127
+set 7600 depth 107
+end
+case ModEnv_vocoder_pch ModEnv 48000
+in gate retrig amp
+out env
+p attack 9
+p decay 58
+p sustain 126
+p release 102
+p invert 0
+end
+case ModEnv_retrig_invert ModEnv 48000
+in gate retrig amp
+out env
+p attack 40
+p decay 30
+p sustain 64
+p release 50
+p invert 1
+end
+case ModEnv_random0 ModEnv 48000
+in gate retrig amp
+out env
+p attack 5
+p decay 110
+p sustain 91
+p release 14
+p invert 0
+set 11642 invert 1
+set 38707 attack 114
+set 44285 decay 41
+end
+case ModEnv_random1 ModEnv 48000
+in gate retrig amp
+out env
+p attack 46
+p decay 45
+p sustain 82
+p release 50
+p invert 0
+set 21513 attack 36
+set 25103 invert 0
+set 38843 release 25
+end
+case ModEnv_ends ModEnv 48000
+in gate retrig amp
+out env
+p attack 0
+p decay 0
+p sustain 127
+p release 0
+p invert 0
+set 25000 attack 127
+set 25000 release 127
+set 25000 sustain 0
+end
+case DrumSynth_vocoder_pch DrumSynth 32000
+in trig vel pitch
+out out
+p Osc1Pitch 127
+p Osc2Dtune 127
+p Osc1Decay 0
+p Osc2Decay 0
+p Osc1Level 0
+p Osc2Level 127
+p FiltFreq 102
+p FiltRes 107
+p FiltSwp 0
+p FiltDcy 74
+p FiltType 2
+p BendAmt 127
+p BendDecay 0
+p Click 0
+p Noise 127
+p Mute 0
+end
+case DrumSynth_vocoder_pch_high DrumSynth 32000
+in trig vel pitch
+out out
+p Osc1Pitch 127
+p Osc2Dtune 127
+p Osc1Decay 0
+p Osc2Decay 0
+p Osc1Level 0
+p Osc2Level 127
+p FiltFreq 102
+p FiltRes 107
+p FiltSwp 0
+p FiltDcy 74
+p FiltType 2
+p BendAmt 127
+p BendDecay 0
+p Click 0
+p Noise 127
+p Mute 0
+end
+case DrumSynth_random0 DrumSynth 32000
+in trig vel pitch
+out out
+p Osc1Pitch 108
+p Osc2Dtune 68
+p Osc1Decay 55
+p Osc2Decay 73
+p Osc1Level 27
+p Osc2Level 28
+p FiltFreq 8
+p FiltRes 11
+p FiltSwp 26
+p FiltDcy 20
+p FiltType 0
+p BendAmt 82
+p BendDecay 114
+p Click 87
+p Noise 127
+p Mute 0
+set 4896 Click 45
+set 9090 Osc1Level 110
+set 17657 FiltRes 50
+set 18512 FiltSwp 117
+end
+case DrumSynth_random1 DrumSynth 32000
+in trig vel pitch
+out out
+p Osc1Pitch 95
+p Osc2Dtune 108
+p Osc1Decay 19
+p Osc2Decay 96
+p Osc1Level 54
+p Osc2Level 124
+p FiltFreq 78
+p FiltRes 98
+p FiltSwp 86
+p FiltDcy 118
+p FiltType 0
+p BendAmt 69
+p BendDecay 85
+p Click 4
+p Noise 104
+p Mute 0
+set 1390 FiltRes 88
+set 6260 Click 101
+set 6715 Osc2Level 29
+set 16326 BendAmt 119
+end
+case DrumSynth_random2 DrumSynth 32000
+in trig vel pitch
+out out
+p Osc1Pitch 113
+p Osc2Dtune 0
+p Osc1Decay 11
+p Osc2Decay 30
+p Osc1Level 16
+p Osc2Level 117
+p FiltFreq 101
+p FiltRes 2
+p FiltSwp 19
+p FiltDcy 13
+p FiltType 1
+p BendAmt 111
+p BendDecay 53
+p Click 75
+p Noise 86
+p Mute 0
+set 11880 Noise 68
+set 15166 Osc1Decay 3
+set 21994 FiltSwp 36
+set 30158 Osc2Level 108
+end
+case DrumSynth_random3 DrumSynth 32000
+in trig vel pitch
+out out
+p Osc1Pitch 107
+p Osc2Dtune 38
+p Osc1Decay 50
+p Osc2Decay 48
+p Osc1Level 7
+p Osc2Level 102
+p FiltFreq 12
+p FiltRes 39
+p FiltSwp 69
+p FiltDcy 100
+p FiltType 0
+p BendAmt 76
+p BendDecay 31
+p Click 1
+p Noise 32
+p Mute 0
+set 2968 Noise 76
+set 14729 Click 51
+set 20463 Osc2Decay 68
+set 22190 Osc2Dtune 15
+end
+case DrumSynth_types_mute DrumSynth 32000
+in trig vel pitch
+out out
+p Osc1Pitch 127
+p Osc2Dtune 127
+p Osc1Decay 0
+p Osc2Decay 0
+p Osc1Level 0
+p Osc2Level 127
+p FiltFreq 102
+p FiltRes 107
+p FiltSwp 0
+p FiltDcy 74
+p FiltType 2
+p BendAmt 127
+p BendDecay 0
+p Click 0
+p Noise 127
+p Mute 0
+set 7600 FiltType 0
+set 15600 FiltType 1
+set 23600 Mute 1
+set 28000 Mute 0
+end
+case WaveWrap_cylon WaveWrap 8000
+in in mod
+out out
+p wrap 58
+p wrap_mod 41
+end
+case WaveWrap_ends WaveWrap 8000
+in in mod
+out out
+p wrap 0
+p wrap_mod 0
+set 1000 wrap 127
+set 2000 wrap_mod 127
+set 3000 wrap 0
+set 4000 wrap_mod 64
+set 6000 wrap 1
+end
+case WaveWrap_sweep WaveWrap 8000
+in in mod
+out out
+p wrap 64
+p wrap_mod 30
+set 400 wrap 64
+set 800 wrap_mod 67
+set 1200 wrap 30
+set 1600 wrap_mod 52
+set 2000 wrap 14
+set 2400 wrap_mod 13
+set 2800 wrap 10
+set 3200 wrap_mod 60
+set 3600 wrap 107
+set 4000 wrap_mod 72
+set 4400 wrap 92
+set 4800 wrap_mod 83
+set 5200 wrap 46
+set 5600 wrap_mod 121
+set 6000 wrap 126
+set 6400 wrap_mod 87
+set 6800 wrap 109
+set 7200 wrap_mod 28
+set 7600 wrap 106
+end

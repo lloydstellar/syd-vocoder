@@ -1,0 +1,259 @@
+{
+ "format": "syd-preset 1",
+ "id": "vocoder",
+ "name": "Vocoder",
+ "credit": "Steve Hunt",
+ "source": {
+  "file": "Vocoder.pch",
+  "format": "2.10",
+  "patchName": "No Name"
+ },
+ "notes": "Steve Hunt",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 4,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "2.10",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "C6",
+   "modules": [
+    "LFOSlvC1 (LFOSlvC, type 28)"
+   ],
+   "fields": {
+    "lfo1.on": 1,
+    "lfo1.mode": 1,
+    "lfo1.slaveKind": 2,
+    "lfo1.rate": 64
+   }
+  },
+  {
+   "block": "C2 DrumSynth",
+   "modules": [
+    "OscA1 (OscA, type 7)",
+    "LFOSlvC1 (LFOSlvC, type 28)",
+    "DrumSynth1 (DrumSynth, type 58)",
+    "Mixer1 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "osc1.type": 2,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 64,
+    "osc1.pw": 64,
+    "osc1.wave": 2,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "route.osc1.pwm.amount": 47,
+    "route.osc1.pwm.src": 1,
+    "drum.on": 1,
+    "drum.osc1Pitch": 127,
+    "drum.osc2Dtune": 127,
+    "drum.osc1Decay": 0,
+    "drum.osc2Decay": 0,
+    "drum.osc1Level": 0,
+    "drum.osc2Level": 127,
+    "drum.filtFreq": 102,
+    "drum.filtRes": 107,
+    "drum.filtSwp": 0,
+    "drum.filtDcy": 74,
+    "drum.filtType": 2,
+    "drum.bendAmt": 127,
+    "drum.bendDecay": 0,
+    "drum.click": 0,
+    "drum.noise": 127,
+    "drum.mute": 0,
+    "cmix.type": 1,
+    "cmix.src1": 99,
+    "cmix.src2": 0,
+    "osc1.level": 127,
+    "cmix.src3": 7,
+    "drum.level": 127
+   }
+  },
+  {
+   "block": "C4",
+   "modules": [
+    "FilterF1 (FilterF, type 92)"
+   ],
+   "fields": {
+    "cf.type": 2,
+    "cf.freq": 30,
+    "cf.kbt": 64,
+    "cf.res": 15,
+    "cf.slope": 2,
+    "route.cf.fm1.amount": 99,
+    "route.cf.fm2.amount": 0,
+    "route.cf.fm1.src": 5,
+    "route.cf.fm2.src": 0
+   }
+  },
+  {
+   "block": "C5 Mod-Env",
+   "modules": [
+    "Mod-Env1 (Mod-Env, type 23)"
+   ],
+   "fields": {
+    "vca.on": 1,
+    "vca.module": 1,
+    "vca.position": 0,
+    "vca.gate": 0,
+    "vca.attack": 9,
+    "vca.decay": 58,
+    "vca.sustain": 126,
+    "vca.release": 102,
+    "vca.invert": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 98,
+    "voc.emphasis": 0,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Cutoff",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "cf.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 30
+  },
+  {
+   "label": "Resonance",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "cf.res",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 15
+  },
+  {
+   "label": "Filter Env",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "route.cf.fm1.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 99
+  },
+  {
+   "label": "Attack",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vca.attack",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 9
+  },
+  {
+   "label": "Sustain",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vca.sustain",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 126
+  },
+  {
+   "label": "Release",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vca.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 102
+  },
+  {
+   "label": "Hit Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "drum.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 3.9
+}

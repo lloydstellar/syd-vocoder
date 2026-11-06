@@ -1,0 +1,303 @@
+{
+ "format": "syd-preset 1",
+ "id": "voice-octivider",
+ "name": "VoiceOctivider",
+ "credit": "Wan Kemper",
+ "source": {
+  "file": "VoiceOctivider.pch",
+  "format": "3.0",
+  "patchName": "VoiceOctivider"
+ },
+ "notes": "Generates a pitch 1 octave below and vocodes that.\nGood for deeep voices.",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B3",
+   "modules": [
+    "InputBoost (Amplifier, type 81)"
+   ],
+   "fields": {
+    "vg.gain": "amp:96"
+   }
+  },
+  {
+   "block": "C6 VEF",
+   "modules": [
+    "EnvFollow (EnvFollower, type 71)"
+   ],
+   "fields": {
+    "vef.attack": 0,
+    "vef.release": 20
+   }
+  },
+  {
+   "block": "B7",
+   "modules": [
+    "InputExp (Expander, type 105)"
+   ],
+   "fields": {
+    "gate.in.on": 1,
+    "gate.in.attack": 58,
+    "gate.in.release": 40,
+    "gate.in.threshold": 70,
+    "gate.in.ratio": 20,
+    "gate.in.gate": 55,
+    "gate.in.hold": 0,
+    "gate.in.link": 0
+   }
+  },
+  {
+   "block": "B8",
+   "modules": [
+    "InputComp (Compressor, type 21)"
+   ],
+   "fields": {
+    "comp.in.on": 1,
+    "comp.in.attack": 0,
+    "comp.in.release": 20,
+    "comp.in.threshold": 18,
+    "comp.in.ratio": 20,
+    "comp.in.refLevel": 30,
+    "comp.in.limiter": 18,
+    "comp.in.link": 1
+   }
+  },
+  {
+   "block": "C10",
+   "modules": [
+    "TrimFilter (FilterC, type 50)",
+    "Divider (ClkDiv, type 69)",
+    "Divider (ClkDiv, type 69)",
+    "VCF (FilterD, type 49)",
+    "VCF (FilterD, type 49)"
+   ],
+   "fields": {
+    "vdiv.on": 1,
+    "vdiv.trimFreq": 39,
+    "vdiv.trimRes": 0,
+    "vdiv.trimGc": 0,
+    "vdiv.divA": 1,
+    "vdiv.aFreq": 62,
+    "vdiv.aKbt": 64,
+    "vdiv.aRes": 0,
+    "route.vdiv.aFm.amount": 88,
+    "route.vdiv.aFm.src": 3,
+    "vdiv.divB": 0,
+    "vdiv.bFreq": 75,
+    "vdiv.bKbt": 64,
+    "vdiv.bRes": 0,
+    "route.vdiv.bFm.amount": 88,
+    "route.vdiv.bFm.src": 3
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "Noise1 (Noise, type 31)",
+    "Osc/Noise/osc (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "osc1.type": 0,
+    "noise.on": 1,
+    "noise.color": 39,
+    "cmix.type": 1,
+    "cmix.src1": 9,
+    "cmix.src2": 5,
+    "cmix.src3": 10,
+    "vdiv.aLevel": 125,
+    "noise.level": 92,
+    "vdiv.bLevel": 123,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 1,
+    "voc.band3": 2,
+    "voc.band4": 3,
+    "voc.band5": 4,
+    "voc.band6": 5,
+    "voc.band7": 6,
+    "voc.band8": 7,
+    "voc.band9": 8,
+    "voc.band10": 9,
+    "voc.band11": 10,
+    "voc.band12": 11,
+    "voc.band13": 12,
+    "voc.band14": 13,
+    "voc.band15": 14,
+    "voc.band16": 15,
+    "voc.level": 66,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O2",
+   "modules": [
+    "Dry/Efx (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "dry.mode": 2,
+    "dry.source": 1,
+    "dry.levelDry": 127,
+    "dry.levelWet": 127
+   }
+  },
+  {
+   "block": "O9",
+   "modules": [
+    "StChorus1 (StereoChorus, type 94)"
+   ],
+   "fields": {
+    "ch.on": 1,
+    "ch.detune": 0,
+    "ch.amount": 64
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K1: 2 outputs1 / level",
+  "K3: StChorus1 / detune",
+  "K4: OutputBoost / gain",
+  "K6: StChorus1 / amount",
+  "K7: EnvFollow / attack",
+  "K10: EnvFollow / release",
+  "K11: Dry/Efx / in sense 2",
+  "K14: InputExp / treshold",
+  "K15: InputComp / treshold",
+  "K17: InputExp / gate",
+  "K18: InputComp / ratio"
+ ],
+ "knobs": [
+  {
+   "label": "Input Boost",
+   "nord": "K2: InputBoost / gain",
+   "targets": [
+    {
+     "field": "vg.gain[0]",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 96
+  },
+  {
+   "label": "Trim Freq",
+   "nord": "K5: TrimFilter / freq",
+   "targets": [
+    {
+     "field": "vdiv.trimFreq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 39
+  },
+  {
+   "label": "VCF Freq",
+   "nord": "K13: VCF / freq",
+   "targets": [
+    {
+     "field": "vdiv.aFreq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 62
+  },
+  {
+   "label": "VCF Mod",
+   "nord": "K16: VCF / freqmod",
+   "targets": [
+    {
+     "field": "route.vdiv.aFm.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 88
+  },
+  {
+   "label": "Octave Level",
+   "nord": "K9: Osc/Noise/osc / in sense 1",
+   "targets": [
+    {
+     "field": "vdiv.aLevel",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 125
+  },
+  {
+   "label": "Noise Level",
+   "nord": "K12: Osc/Noise/osc / in sense 2",
+   "targets": [
+    {
+     "field": "noise.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 92
+  },
+  {
+   "label": "Dry Level",
+   "nord": "K8: Dry/Efx / in sense 1",
+   "targets": [
+    {
+     "field": "dry.levelDry",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [
+  "OutputBoost (Amplifier, type 81): Amplifier at gain 64 is exactly x1"
+ ],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -6.3
+}

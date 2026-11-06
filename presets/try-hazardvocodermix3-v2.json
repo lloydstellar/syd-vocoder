@@ -1,0 +1,313 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-hazardvocodermix3-v2",
+ "name": "Try: hazardvocodermix3_V2",
+ "credit": "Wout Blommers, after SamAndrew",
+ "source": {
+  "file": "hazardvocodermix3_V2.pch",
+  "format": "3.0",
+  "patchName": "hazardvocodermix3_V2",
+  "url": "https://electro-music.org/forum/download.php?id=10694",
+  "sha256": "10e297fe200d1e17ddb7ad1e9f979fc5de46c678340c488bf707bfa5c6881c64"
+ },
+ "notes": "Source: https://electro-music.org/forum/download.php?id=10694 (forum topic https://electro-music.org/forum/topic-22206.html, 2007). Wout Blommers' cleaned-up version of SamAndrew's Hazard Vocoder Mix 3, with a keyboard-gated envelope on the output.",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B4",
+   "modules": [
+    "FilterB1 (FilterB, type 87)"
+   ],
+   "fields": {
+    "vf.type": 1,
+    "vf.freqB": 81
+   }
+  },
+  {
+   "block": "C6",
+   "modules": [
+    "LFOSlvC1 (LFOSlvC, type 28)"
+   ],
+   "fields": {
+    "lfo1.on": 1,
+    "lfo1.mode": 1,
+    "lfo1.slaveKind": 2,
+    "lfo1.rate": 94
+   }
+  },
+  {
+   "block": "C2 C4",
+   "modules": [
+    "MasterOsc1 (MasterOsc, type 97)",
+    "OscSlvC1 (OscSlvC, type 11)",
+    "OscSlvC2 (OscSlvC, type 11)",
+    "OscSlvC3 (OscSlvC, type 11)",
+    "Mixer1 (Mixer (8), type 40)",
+    "FilterB2 (FilterB, type 87)"
+   ],
+   "fields": {
+    "osc1.type": 1,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 1,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "slv1.type": 1,
+    "slv1.master": 0,
+    "slv1.detune": 64,
+    "slv1.fine": 60,
+    "slv2.type": 1,
+    "slv2.master": 0,
+    "slv2.detune": 64,
+    "slv2.fine": 64,
+    "slv3.type": 1,
+    "slv3.master": 0,
+    "slv3.detune": 64,
+    "slv3.fine": 64,
+    "cmix.type": 2,
+    "slv1.level": 111,
+    "slv2.level": 106,
+    "slv3.level": 111,
+    "mix.minus6": 0,
+    "vca.on": 0,
+    "cmix8.src1": 2,
+    "cmix8.src2": 3,
+    "cmix8.src3": 4,
+    "cmix8.src4": 99,
+    "cmix8.src5": 99,
+    "cmix8.src6": 99,
+    "cmix8.src7": 99,
+    "cmix8.src8": 99,
+    "cf.type": 6,
+    "cf.freq": 42
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 127,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O9",
+   "modules": [
+    "StereoChorus1 (StereoChorus, type 94)"
+   ],
+   "fields": {
+    "ch.on": 1,
+    "ch.detune": 71,
+    "ch.amount": 74
+   }
+  },
+  {
+   "block": "O5 post",
+   "modules": [
+    "Expander1 (Expander, type 105)"
+   ],
+   "fields": {
+    "gate.out.on": 1,
+    "gate.out.attack": 0,
+    "gate.out.release": 0,
+    "gate.out.threshold": 54,
+    "gate.out.ratio": 20,
+    "gate.out.gate": 0,
+    "gate.out.hold": 0,
+    "gate.out.link": 0,
+    "gate.out.position": 1
+   }
+  },
+  {
+   "block": "O13",
+   "modules": [
+    "Mixer2 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "omix.on": 1,
+    "omix.levelDry": 101,
+    "omix.levelL": 127,
+    "omix.levelR": 127
+   }
+  },
+  {
+   "block": "O1 after O13",
+   "modules": [
+    "ADSR-Env1 (ADSR, type 20)"
+   ],
+   "fields": {
+    "post.shape": 0,
+    "post.attack": 3,
+    "post.decay": 0,
+    "post.sustain": 127,
+    "post.release": 5,
+    "post.invert": 0,
+    "post.on": 1,
+    "post.position": 2
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Vibrato Depth",
+   "nord": "K1: MasterOsc1 / pitch mod 1",
+   "targets": [
+    {
+     "field": "route.osc1.pitch1.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 0
+  },
+  {
+   "label": "Detune",
+   "nord": "K2: OscSlvC2 / detune coarse",
+   "targets": [
+    {
+     "field": "slv2.detune",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "Vibrato Rate",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "lfo1.rate",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 94
+  },
+  {
+   "label": "Voice Highpass",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vf.freqB",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 81
+  },
+  {
+   "label": "Carrier Highpass",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "cf.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 42
+  },
+  {
+   "label": "Dry Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "omix.levelDry",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 101
+  },
+  {
+   "label": "Gate Threshold",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "gate.out.threshold",
+     "min": 0,
+     "max": 84
+    }
+   ],
+   "value": 82
+  }
+ ],
+ "morph": {
+  "label": "Vibrato",
+  "nord": "K3: Morph 1",
+  "value": 127,
+  "midi": "none",
+  "targets": [
+   {
+    "field": "route.osc1.pitch1.amount",
+    "range": 46,
+    "law": "tab32",
+    "min": 0,
+    "max": 127,
+    "nord": "MasterOsc1 / pitch mod 1"
+   },
+   {
+    "field": "lfo1.rate",
+    "range": 10,
+    "law": "tab1",
+    "min": 0,
+    "max": 127,
+    "nord": "LFOSlvC1 / rate"
+   }
+  ]
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -3.2
+}

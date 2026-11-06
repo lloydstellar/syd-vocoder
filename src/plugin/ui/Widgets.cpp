@@ -1,0 +1,175 @@
+#include "plugin/ui/Widgets.h"
+
+namespace syd::ui
+{
+// ---- Knob ------------------------------------------------------------------------------
+
+Knob::Knob (bool morph) : juce::Slider (juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::NoTextBox)
+{
+    setRotaryParameters (knobStartAngle, knobEndAngle, true);
+    setMouseDragSensitivity (200); // pixels for the full range
+    setScrollWheelEnabled (true);
+    getProperties().set ("morph", morph);
+}
+
+bool Knob::hitTest (int x, int y)
+{
+    const auto c = getLocalBounds().toFloat().getCentre();
+    const float r = knobDiameter * 0.5f + 8.0f; // cap plus Morph's arc
+    return c.getDistanceFrom ({ static_cast<float> (x), static_cast<float> (y) }) <= r;
+}
+
+// ---- PanelButton -----------------------------------------------------------------------
+
+PanelButton::PanelButton (const juce::String& buttonText, const juce::String& icon, int margin) : juce::TextButton (buttonText)
+{
+    getProperties().set ("icon", icon);
+    getProperties().set ("margin", margin);
+}
+
+bool PanelButton::hitTest (int x, int y)
+{
+    const int m = getProperties().getWithDefault ("margin", 0);
+    return getLocalBounds().reduced (m).contains (x, y);
+}
+
+// ---- LabelBox, Led, PanelText ----------------------------------------------------------
+
+void LabelBox::set (const juce::String& t, bool enabled)
+{
+    if (t == text && enabled == active)
+        return;
+    text = t;
+    active = enabled;
+    repaint();
+}
+
+void LabelBox::paint (juce::Graphics& g) { draw::labelBox (g, getLocalBounds().toFloat(), text, active); }
+
+Led::Led (const juce::String& skinName, juce::Colour on, float d) : name (skinName), colour (on), diameter (d)
+{
+    setInterceptsMouseClicks (false, false);
+}
+
+void Led::setLit (bool l)
+{
+    if (l == lit)
+        return;
+    lit = l;
+    repaint();
+}
+
+void Led::paint (juce::Graphics& g)
+{
+    const auto c = getLocalBounds().toFloat().getCentre();
+    if (! skin().draw (g, name + (lit ? "-on" : "-off"), c))
+        draw::led (g, juce::Rectangle<float> (diameter, diameter).withCentre (c), colour, lit);
+}
+
+void PanelText::paint (juce::Graphics& g)
+{
+    // Printed on the red panel: light text with a faint dark edge below, like screen print.
+    g.setFont (font (FontRole::label, 11.5f));
+    g.setColour (juce::Colours::black.withAlpha (0.35f));
+    g.drawText (text, getLocalBounds().translated (0, 1), juce::Justification::centredLeft, false);
+    g.setColour (colours::labelText);
+    g.drawText (text, getLocalBounds(), juce::Justification::centredLeft, false);
+}
+
+// ---- PresetDisplay ---------------------------------------------------------------------
+
+PresetDisplay::PresetDisplay()
+{
+    setMouseCursor (juce::MouseCursor::PointingHandCursor);
+}
+
+void PresetDisplay::setLines (const juce::String& first, const juce::String& second)
+{
+    if (first == line1 && second == line2)
+        return;
+    line1 = first;
+    line2 = second;
+    repaint();
+}
+
+void PresetDisplay::paint (juce::Graphics& g)
+{
+    const auto face = getLocalBounds().toFloat().reduced (static_cast<float> (margin));
+    if (! skin().draw (g, "display-preset", face.getCentre()))
+        draw::lcdFrame (g, face);
+    auto text = face.reduced (14.0f, 6.0f);
+    const auto top = text.removeFromTop (text.getHeight() * 0.54f);
+    g.setColour (colours::lcdText);
+    g.setFont (font (FontRole::lcdName, 20.0f));
+    g.drawFittedText (line1, top.toNearestInt(), juce::Justification::bottomLeft, 1, 0.85f);
+    g.setColour (colours::lcdTextDim);
+    g.setFont (font (FontRole::lcdLine, 15.0f));
+    g.drawFittedText (line2, text.toNearestInt(), juce::Justification::centredLeft, 1, 0.85f);
+}
+
+void PresetDisplay::mouseDown (const juce::MouseEvent&)
+{
+    if (onClick)
+        onClick();
+}
+
+// ---- LedDisplay ------------------------------------------------------------------------
+
+void LedDisplay::setValue (int v)
+{
+    if (v == value)
+        return;
+    value = v;
+    repaint();
+}
+
+void LedDisplay::paint (juce::Graphics& g)
+{
+    const auto face = getLocalBounds().toFloat().reduced (static_cast<float> (margin));
+    if (! skin().draw (g, "display-led", face.getCentre()))
+        draw::ledDisplayFrame (g, face);
+    auto digits = face.reduced (face.getWidth() * 0.14f, face.getHeight() * 0.2f);
+    const float gap = digits.getWidth() * 0.12f;
+    const float w = (digits.getWidth() - gap) * 0.5f;
+    const int v = juce::jlimit (0, 99, value);
+    draw::sevenSegment (g, digits.removeFromLeft (w), value < 0 ? -1 : v / 10);
+    digits.removeFromLeft (gap);
+    draw::sevenSegment (g, digits.removeFromLeft (w), value < 0 ? -1 : v % 10);
+}
+
+// ---- Overlay ---------------------------------------------------------------------------
+
+Overlay::Overlay()
+{
+    close.onClick = [this] {
+        if (onClose)
+            onClose();
+    };
+    addAndMakeVisible (close);
+}
+
+void Overlay::paint (juce::Graphics& g)
+{
+    g.fillAll (juce::Colours::black.withAlpha (0.55f));
+    const auto p = panel.toFloat();
+    juce::Path outline;
+    outline.addRoundedRectangle (p, 6.0f);
+    juce::DropShadow (juce::Colours::black.withAlpha (0.6f), 16, { -3, 6 }).drawForPath (g, outline);
+    g.setColour (colours::overlayPanel);
+    g.fillPath (outline);
+    g.setColour (juce::Colours::white.withAlpha (0.08f));
+    g.drawRoundedRectangle (p.reduced (0.5f), 6.0f, 1.0f);
+}
+
+void Overlay::resized()
+{
+    close.setBounds (juce::Rectangle<int> (80, 34).withCentre ({ panel.getCentreX(), panel.getBottom() - 30 }));
+    layout();
+}
+
+void Overlay::mouseDown (const juce::MouseEvent& e)
+{
+    if (! panel.contains (e.getPosition()) && onClose)
+        onClose();
+}
+} // namespace syd::ui

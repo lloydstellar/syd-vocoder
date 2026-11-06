@@ -1,0 +1,306 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-keithcoder01",
+ "name": "Try: Keith Coder 1",
+ "credit": "Keith R. Crosley",
+ "source": {
+  "file": "KeithCoder01.pch",
+  "format": "2.10",
+  "patchName": "Keith Coder 1",
+  "url": "https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder01/KeithCoder01.pch"
+ },
+ "notes": "Source: https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder01/KeithCoder01.pch. Keith R. Crosley also made Vocoder 2 (credited krc). Keith Coder 1\nCopyright 1998, Keith R. Crosley\n\nhttp://www.gehenna.com/modular",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 3,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "2.10",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B2",
+   "modules": [
+    "Mix to Mono (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "io.voiceInput": 1,
+    "mod.mix": 1,
+    "mod.mixer.src1": 1,
+    "mod.mixer.src2": 2,
+    "mod.mixer.src3": 0,
+    "mod.mixer.level1": 127,
+    "mod.mixer.level2": 127,
+    "mod.mixer.level3": 127
+   }
+  },
+  {
+   "block": "B5",
+   "modules": [
+    "Voice Tweak (EqMid, type 103)"
+   ],
+   "fields": {
+    "eq.on": 1,
+    "eq.freq": 95,
+    "eq.gain": 85,
+    "eq.bw": 92,
+    "eq.inLevel": 127
+   }
+  },
+  {
+   "block": "post gain",
+   "modules": [
+    "Input Amp (Amplifier, type 81)"
+   ],
+   "fields": {
+    "vg.postGain": "amp:127"
+   }
+  },
+  {
+   "block": "C6 VEF",
+   "modules": [
+    "EnvFollow->Filt (EnvFollower, type 71)"
+   ],
+   "fields": {
+    "vef.tap": 1,
+    "vef.attack": 67,
+    "vef.release": 88
+   }
+  },
+  {
+   "block": "output LFO",
+   "modules": [
+    "LFO (LFOC, type 26)"
+   ],
+   "fields": {
+    "olfo1.type": 2,
+    "olfo1.rate": 104,
+    "olfo1.range": 1,
+    "olfo1.wave": 0,
+    "olfo1.mono": 0,
+    "route.olfo1.rateMod.amount": 0,
+    "route.olfo1.rateMod.src": 0
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "Oscillator Uno (OscB, type 8)",
+    "Oscillator Dos (OscB, type 8)",
+    "Osc Mix (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "osc1.type": 3,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 64,
+    "osc1.wave": 2,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 9,
+    "route.osc1.pwm.amount": 0,
+    "route.osc1.pwm.src": 0,
+    "osc2.type": 3,
+    "osc2.coarse": 64,
+    "osc2.fine": 68,
+    "osc2.kbt": 64,
+    "osc2.wave": 2,
+    "route.osc2.pitch1.amount": 0,
+    "route.osc2.pitch1.src": 0,
+    "route.osc2.pitch2.amount": 0,
+    "route.osc2.pitch2.src": 9,
+    "route.osc2.pwm.amount": 0,
+    "route.osc2.pwm.src": 0,
+    "cmix.type": 1,
+    "cmix.src1": 0,
+    "osc1.level": 127,
+    "cmix.src2": 1,
+    "osc2.level": 127,
+    "cmix.src3": 99,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "C4",
+   "modules": [
+    "Filter (FilterF, type 92)"
+   ],
+   "fields": {
+    "cf.type": 2,
+    "cf.freq": 77,
+    "cf.kbt": 64,
+    "cf.res": 35,
+    "cf.slope": 2,
+    "route.cf.fm1.amount": 51,
+    "route.cf.fm2.amount": 0,
+    "route.cf.fm1.src": 3
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 127,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "Main Out (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K1: Vocoder1 / band 2"
+ ],
+ "knobs": [
+  {
+   "label": "Filter Freq",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "cf.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 77
+  },
+  {
+   "label": "Resonance",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "cf.res",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 35
+  },
+  {
+   "label": "Filter Follow",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "route.cf.fm1.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 51
+  },
+  {
+   "label": "Detune",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "osc2.fine",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 68
+  },
+  {
+   "label": "EQ Freq",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "eq.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 95
+  },
+  {
+   "label": "EQ Gain",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "eq.gain",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 85
+  },
+  {
+   "label": "Follow Release",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vef.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 88
+  }
+ ],
+ "morph": {
+  "label": "Vibrato",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "cc1",
+  "targets": [
+   {
+    "field": "route.osc1.pitch2.amount",
+    "range": 61,
+    "law": "tab32",
+    "min": 0,
+    "max": 127,
+    "nord": "Oscillator Uno / pitch mod 2"
+   },
+   {
+    "field": "route.osc2.pitch2.amount",
+    "range": 61,
+    "law": "tab32",
+    "min": 0,
+    "max": 127,
+    "nord": "Oscillator Dos / pitch mod 2"
+   }
+  ]
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -6.6
+}

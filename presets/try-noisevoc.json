@@ -1,0 +1,242 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-noisevoc",
+ "name": "NoiseVoc",
+ "credit": "Clavia (Micro Modular factory bank)",
+ "source": {
+  "file": "NoiseVoc.pch",
+  "format": "3.0",
+  "patchName": "NoiseVoc",
+  "url": "https://web.archive.org/web/20030404062244/http://www.clavia.com/nordmodular/Files/PCpatches/MM30Bank1.zip : NoiseVoc.pch"
+ },
+ "notes": "Source: https://web.archive.org/web/20030404062244/http://www.clavia.com/nordmodular/Files/PCpatches/MM30Bank1.zip : NoiseVoc.pch. Micro Modular factory patch (Clavia).",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B4",
+   "modules": [
+    "FilterB1 (FilterB, type 87)"
+   ],
+   "fields": {
+    "vf.type": 1,
+    "vf.freqB": 28
+   }
+  },
+  {
+   "block": "C4",
+   "modules": [
+    "FilterB2 (FilterB, type 87)"
+   ],
+   "fields": {
+    "cf.type": 6,
+    "cf.freq": 41
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 126,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O9",
+   "modules": [
+    "StereoChorus1 (StereoChorus, type 94)"
+   ],
+   "fields": {
+    "ch.on": 1,
+    "ch.detune": 71,
+    "ch.amount": 74
+   }
+  },
+  {
+   "block": "O5 post",
+   "modules": [
+    "Expander1 (Expander, type 105)"
+   ],
+   "fields": {
+    "gate.out.on": 1,
+    "gate.out.attack": 0,
+    "gate.out.release": 0,
+    "gate.out.threshold": 55,
+    "gate.out.ratio": 20,
+    "gate.out.gate": 0,
+    "gate.out.hold": 0,
+    "gate.out.link": 0,
+    "gate.out.position": 1
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "Noise1 (Noise, type 31)"
+   ],
+   "fields": {
+    "noise.on": 1,
+    "noise.color": 0,
+    "osc1.type": 0,
+    "cmix.type": 0,
+    "cmix.direct": 5,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "O2",
+   "modules": [
+    "Mixer1 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "dry.mode": 2,
+    "dry.source": 0,
+    "dry.levelDry": 0,
+    "dry.levelWet": 127
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Noise Color",
+   "nord": "K1: Noise1 / color",
+   "targets": [
+    {
+     "field": "noise.color",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 0
+  },
+  {
+   "label": "Voice Highpass",
+   "nord": "K2: FilterB1 / frequency",
+   "targets": [
+    {
+     "field": "vf.freqB",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 28
+  },
+  {
+   "label": "Dry Voice",
+   "nord": "K3: Mixer1 / in sense 2",
+   "targets": [
+    {
+     "field": "dry.levelDry",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 0
+  },
+  {
+   "label": "Carrier Highpass",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "cf.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 41
+  },
+  {
+   "label": "Gate Threshold",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "gate.out.threshold",
+     "min": 0,
+     "max": 84
+    }
+   ],
+   "value": 83
+  },
+  {
+   "label": "Chorus Rate",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ch.detune",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 71
+  },
+  {
+   "label": "Chorus Amount",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ch.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 74
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -2.1
+}

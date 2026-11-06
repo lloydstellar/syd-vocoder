@@ -1,0 +1,268 @@
+{
+ "format": "syd-preset 1",
+ "id": "smoky-robot-mj",
+ "name": "Smoky Robot MJ",
+ "credit": "M. Jentsch",
+ "source": {
+  "file": "Smoky Robot   MJ.pch",
+  "format": "2.10",
+  "patchName": "Smoky Robot   MJ"
+ },
+ "notes": "",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 8,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "2.10",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B2",
+   "modules": [
+    "Mixer2 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "io.voiceInput": 1,
+    "mod.mix": 1,
+    "mod.mixer.src1": 1,
+    "mod.mixer.src2": 2,
+    "mod.mixer.src3": 0,
+    "mod.mixer.level1": 105,
+    "mod.mixer.level2": 105,
+    "mod.mixer.level3": 127
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "OscB1 (OscB, type 8)",
+    "OscSlvC1 (OscSlvC, type 11)",
+    "OscSlvC2 (OscSlvC, type 11)",
+    "Mixer1 (Mixer (8), type 40)"
+   ],
+   "fields": {
+    "osc1.type": 3,
+    "osc1.coarse": 52,
+    "osc1.fine": 59,
+    "osc1.kbt": 64,
+    "osc1.wave": 2,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "route.osc1.pwm.amount": 0,
+    "route.osc1.pwm.src": 0,
+    "slv1.type": 1,
+    "slv1.master": 0,
+    "slv1.detune": 76,
+    "slv1.fine": 64,
+    "slv2.type": 1,
+    "slv2.master": 0,
+    "slv2.detune": 64,
+    "slv2.fine": 74,
+    "cmix.type": 2,
+    "osc1.level": 127,
+    "slv1.level": 127,
+    "slv2.level": 127,
+    "nkey.level": 127,
+    "mix.minus6": 0,
+    "vca.on": 0,
+    "cmix8.src1": 0,
+    "cmix8.src2": 2,
+    "cmix8.src3": 3,
+    "cmix8.src4": 99,
+    "cmix8.src5": 99,
+    "cmix8.src6": 99,
+    "cmix8.src7": 99,
+    "cmix8.src8": 8
+   }
+  },
+  {
+   "block": "C9",
+   "modules": [
+    "Noise1 (Noise, type 31)",
+    "FilterE1 (FilterE, type 51)",
+    "Expander1 (Expander, type 105)"
+   ],
+   "fields": {
+    "noise.on": 1,
+    "noise.color": 0,
+    "nkey.on": 1,
+    "nkey.attack": 72,
+    "nkey.release": 9,
+    "nkey.threshold": 79,
+    "nkey.ratio": 45,
+    "nkey.gate": 0,
+    "nkey.hold": 0,
+    "nkey.filterMode": 2,
+    "nkey.filterGc": 1,
+    "nkey.filterFreq": 80,
+    "nkey.filterKbt": 64,
+    "nkey.filterRes": 0,
+    "nkey.filterSlope": 1
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 7,
+    "voc.band9": 8,
+    "voc.band10": 9,
+    "voc.band11": 10,
+    "voc.band12": 16,
+    "voc.band13": 15,
+    "voc.band14": 14,
+    "voc.band15": 13,
+    "voc.band16": 12,
+    "voc.level": 64,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O1",
+   "modules": [
+    "ADSR-Env1 (ADSR, type 20)"
+   ],
+   "fields": {
+    "post.shape": 2,
+    "post.attack": 26,
+    "post.decay": 69,
+    "post.sustain": 127,
+    "post.release": 72,
+    "post.invert": 0,
+    "post.on": 1
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Vocoder Level",
+   "nord": "K3: Vocoder1 / outgain",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "Attack",
+   "nord": "K7: ADSR-Env1 / attack",
+   "targets": [
+    {
+     "field": "post.attack",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 26
+  },
+  {
+   "label": "Decay",
+   "nord": "K10: ADSR-Env1 / decay",
+   "targets": [
+    {
+     "field": "post.decay",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 69
+  },
+  {
+   "label": "Sustain",
+   "nord": "K8: ADSR-Env1 / sustain",
+   "targets": [
+    {
+     "field": "post.sustain",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Release",
+   "nord": "K11: ADSR-Env1 / release",
+   "targets": [
+    {
+     "field": "post.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 72
+  },
+  {
+   "label": "Level",
+   "nord": "K1: 2 outputs1 / level",
+   "targets": [
+    {
+     "field": "out.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Hiss Threshold",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "nkey.threshold",
+     "min": 0,
+     "max": 84
+    }
+   ],
+   "value": 119
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 7.2
+}

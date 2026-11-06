@@ -1,0 +1,277 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-unvoicedvocoder02",
+ "name": "UnvoicedVocoder02",
+ "credit": "James Clark",
+ "source": {
+  "file": "UnvoicedVocoder02.pch",
+  "format": "3.0",
+  "patchName": "UnvoicedVocoder02",
+  "url": "https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder02/UnvoicedVocoder02.pch"
+ },
+ "notes": "Source: https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder02/UnvoicedVocoder02.pch. A variant of unvoiced by the same author. Its second pulse has no master: it stays at E4. This is a standard vocoder patch that includes a \"voiced/unvoiced\"\ndetector which is used to switch the vocoder carrier between a 3-note\npulse wave chord (for voiced speech, such as vowels) and a noise signal\n(for unvoiced speech, such as \"sss\" sounds and consonants).\n\nVoiced versus unvoiced speech is detected by looking at the\nrelative energy in high and low frequency bands in the vocoder\nmodulator signal. Unvoiced speech is characterized by high energy\nat high frequencies and low energy at low frequencies.\n\nKnob 2 sets the pulse width.\nKnob 3 sets the color of the noise.\nKnob 4 sets the relative amount of noise and pulse wave used\nas carrier when unvoiced speech is detected.\n\n(c) 1999 James J. Clark",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0,
+    "midi.startKey1": 55
+   }
+  },
+  {
+   "block": "B8",
+   "modules": [
+    "Compressor1 (Compressor, type 21)"
+   ],
+   "fields": {
+    "comp.in.on": 1,
+    "comp.in.attack": 0,
+    "comp.in.release": 20,
+    "comp.in.threshold": 18,
+    "comp.in.ratio": 20,
+    "comp.in.refLevel": 30,
+    "comp.in.limiter": 23,
+    "comp.in.link": 0
+   }
+  },
+  {
+   "block": "C8",
+   "modules": [
+    "FilterA1 (FilterA, type 86)",
+    "FilterB1 (FilterB, type 87)",
+    "EnvFollower1 (EnvFollower, type 71)",
+    "EnvFollower2 (EnvFollower, type 71)",
+    "CompareAB1 (CompareAB, type 89)",
+    "Noise1 (Noise, type 31)",
+    "X-Fade1 (X-Fade, type 18)"
+   ],
+   "fields": {
+    "vuv.on": 1,
+    "vuv.lp": 118,
+    "vuv.hp": 113,
+    "vuv.attack": 0,
+    "vuv.release": 20,
+    "vuv.noiseColor": 127,
+    "vuv.noiseDirect": 1,
+    "vuv.swap": 1,
+    "vuv.xfade": 64,
+    "vuv.mod": 119
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "MasterOsc1 (MasterOsc, type 97)",
+    "OscSlvB2 (OscSlvB, type 10)",
+    "OscSlvB1 (OscSlvB, type 10)",
+    "OscSlvB3 (OscSlvB, type 10)",
+    "Mixer1 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "osc1.type": 1,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "slv1.type": 2,
+    "slv1.master": 2,
+    "slv1.detune": 64,
+    "slv1.fine": 55,
+    "slv1.pw": 64,
+    "route.slv1.pwm.amount": 0,
+    "route.slv1.pwm.src": 0,
+    "slv2.type": 2,
+    "slv2.master": 0,
+    "slv2.detune": 67,
+    "slv2.fine": 67,
+    "slv2.pw": 0,
+    "route.slv2.pwm.amount": 91,
+    "route.slv2.pwm.src": 0,
+    "slv3.type": 2,
+    "slv3.master": 0,
+    "slv3.detune": 64,
+    "slv3.fine": 64,
+    "slv3.pw": 0,
+    "route.slv3.pwm.amount": 0,
+    "route.slv3.pwm.src": 0,
+    "cmix.type": 1,
+    "cmix.src1": 2,
+    "slv1.level": 127,
+    "cmix.src2": 3,
+    "slv2.level": 127,
+    "cmix.src3": 4,
+    "slv3.level": 127,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 0,
+    "voc.band2": 1,
+    "voc.band3": 2,
+    "voc.band4": 3,
+    "voc.band5": 4,
+    "voc.band6": 5,
+    "voc.band7": 6,
+    "voc.band8": 7,
+    "voc.band9": 8,
+    "voc.band10": 9,
+    "voc.band11": 10,
+    "voc.band12": 11,
+    "voc.band13": 12,
+    "voc.band14": 13,
+    "voc.band15": 14,
+    "voc.band16": 15,
+    "voc.level": 127,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2Outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K1: 2Outputs1 / level"
+ ],
+ "knobs": [
+  {
+   "label": "Noise Color",
+   "nord": "K3: Noise1 / color",
+   "targets": [
+    {
+     "field": "vuv.noiseColor",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "UV Switch",
+   "nord": "K4: X-Fade1 / modulation",
+   "targets": [
+    {
+     "field": "vuv.mod",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 119
+  },
+  {
+   "label": "Voiced Lowpass",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vuv.lp",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 118
+  },
+  {
+   "label": "Unvoiced Highpass",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vuv.hp",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 113
+  },
+  {
+   "label": "Comp Threshold",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "comp.in.threshold",
+     "min": 0,
+     "max": 42
+    }
+   ],
+   "value": 54
+  },
+  {
+   "label": "Vocoder Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Pulse Detune",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "slv2.detune",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 67
+  }
+ ],
+ "morph": {
+  "label": "Third Pulse",
+  "nord": "K2: Morph 1",
+  "value": 62,
+  "midi": "none",
+  "targets": [
+   {
+    "field": "slv3.pw",
+    "range": 127,
+    "law": "linpw",
+    "min": 0,
+    "max": 127,
+    "nord": "OscSlvB3 / PW"
+   },
+   {
+    "field": "slv3.level",
+    "range": 127,
+    "law": "tab32",
+    "min": 0,
+    "max": 127,
+    "nord": "Mixer1 / in sense 3"
+   }
+  ]
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -5.6
+}

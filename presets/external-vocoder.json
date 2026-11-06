@@ -1,0 +1,232 @@
+{
+ "format": "syd-preset 1",
+ "id": "external-vocoder",
+ "name": "ExternalVocoder",
+ "credit": "unknown author",
+ "source": {
+  "file": "ExternalVocoder.pch",
+  "format": "3.0",
+  "patchName": "ExternalVocoder"
+ },
+ "notes": "",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "sidechain",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0,
+    "midi.startKey1": 74
+   }
+  },
+  {
+   "block": "B4",
+   "modules": [
+    "FilterD1 (FilterD, type 49)"
+   ],
+   "fields": {
+    "vf.type": 2,
+    "vf.freqD": 127,
+    "vf.resD": 0,
+    "vf.outD": 0
+   }
+  },
+  {
+   "block": "C1",
+   "modules": [
+    "AudioIn (AudioIn, type 2)"
+   ],
+   "fields": {
+    "carrier.synthGain": "off",
+    "carrier.scR": "unity"
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 116,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O5",
+   "modules": [
+    "Expander1 (Expander, type 105)"
+   ],
+   "fields": {
+    "gate.out.on": 1,
+    "gate.out.attack": 0,
+    "gate.out.release": 0,
+    "gate.out.threshold": 33,
+    "gate.out.ratio": 21,
+    "gate.out.gate": 57,
+    "gate.out.hold": 0,
+    "gate.out.link": 0,
+    "gate.out.position": 0
+   }
+  },
+  {
+   "block": "O9",
+   "modules": [
+    "StereoChorus1 (StereoChorus, type 94)"
+   ],
+   "fields": {
+    "ch.on": 1,
+    "ch.detune": 66,
+    "ch.amount": 85
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  },
+  {
+   "block": "C2 C5 (plugin, for CARRIER = INT)",
+   "modules": [],
+   "fields": {
+    "osc1.type": 2,
+    "osc1.wave": 2,
+    "vca.on": 1,
+    "vca.shape": 0,
+    "vca.attack": 23,
+    "vca.decay": 77,
+    "vca.sustain": 127,
+    "vca.release": 51
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Voice Lowpass",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vf.freqD",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Vocoder Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 116
+  },
+  {
+   "label": "Emphasis",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "voc.emphasis",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "Gate Threshold",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "gate.out.threshold",
+     "min": 0,
+     "max": 84
+    }
+   ],
+   "value": 50
+  },
+  {
+   "label": "Gate Floor",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "gate.out.gate",
+     "min": 0,
+     "max": 72
+    }
+   ],
+   "value": 100
+  },
+  {
+   "label": "Chorus Rate",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ch.detune",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 66
+  },
+  {
+   "label": "Chorus Amount",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ch.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 85
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -3.1
+}

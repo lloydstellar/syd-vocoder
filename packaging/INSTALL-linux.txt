@@ -1,0 +1,33 @@
+Syd Vocoder for Linux (x86-64 VST3)
+===================================
+
+Install
+-------
+
+1. Close your DAW.
+2. Copy the folder "Syd Vocoder.vst3" to one of these folders:
+
+       ~/.vst3/            (only for your user account)
+       /usr/lib/vst3/      (for all users, needs root; some distributions use /usr/local/lib/vst3/)
+
+   For example:
+
+       mkdir -p ~/.vst3 && cp -r "Syd Vocoder.vst3" ~/.vst3/
+
+3. Start the DAW and rescan plugins if it does not find Syd Vocoder by itself.
+
+Requirements: an x86-64 distribution with glibc 2.35 or newer (Ubuntu 22.04, Debian 12,
+Fedora 36 or later), the GCC C++ runtime (libstdc++.so.6), ALSA (libasound.so.2), FreeType
+(libfreetype.so.6) and Fontconfig (libfontconfig.so.1). The window needs X11 or XWayland.
+
+To uninstall, delete the folder "Syd Vocoder.vst3" again.
+
+Using it
+--------
+
+Syd Vocoder is an instrument: load it on a MIDI track, play the carrier with MIDI and send
+your voice to its sidechain input. The manual explains the routing for Ableton Live (on
+Windows and macOS) and other hosts, every control and the presets.
+
+Licence: GNU Affero General Public License v3.0 (LICENSE.txt). The embedded fonts are under the
+SIL Open Font License 1.1 (FONTS-OFL.txt).

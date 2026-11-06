@@ -1,0 +1,21 @@
+# Presets embedded in the plugin, in program order.
+wp-vocoder
+2vocringmod
+basic-vocoder
+try-chordvoc
+cylon-vocoder
+try-harmonysisters
+keyedvocoder
+try-manhattantrans
+noise-choir
+try-noisevoc
+try-pulsevoc
+try-robotvoc
+try-sawvoc
+squares
+unvoiced
+try-unvoicedvocoder02
+vc-wan-vocoder2
+try-vocalencoder03
+vocoder-2
+try-wierdaccent

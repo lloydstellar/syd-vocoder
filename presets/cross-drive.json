@@ -1,0 +1,227 @@
+{
+ "format": "syd-preset 1",
+ "id": "cross-drive",
+ "name": "Cross Drive",
+ "credit": "Lloyd Stellar",
+ "source": {
+  "original": true,
+  "replaces": "INcrossvocodefilter.pch"
+ },
+ "notes": "Sing into the left input and feed any sound into the right (sidechain) input: the voice shapes it. Neighbouring bands are swapped, then overdrive and a compressor add grit.",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": null,
+  "micro": null,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "sidechain",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B4",
+   "modules": [],
+   "fields": {
+    "vf.type": 1,
+    "vf.freqB": 40
+   }
+  },
+  {
+   "block": "B8",
+   "modules": [],
+   "fields": {
+    "comp.in.on": 1,
+    "comp.in.attack": 0,
+    "comp.in.release": 30,
+    "comp.in.threshold": 20,
+    "comp.in.ratio": 25,
+    "comp.in.refLevel": 30,
+    "comp.in.limiter": 24,
+    "comp.in.link": 0
+   }
+  },
+  {
+   "block": "C1",
+   "modules": [],
+   "fields": {
+    "carrier.synthGain": "off",
+    "carrier.scR": "unity"
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [],
+   "fields": {
+    "voc.band1": 3,
+    "voc.band2": 1,
+    "voc.band3": 5,
+    "voc.band4": 2,
+    "voc.band5": 7,
+    "voc.band6": 4,
+    "voc.band7": 9,
+    "voc.band8": 6,
+    "voc.band9": 11,
+    "voc.band10": 8,
+    "voc.band11": 13,
+    "voc.band12": 10,
+    "voc.band13": 15,
+    "voc.band14": 12,
+    "voc.band15": 16,
+    "voc.band16": 14,
+    "voc.level": 90,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O6",
+   "modules": [],
+   "fields": {
+    "od.on": 1,
+    "od.amount": 60
+   }
+  },
+  {
+   "block": "O7",
+   "modules": [],
+   "fields": {
+    "comp.out.on": 1,
+    "comp.out.attack": 0,
+    "comp.out.release": 30,
+    "comp.out.threshold": 15,
+    "comp.out.ratio": 30,
+    "comp.out.refLevel": 30,
+    "comp.out.limiter": 20,
+    "comp.out.link": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [],
+   "fields": {
+    "out.level": 110
+   }
+  },
+  {
+   "block": "C2 C5 (plugin, for CARRIER = INT)",
+   "modules": [],
+   "fields": {
+    "osc1.type": 2,
+    "osc1.wave": 2,
+    "vca.on": 1,
+    "vca.shape": 0,
+    "vca.attack": 23,
+    "vca.decay": 77,
+    "vca.sustain": 127,
+    "vca.release": 51
+   }
+  }
+ ],
+ "knobs": [
+  {
+   "label": "Voice Highpass",
+   "nord": "added",
+   "value": 40,
+   "targets": [
+    {
+     "field": "vf.freqB",
+     "min": 0,
+     "max": 127
+    }
+   ]
+  },
+  {
+   "label": "Voice Comp",
+   "nord": "added",
+   "value": 60,
+   "targets": [
+    {
+     "field": "comp.in.threshold",
+     "min": 0,
+     "max": 42
+    }
+   ]
+  },
+  {
+   "label": "Vocoder Level",
+   "nord": "added",
+   "value": 90,
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ]
+  },
+  {
+   "label": "Drive",
+   "nord": "added",
+   "value": 60,
+   "targets": [
+    {
+     "field": "od.amount",
+     "min": 0,
+     "max": 127
+    }
+   ]
+  },
+  {
+   "label": "Out Comp",
+   "nord": "added",
+   "value": 45,
+   "targets": [
+    {
+     "field": "comp.out.threshold",
+     "min": 0,
+     "max": 42
+    }
+   ]
+  },
+  {
+   "label": "Emphasis",
+   "nord": "added",
+   "value": 64,
+   "targets": [
+    {
+     "field": "voc.emphasis",
+     "min": 0,
+     "max": 1
+    }
+   ]
+  },
+  {
+   "label": "Level",
+   "nord": "added",
+   "value": 110,
+   "targets": [
+    {
+     "field": "out.level",
+     "min": 0,
+     "max": 127
+    }
+   ]
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 4.5
+}

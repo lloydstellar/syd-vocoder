@@ -1,0 +1,251 @@
+{
+ "format": "syd-preset 1",
+ "id": "keyedvocoder",
+ "name": "keyedvocoder",
+ "credit": "unknown author",
+ "source": {
+  "file": "keyedvocoder.pch",
+  "format": "2.10",
+  "patchName": "Vocoder"
+ },
+ "notes": "",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 4,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "2.10",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "OscA1 (OscA, type 7)"
+   ],
+   "fields": {
+    "osc1.type": 2,
+    "osc1.coarse": 52,
+    "osc1.fine": 64,
+    "osc1.kbt": 64,
+    "osc1.pw": 64,
+    "osc1.wave": 2,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "route.osc1.pwm.amount": 0,
+    "route.osc1.pwm.src": 0,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 127,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O2",
+   "modules": [
+    "X-Fade1 (X-Fade, type 18)"
+   ],
+   "fields": {
+    "dry.mode": 1,
+    "dry.source": 0,
+    "dry.xfade": 127
+   }
+  },
+  {
+   "block": "O3",
+   "modules": [
+    "EqShelving1 (EqShelving, type 104)"
+   ],
+   "fields": {
+    "shelf.position": 2,
+    "shelf.freq": 45,
+    "shelf.gain": 35,
+    "shelf.mode": 0,
+    "shelf.inLevel": 127
+   }
+  },
+  {
+   "block": "O1 after O3",
+   "modules": [
+    "ADSR-Env1 (ADSR, type 20)"
+   ],
+   "fields": {
+    "post.shape": 0,
+    "post.attack": 0,
+    "post.decay": 77,
+    "post.sustain": 127,
+    "post.release": 99,
+    "post.invert": 0,
+    "post.on": 1,
+    "post.position": 1
+   }
+  },
+  {
+   "block": "O9",
+   "modules": [
+    "StereoChorus1 (StereoChorus, type 94)"
+   ],
+   "fields": {
+    "ch.on": 1,
+    "ch.detune": 17,
+    "ch.amount": 127
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K1: 2 outputs1 / level",
+  "K3: OscA1 / freq fine",
+  "K5: OscA1 / pitch mod 2",
+  "K6: OscA1 / fma mod",
+  "K10: StereoChorus1 / detune",
+  "K12: ADSR-Env1 / decay",
+  "K15: ADSR-Env1 / sustain"
+ ],
+ "knobs": [
+  {
+   "label": "Osc Coarse",
+   "nord": "K2: OscA1 / freq coarse",
+   "targets": [
+    {
+     "field": "osc1.coarse",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 52
+  },
+  {
+   "label": "Dry/Wet",
+   "nord": "K4: X-Fade1 / crossfade",
+   "targets": [
+    {
+     "field": "dry.xfade",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Low Freq",
+   "nord": "K7: EqShelving1 / freq",
+   "targets": [
+    {
+     "field": "shelf.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 45
+  },
+  {
+   "label": "Low Gain",
+   "nord": "K8: EqShelving1 / gain",
+   "targets": [
+    {
+     "field": "shelf.gain",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 35
+  },
+  {
+   "label": "Attack",
+   "nord": "K9: ADSR-Env1 / attack",
+   "targets": [
+    {
+     "field": "post.attack",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 0
+  },
+  {
+   "label": "Release",
+   "nord": "K18: ADSR-Env1 / release",
+   "targets": [
+    {
+     "field": "post.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 99
+  },
+  {
+   "label": "Chorus Amount",
+   "nord": "K11: StereoChorus1 / amount",
+   "targets": [
+    {
+     "field": "ch.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [
+  "OscA1 (OscA, type 7): pitch 2 input from Noise1 at amount 0, no effect",
+  "OscA1 (OscA, type 7): FMA input from Noise1 at amount 0, no effect",
+  "Noise1 (Noise, type 31): reaches OscA only through amounts 0 (pitch mod 2, FMA)"
+ ],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -2.0
+}

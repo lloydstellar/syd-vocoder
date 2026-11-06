@@ -1,0 +1,269 @@
+{
+ "format": "syd-preset 1",
+ "id": "2vocringmod",
+ "name": "2vocringmod",
+ "credit": "Roland Kuit, after Kees van der Maarel",
+ "source": {
+  "file": "2vocringmod.pch",
+  "format": "3.0",
+  "patchName": "2vocringmod"
+ },
+ "notes": "Extention of a patch from Kees vd Maarel",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "sidechain",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B8",
+   "modules": [
+    "Compressor1 (Compressor, type 21)"
+   ],
+   "fields": {
+    "comp.in.on": 1,
+    "comp.in.attack": 0,
+    "comp.in.release": 20,
+    "comp.in.threshold": 10,
+    "comp.in.ratio": 20,
+    "comp.in.refLevel": 30,
+    "comp.in.limiter": 24,
+    "comp.in.link": 0
+   }
+  },
+  {
+   "block": "C1",
+   "modules": [
+    "AudioIn (AudioIn, type 2)"
+   ],
+   "fields": {
+    "carrier.synthGain": "off",
+    "carrier.scR": "unity",
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 7,
+    "voc.band2": 2,
+    "voc.band3": 1,
+    "voc.band4": 9,
+    "voc.band5": 11,
+    "voc.band6": 2,
+    "voc.band7": 15,
+    "voc.band8": 14,
+    "voc.band9": 11,
+    "voc.band10": 15,
+    "voc.band11": 5,
+    "voc.band12": 12,
+    "voc.band13": 12,
+    "voc.band14": 8,
+    "voc.band15": 11,
+    "voc.band16": 3,
+    "voc.level": 127,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O9",
+   "modules": [
+    "StereoChorus1 (StereoChorus, type 94)"
+   ],
+   "fields": {
+    "ch.on": 1,
+    "ch.detune": 64,
+    "ch.amount": 64
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 4
+   }
+  },
+  {
+   "block": "output LFOs",
+   "modules": [
+    "LFOC1 (LFOC, type 26)",
+    "LFOC2 (LFOC, type 26)"
+   ],
+   "fields": {
+    "olfo1.type": 2,
+    "olfo1.rate": 88,
+    "olfo1.range": 1,
+    "olfo1.wave": 0,
+    "olfo1.mono": 0,
+    "route.olfo1.rateMod.amount": 0,
+    "route.olfo1.rateMod.src": 0,
+    "olfo2.type": 2,
+    "olfo2.rate": 64,
+    "olfo2.range": 1,
+    "olfo2.wave": 0,
+    "olfo2.mono": 0,
+    "route.olfo2.rateMod.amount": 94,
+    "route.olfo2.rateMod.src": 11
+   }
+  },
+  {
+   "block": "ring path",
+   "modules": [
+    "EnvFollower1 (EnvFollower, type 71)",
+    "OscC1 (OscC, type 9)",
+    "RingMod1 (RingMod, type 117)",
+    "Pan1 (Pan, type 47)",
+    "2 outputs2 (2Output, type 4)"
+   ],
+   "fields": {
+    "ring.on": 1,
+    "ring.depth": 127,
+    "route.ring.depthMod.amount": 31,
+    "ring.efAttack": 38,
+    "ring.efRelease": 79,
+    "ring.oscCoarse": 46,
+    "ring.oscFine": 64,
+    "ring.oscKbt": 1,
+    "route.ring.oscPitch.amount": 73,
+    "ring.pan": 64,
+    "route.ring.panMod.amount": 127,
+    "ring.outLevel": 99,
+    "route.ring.depthMod.src": 10,
+    "route.ring.oscPitch.src": 11,
+    "route.ring.panMod.src": 9
+   }
+  },
+  {
+   "block": "C2 C5 (plugin, for CARRIER = INT)",
+   "modules": [],
+   "fields": {
+    "osc1.type": 2,
+    "osc1.wave": 2,
+    "vca.on": 1,
+    "vca.shape": 0,
+    "vca.attack": 23,
+    "vca.decay": 77,
+    "vca.sustain": 127,
+    "vca.release": 51
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Level",
+   "nord": "K1: 2 outputs1 / level",
+   "targets": [
+    {
+     "field": "out.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 4
+  },
+  {
+   "label": "Pan Rate",
+   "nord": "K3: LFOC1 / rate",
+   "targets": [
+    {
+     "field": "olfo1.rate",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 88
+  },
+  {
+   "label": "Ring Level",
+   "nord": "K4: 2 outputs2 / level",
+   "targets": [
+    {
+     "field": "ring.outLevel",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 99
+  },
+  {
+   "label": "Ring Pitch",
+   "nord": "K7: OscC1 / pitch coarse",
+   "targets": [
+    {
+     "field": "ring.oscCoarse",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 46
+  },
+  {
+   "label": "Ring Depth Mod",
+   "nord": "K10: RingMod1 / ringmod depth mod",
+   "targets": [
+    {
+     "field": "route.ring.depthMod.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 31
+  },
+  {
+   "label": "Vocoder Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Chorus Amount",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ch.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 11.5
+}

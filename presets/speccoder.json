@@ -1,0 +1,261 @@
+{
+ "format": "syd-preset 1",
+ "id": "speccoder",
+ "name": "Speccoder",
+ "credit": "unknown author",
+ "source": {
+  "file": "Speccoder.pch",
+  "format": "3.0",
+  "patchName": "Speccoder"
+ },
+ "notes": "",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 2,
+  "micro": 2,
+  "default": 2
+ },
+ "synthesis": "shared",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 2,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 1,
+    "midi.startKey1": 57,
+    "midi.startKey2": 53,
+    "midi.startKey3": 59
+   }
+  },
+  {
+   "block": "B3",
+   "modules": [
+    "LevMult1 (LevMult, type 111)"
+   ],
+   "fields": {
+    "vg.gain": "levmult:90"
+   }
+  },
+  {
+   "block": "C2 C5",
+   "modules": [
+    "SpectralOsc1 (SpectralOsc, type 107)",
+    "ADSR-Env1 (ADSR, type 20)"
+   ],
+   "fields": {
+    "osc1.type": 4,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.shape": 127,
+    "osc1.partials": 1,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "vca.shape": 0,
+    "vca.attack": 49,
+    "vca.decay": 77,
+    "vca.sustain": 127,
+    "vca.release": 83,
+    "vca.invert": 0,
+    "vca.on": 1,
+    "vca.gate": 0
+   }
+  },
+  {
+   "block": "O11 shared",
+   "modules": [
+    "1 output1 (1Output, type 5)",
+    "PolyAreaIn1 (PolyAreaIn, type 127)"
+   ],
+   "fields": {
+    "voice.outLevel": 111,
+    "voice.plus6": 1
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 0,
+    "voc.band2": 1,
+    "voc.band3": 2,
+    "voc.band4": 3,
+    "voc.band5": 4,
+    "voc.band6": 5,
+    "voc.band7": 6,
+    "voc.band8": 7,
+    "voc.band9": 8,
+    "voc.band10": 9,
+    "voc.band11": 10,
+    "voc.band12": 11,
+    "voc.band13": 12,
+    "voc.band14": 13,
+    "voc.band15": 14,
+    "voc.band16": 15,
+    "voc.level": 64,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O4",
+   "modules": [
+    "ADSR-Env1 (ADSR, type 20)"
+   ],
+   "fields": {
+    "outvca.shape": 0,
+    "outvca.attack": 0,
+    "outvca.decay": 77,
+    "outvca.sustain": 127,
+    "outvca.release": 80,
+    "outvca.invert": 0,
+    "outvca.on": 1,
+    "outvca.gate": 0
+   }
+  },
+  {
+   "block": "O9",
+   "modules": [
+    "StChorus1 (StereoChorus, type 94)"
+   ],
+   "fields": {
+    "ch.on": 1,
+    "ch.detune": 89,
+    "ch.amount": 127
+   }
+  },
+  {
+   "block": "O5",
+   "modules": [
+    "Expander1 (Expander, type 105)"
+   ],
+   "fields": {
+    "gate.out.on": 1,
+    "gate.out.attack": 0,
+    "gate.out.release": 20,
+    "gate.out.threshold": 24,
+    "gate.out.ratio": 30,
+    "gate.out.gate": 64,
+    "gate.out.hold": 0,
+    "gate.out.link": 0,
+    "gate.out.position": 1
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Shape",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "osc1.shape",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Attack",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vca.attack",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 49
+  },
+  {
+   "label": "Release",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vca.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 83
+  },
+  {
+   "label": "Out Release",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "outvca.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 80
+  },
+  {
+   "label": "Chorus Amount",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ch.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Gate Threshold",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "gate.out.threshold",
+     "min": 0,
+     "max": 84
+    }
+   ],
+   "value": 37
+  },
+  {
+   "label": "Vocoder Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "K1: Morph 1",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 14.0
+}

@@ -1,0 +1,224 @@
+{
+ "format": "syd-preset 1",
+ "id": "wp-vocoder",
+ "name": "Deep Vocoder",
+ "credit": "Lloyd Stellar",
+ "source": {
+  "file": "WP Vocoder.pch",
+  "format": "3.0",
+  "patchName": "WP Vocoder"
+ },
+ "notes": "Based on WP Vocoder.pch, unknown author.",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 0,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "C2 C5",
+   "modules": [
+    "OscB1 (OscB, type 8)",
+    "Constant1 (Constant, type 43)",
+    "OscSlvB1 (OscSlvB, type 10)",
+    "Mixer1 (Mixer (3), type 19)",
+    "ADSR-Env1 (ADSR, type 20)"
+   ],
+   "fields": {
+    "osc1.type": 3,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 64,
+    "osc1.wave": 3,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 41,
+    "route.osc1.pitch2.src": 0,
+    "route.osc1.pwm.amount": 127,
+    "route.osc1.pwm.src": 8,
+    "route.osc1.pwm.constLevel": 110,
+    "route.osc1.pwm.constUnipolar": 0,
+    "slv1.type": 2,
+    "slv1.master": 0,
+    "slv1.detune": 64,
+    "slv1.fine": 82,
+    "slv1.pw": 116,
+    "route.slv1.pwm.amount": 0,
+    "route.slv1.pwm.src": 0,
+    "cmix.type": 1,
+    "cmix.src1": 0,
+    "osc1.level": 127,
+    "cmix.src2": 2,
+    "slv1.level": 95,
+    "cmix.src3": 99,
+    "vca.shape": 0,
+    "vca.attack": 23,
+    "vca.decay": 77,
+    "vca.sustain": 127,
+    "vca.release": 51,
+    "vca.invert": 0,
+    "vca.on": 1,
+    "vca.gate": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 2,
+    "voc.band2": 3,
+    "voc.band3": 4,
+    "voc.band4": 5,
+    "voc.band5": 6,
+    "voc.band6": 7,
+    "voc.band7": 8,
+    "voc.band8": 9,
+    "voc.band9": 10,
+    "voc.band10": 11,
+    "voc.band11": 12,
+    "voc.band12": 13,
+    "voc.band13": 14,
+    "voc.band14": 15,
+    "voc.band15": 16,
+    "voc.band16": 0,
+    "voc.level": 113,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O9",
+   "modules": [
+    "StereoChorus1 (StereoChorus, type 94)"
+   ],
+   "fields": {
+    "ch.on": 1,
+    "ch.detune": 94,
+    "ch.amount": 94
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 115
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Pulse Width",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "route.osc1.pwm.constLevel",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 110
+  },
+  {
+   "label": "Detune",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "slv1.fine",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 82
+  },
+  {
+   "label": "Pulse 2 Width",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "slv1.pw",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 116
+  },
+  {
+   "label": "Pulse 2 Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "slv1.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 95
+  },
+  {
+   "label": "Attack",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vca.attack",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 23
+  },
+  {
+   "label": "Release",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vca.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 51
+  },
+  {
+   "label": "Chorus Amount",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ch.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 94
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 5.6
+}

@@ -1,0 +1,8 @@
+# OscA saw vectors (waveform 2). Generated, do not edit.
+# case NAME N coarse fine kbt phase
+case default_key_sweep 76800 64 64 64 1193046
+case coarse0_fine0_kbt127 20000 0 0 127 -8388608
+case coarse127_fine127_kbt127 20000 127 127 127 8388607
+case coarse40_fine90_kbt0 20000 40 90 0 0
+case coarse52_fine59_kbt64 20000 52 59 64 -4194304
+case bend_vibrato_key60 24000 64 64 64 2386092

@@ -1,0 +1,2271 @@
+# Carrier-side module vectors. Generated, do not edit.
+# Format: see tests/carrier_tests.cpp.
+case OscA_sweep OscA 24000
+in note pitch1 pitch2 pwm sync fma
+out out slv
+init phase 5991098
+set 600 pma1 2 pw 64 fine 2
+set 1201 pma2 64 mute 0
+set 1802 kbt 104 waveform 2 pwma 103
+set 2403 fine 1 pma1 43
+set 3000 pma2 63 mute 0 fma 0
+set 3601 fma 2
+set 4202 waveform 1 fine 2 mute 1
+set 4803 pwma 63 fma 126
+set 5400 pw 114 coarse 65
+set 6001 pma1 126 pw 65
+set 6602 coarse 63 mute 0 pma1 127
+set 7203 fine 2
+set 7800 mute 0 pwma 63 fine 2
+set 8401 pwma 63 kbt 63
+set 9002 fma 1
+set 9603 pwma 2 mute 0
+set 10200 pma2 21 pma1 0
+set 10801 fma 60 coarse 2 kbt 64
+set 11402 pma1 70 fine 126 waveform 2
+set 12003 fine 64 mute 1
+set 12600 kbt 115
+set 13201 waveform 3 fma 11
+set 13802 fine 65 coarse 104 fma 1
+set 14403 pma2 75 fine 2 mute 0
+set 15000 fma 2
+set 15601 pma2 65
+set 16202 pma2 0
+set 16803 coarse 51 pw 65
+set 17400 pwma 65
+set 18001 waveform 0 fine 126
+set 18602 mute 0 fine 126
+set 19203 fine 1
+set 19800 fma 0 pma2 63
+set 20401 waveform 0 mute 1
+set 21002 pma1 2
+set 21603 pwma 1 pw 1
+set 22200 fine 127 fma 127 kbt 2
+set 22801 pma2 0 pwma 0
+set 23402 waveform 3
+end
+case OscA_clean OscA 16000
+in note pitch1 pitch2 pwm sync fma
+out out slv
+init phase 5991098
+set 0 kbt 0 waveform 0
+set 4001 kbt 1 waveform 1
+set 8002 kbt 2 waveform 2
+set 12003 kbt 3 waveform 3
+end
+case OscA_fullscale OscA 8000
+in note pitch1 pitch2 pwm sync fma
+out out slv
+init phase 5991098
+set 0 coarse 127 fine 127 kbt 127 pw 127 pma1 127 pma2 127 fma 127 pwma 127 waveform 3
+set 4002 coarse 0 fine 0 kbt 0 pw 0 pma1 0 pma2 0 fma 0 pwma 0 waveform 0 mute 0
+end
+case OscB_sweep OscB 24000
+in note pitch1 pitch2 pwm fma
+out out slv
+init phase -4789042
+set 600 coarse 126
+set 1201 fine 126 waveform 3 kbt 0
+set 1802 pwma 0 fma 126
+set 2403 fine 127 pma2 63
+set 3000 pma2 63 coarse 64
+set 3601 mute 0 coarse 63
+set 4202 mute 1 waveform 3
+set 4803 mute 0 fine 65 kbt 90
+set 5400 pma2 53 fma 64
+set 6001 pma1 63
+set 6602 pma2 1 fma 63 pwma 63
+set 7203 fma 63
+set 7800 fine 43
+set 8401 coarse 65 pma2 1
+set 9002 kbt 1
+set 9603 pma2 2
+set 10200 waveform 2 pwma 73
+set 10801 pma1 63 waveform 3
+set 11402 fine 104 mute 0
+set 12003 coarse 0 pma2 126
+set 12600 pma2 3 kbt 63
+set 13201 fma 64 pma1 0 pma2 2
+set 13802 pma1 64 fine 83
+set 14403 coarse 65 pma2 64 fma 1
+set 15000 kbt 1 pwma 65
+set 15601 fma 65 pma1 64 pwma 65
+set 16202 pma1 0 fma 91 coarse 63
+set 16803 mute 1 pma2 105 fine 1
+set 17400 waveform 3 pma2 70 fma 126
+set 18001 fma 127 coarse 126
+set 18602 fine 126 pma1 1 coarse 1
+set 19203 waveform 0 pma1 2
+set 19800 coarse 126
+set 20401 fma 65
+set 21002 kbt 127 pwma 127 fma 126
+set 21603 pma1 127 fma 126
+set 22200 coarse 63 kbt 63 fma 65
+set 22801 coarse 65 fine 16 fma 64
+set 23402 pma1 2
+end
+case OscB_clean OscB 16000
+in note pitch1 pitch2 pwm fma
+out out slv
+init phase -4789042
+set 0 kbt 0 waveform 0
+set 4001 kbt 1 waveform 1
+set 8002 kbt 2 waveform 2
+set 12003 kbt 3 waveform 3
+end
+case OscB_fullscale OscB 8000
+in note pitch1 pitch2 pwm fma
+out out slv
+init phase -4789042
+set 0 coarse 127 fine 127 kbt 127 pma1 127 pma2 127 fma 127 pwma 127 waveform 3
+set 4002 coarse 0 fine 0 kbt 0 pma1 0 pma2 0 fma 0 pwma 0 waveform 0 mute 0
+end
+case OscC_sweep OscC 24000
+in note pitch fma am
+out out slv
+init phase 2317245
+set 600 fine 77
+set 1201 pma 63 coarse 64
+set 1802 coarse 63
+set 2403 fma 64
+set 3000 kbt 0
+set 3601 coarse 64 kbt 0
+set 4202 fine 127 mute 0 coarse 2
+set 4803 fma 126 fine 63 kbt 1
+set 5400 kbt 0 pma 0
+set 6001 coarse 65 fine 96
+set 6602 fine 65 fma 127
+set 7203 fma 2
+set 7800 coarse 63 kbt 0 fine 49
+set 8401 pma 126 coarse 64
+set 9002 coarse 2 fine 2
+set 9603 fma 65
+set 10200 pma 127 coarse 111 mute 0
+set 10801 fine 46
+set 11402 fine 64 kbt 0 coarse 126
+set 12003 pma 126 fma 1
+set 12600 fine 64 mute 1 fma 63
+set 13201 fine 27 fma 63 coarse 127
+set 13802 pma 127
+set 14403 fine 2 fma 45
+set 15000 kbt 0
+set 15601 fine 64 fma 126 coarse 63
+set 16202 mute 0 kbt 1 coarse 126
+set 16803 fma 88
+set 17400 mute 1 coarse 64
+set 18001 fma 0 coarse 2 pma 76
+set 18602 kbt 0 fma 127
+set 19203 mute 0 fma 64 fine 1
+set 19800 fine 127
+set 20401 kbt 0 fma 0 coarse 1
+set 21002 fine 127 coarse 126
+set 21603 pma 127
+set 22200 coarse 126
+set 22801 mute 0
+set 23402 coarse 65 fine 2
+end
+case OscC_clean OscC 16000
+in note pitch fma am
+out out slv
+init phase 2317245
+set 0 kbt 0
+set 4001 kbt 1
+set 8002 kbt 0
+set 12003 kbt 1
+end
+case OscC_fullscale OscC 8000
+in note pitch fma am
+out out slv
+init phase 2317245
+set 0 coarse 127 fine 127 pma 127 fma 127 kbt 1
+set 4002 coarse 0 fine 0 pma 0 fma 0 kbt 0 mute 0
+end
+case OscSlvC_sweep OscSlvC 24000
+in mst fma
+out out
+init phase 4496727
+set 600 fma 62 detune 63 mute 0
+set 1201 fine 64 mute 0 detune 2
+set 1802 detune 126 fine 1
+set 2403 mute 0
+set 3000 detune 65
+set 3601 mute 0 fine 126
+set 4202 detune 127
+set 4803 mute 0
+set 5400 mute 1
+set 6001 mute 0
+set 6602 mute 0
+set 7203 fine 124
+set 7800 fma 126 mute 0 fine 39
+set 8401 fma 127 detune 1
+set 9002 mute 0 detune 62 fine 66
+set 9603 mute 0 detune 65
+set 10200 mute 0
+set 10801 mute 0
+set 11402 mute 1 fine 63 fma 126
+set 12003 fine 65
+set 12600 fine 108 fma 88
+set 13201 detune 64 fine 2 mute 1
+set 13802 mute 0 fine 1
+set 14403 detune 0 fma 28 fine 65
+set 15000 detune 1 fine 64 mute 0
+set 15601 fma 65 detune 2
+set 16202 fine 127 fma 126 mute 0
+set 16803 fma 64
+set 17400 fine 126 detune 2
+set 18001 fine 127 mute 0 fma 46
+set 18602 fma 63 mute 0 fine 65
+set 19203 fma 5 fine 0 mute 0
+set 19800 mute 1 detune 64
+set 20401 fine 64 mute 0 fma 127
+set 21002 detune 126 fma 71 fine 126
+set 21603 mute 1 fma 63 fine 64
+set 22200 fine 0
+set 22801 fma 63
+set 23402 mute 1
+end
+case OscSlvC_clean OscSlvC 16000
+in mst fma
+out out
+init phase 4496727
+end
+case OscSlvC_fullscale OscSlvC 8000
+in mst fma
+out out
+init phase 4496727
+set 0 detune 127 fine 127 fma 127
+set 4002 detune 0 fine 0 fma 0 mute 0
+end
+case OscSlvB_sweep OscSlvB 24000
+in mst pwm
+out out
+init phase -3638493
+set 600 pw 126
+set 1201 detune 0
+set 1802 fine 2 mute 0
+set 2403 fine 127 detune 1
+set 3000 fine 127
+set 3601 pwma 126 fine 63
+set 4202 detune 127
+set 4803 mute 0 detune 64 pw 111
+set 5400 mute 0 detune 2
+set 6001 pw 126 mute 0 pwma 65
+set 6602 detune 127 fine 17
+set 7203 fine 64 pw 64 mute 0
+set 7800 pwma 88 fine 2 mute 0
+set 8401 pw 78 mute 0 detune 118
+set 9002 detune 2 fine 64
+set 9603 fine 22 pwma 85 pw 36
+set 10200 pwma 127 fine 64 pw 2
+set 10801 fine 0
+set 11402 mute 1 pwma 127
+set 12003 pwma 0 fine 1 detune 64
+set 12600 detune 73
+set 13201 fine 1 pwma 127 pw 91
+set 13802 pwma 127
+set 14403 fine 127
+set 15000 pw 64 pwma 127 fine 0
+set 15601 pw 0 detune 55
+set 16202 fine 75 pwma 127 mute 0
+set 16803 pwma 65 fine 120 detune 1
+set 17400 mute 0
+set 18001 fine 2 pw 53 mute 0
+set 18602 detune 65
+set 19203 detune 1
+set 19800 pwma 127 detune 2 mute 0
+set 20401 fine 63 detune 63
+set 21002 mute 0
+set 21603 mute 0 pw 65
+set 22200 pw 126 mute 1 pwma 126
+set 22801 detune 2
+set 23402 pw 64
+end
+case OscSlvB_clean OscSlvB 16000
+in mst pwm
+out out
+init phase -3638493
+end
+case OscSlvB_fullscale OscSlvB 8000
+in mst pwm
+out out
+init phase -3638493
+set 0 detune 127 fine 127 pw 127 pwma 127
+set 4002 detune 0 fine 0 pw 0 pwma 0 mute 0
+end
+case OscSlvFM_sweep OscSlvFM 24000
+in mst fmb sync
+out out
+init phase -3774130
+set 600 fmb 37 oct3 0
+set 1201 detune 126 fmb 58
+set 1802 fmb 122
+set 2403 detune 2 fmb 65
+set 3000 fmb 65
+set 3601 fmb 65 detune 65
+set 4202 oct3 0
+set 4803 fmb 63 fine 0
+set 5400 oct3 0 detune 2
+set 6001 oct3 1 fmb 1 fine 1
+set 6602 fine 64 fmb 127 mute 0
+set 7203 detune 63 oct3 0 fmb 1
+set 7800 oct3 1 fine 63 mute 0
+set 8401 mute 0 oct3 0
+set 9002 fmb 10 mute 1
+set 9603 fine 126 oct3 1
+set 10200 detune 37 fine 63
+set 10801 fine 121 oct3 1 fmb 127
+set 11402 fine 126 oct3 1
+set 12003 fmb 64
+set 12600 fmb 63
+set 13201 detune 64 mute 0 fmb 0
+set 13802 oct3 1
+set 14403 fine 1 detune 126 mute 0
+set 15000 fmb 0 oct3 0 detune 126
+set 15601 fmb 63 detune 65 mute 0
+set 16202 fine 64
+set 16803 fmb 0 fine 126 oct3 0
+set 17400 mute 0 fine 64
+set 18001 fmb 126 oct3 0
+set 18602 detune 27 fmb 2 fine 127
+set 19203 oct3 1 mute 0
+set 19800 mute 1
+set 20401 fine 61 mute 1
+set 21002 mute 0
+set 21603 fmb 127
+set 22200 mute 1
+set 22801 oct3 1
+set 23402 fine 65 fmb 63 mute 0
+end
+case OscSlvFM_clean OscSlvFM 16000
+in mst fmb sync
+out out
+init phase -3774130
+set 0 oct3 0
+set 4001 oct3 1
+set 8002 oct3 0
+set 12003 oct3 1
+end
+case OscSlvFM_fullscale OscSlvFM 8000
+in mst fmb sync
+out out
+init phase -3774130
+set 0 detune 127 fine 127 fmb 127 oct3 1
+set 4002 detune 0 fine 0 fmb 0 oct3 0 mute 0
+end
+case SpectralOsc_sweep SpectralOsc 24000
+in note pitch1 pitch2 shape_mod fma
+out out slv
+init phase 6624193
+set 600 coarse 65
+set 1201 fma 1 pma1 126 mute 0
+set 1802 mute 0 shape_ma 65 pma2 84
+set 2403 kbt 0
+set 3000 fine 64 kbt 0
+set 3601 kbt 0 coarse 1
+set 4202 fma 127
+set 4803 partials 1 pma1 0
+set 5400 shape_ma 31
+set 6001 shape_ma 114 mute 1 partials 1
+set 6602 shape_ma 63 fine 63
+set 7203 fine 64
+set 7800 partials 1 kbt 1 fma 63
+set 8401 shape 1 kbt 1 mute 1
+set 9002 shape 64
+set 9603 pma1 1 coarse 97
+set 10200 shape 65
+set 10801 shape_ma 2 shape 0
+set 11402 fma 2 fine 2
+set 12003 fma 2 coarse 1
+set 12600 shape_ma 126
+set 13201 shape_ma 65 mute 1
+set 13802 partials 1 shape_ma 126
+set 14403 kbt 0 pma2 107 shape_ma 65
+set 15000 fma 1 shape_ma 2
+set 15601 mute 0 fma 2 fine 126
+set 16202 fma 127 fine 0
+set 16803 fine 65
+set 17400 kbt 0 pma1 63
+set 18001 coarse 2 fma 126
+set 18602 kbt 0
+set 19203 fma 127
+set 19800 pma1 10 mute 1 fine 0
+set 20401 kbt 1
+set 21002 shape_ma 101 shape 0
+set 21603 partials 0
+set 22200 shape_ma 127 shape 2 pma2 127
+set 22801 shape_ma 2 fma 124
+set 23402 mute 0 pma1 63 fine 63
+end
+case SpectralOsc_clean SpectralOsc 16000
+in note pitch1 pitch2 shape_mod fma
+out out slv
+init phase 6624193
+set 0 partials 0 kbt 0
+set 4001 partials 1 kbt 1
+set 8002 partials 0 kbt 0
+set 12003 partials 1 kbt 1
+end
+case SpectralOsc_fullscale SpectralOsc 8000
+in note pitch1 pitch2 shape_mod fma
+out out slv
+init phase 6624193
+set 0 coarse 127 fine 127 shape 127 pma1 127 pma2 127 fma 127 shape_ma 127 partials 1 kbt 1
+set 4002 coarse 0 fine 0 shape 0 pma1 0 pma2 0 fma 0 shape_ma 0 partials 0 kbt 0 mute 0
+end
+case OscSineBank_sweep OscSineBank 24000
+in mst mixin sync am1 am2 am3 am4 am5 am6
+out out
+init phase1 4943470 phase2 5503918 phase3 7254666 phase4 -3240818 phase5 195846 phase6 -7650142
+set 600 detune3 60 level5 63
+set 1201 detune5 65 detune3 52 detune2 100
+set 1802 level6 63
+set 2403 fine4 0
+set 3000 detune2 65 level6 126
+set 3601 detune5 65 mute5 1
+set 4202 fine2 127 level1 2
+set 4803 fine3 1 fine6 100 detune3 64
+set 5400 fine1 126 mute1 0
+set 6001 fine5 64
+set 6602 level1 126 mute5 0
+set 7203 fine6 127
+set 7800 detune5 2 level1 2
+set 8401 detune5 0
+set 9002 fine1 2 detune4 1
+set 9603 fine3 65 fine1 1
+set 10200 detune1 1
+set 10801 level6 2 fine2 126 fine4 64
+set 11402 detune2 1
+set 12003 level5 2 mute1 0
+set 12600 detune4 64
+set 13201 level5 108 level4 126 detune5 126
+set 13802 detune4 2
+set 14403 level3 1
+set 15000 detune3 64
+set 15601 mute6 0
+set 16202 fine2 0 level3 1
+set 16803 fine6 126 detune5 0 detune3 127
+set 17400 fine6 127 mute4 1
+set 18001 level1 21 fine4 32 mute3 0
+set 18602 level6 126 detune1 126
+set 19203 level1 94 mute4 1
+set 19800 level3 64
+set 20401 fine2 0 mute6 0
+set 21002 mute2 1
+set 21603 detune2 126 level3 64
+set 22200 detune3 60
+set 22801 mute5 0
+set 23402 fine3 127
+end
+case OscSineBank_clean OscSineBank 16000
+in mst mixin sync am1 am2 am3 am4 am5 am6
+out out
+init phase1 4943470 phase2 5503918 phase3 7254666 phase4 -3240818 phase5 195846 phase6 -7650142
+end
+case OscSineBank_fullscale OscSineBank 8000
+in mst mixin sync am1 am2 am3 am4 am5 am6
+out out
+init phase1 4943470 phase2 5503918 phase3 7254666 phase4 -3240818 phase5 195846 phase6 -7650142
+set 0 detune1 127 detune2 127 detune3 127 detune4 127 detune5 127 detune6 127 fine1 127 fine2 127 fine3 127 fine4 127 fine5 127 fine6 127 level1 127 level2 127 level3 127 level4 127 level5 127 level6 127
+set 4002 detune1 0 detune2 0 detune3 0 detune4 0 detune5 0 detune6 0 fine1 0 fine2 0 fine3 0 fine4 0 fine5 0 fine6 0 level1 0 level2 0 level3 0 level4 0 level5 0 level6 0 mute1 0 mute2 0 mute3 0 mute4 0 mute5 0 mute6 0
+end
+case MasterOsc_sweep MasterOsc 12000
+in note pitch1 pitch2
+out slv
+set 300 coarse 2 fine 65
+set 601 fine 1 kbt 1
+set 902 pma2 126 coarse 0 pma1 65
+set 1203 kbt 1 fine 65
+set 1500 fine 64
+set 1801 coarse 63 pma1 63 pma2 9
+set 2102 pma1 65
+set 2403 pma1 63 coarse 38
+set 2700 pma1 63
+set 3001 fine 63 pma2 64 pma1 97
+set 3302 coarse 65 fine 58 kbt 1
+set 3603 pma1 1 fine 42
+set 3900 pma1 127 kbt 0 fine 1
+set 4201 coarse 65 kbt 0 fine 64
+set 4502 pma1 64
+set 4803 kbt 0 pma1 2
+set 5100 fine 1 kbt 1
+set 5401 kbt 0 fine 41
+set 5702 coarse 1
+set 6003 coarse 127 kbt 0 pma1 63
+set 6300 pma1 85 pma2 0
+set 6601 fine 2 coarse 0
+set 6902 pma2 65
+set 7203 pma1 65 coarse 2 kbt 0
+set 7500 pma1 2 coarse 18 fine 63
+set 7801 pma1 0
+set 8102 coarse 2 fine 1
+set 8403 pma1 1 fine 0 kbt 0
+set 8700 pma1 1
+set 9001 pma2 65
+set 9302 pma2 19 fine 126 kbt 1
+set 9603 fine 64 coarse 37 pma1 63
+set 9900 fine 65
+set 10201 fine 2 pma2 65
+set 10502 pma1 12
+set 10803 kbt 0
+set 11100 kbt 0 fine 65 coarse 81
+set 11401 kbt 0
+set 11702 pma1 63
+end
+case SpectralOsc_shape127_low SpectralOsc 12000
+in note pitch1 pitch2 shape_mod fma
+out out slv
+init phase -4406617
+set 0 shape 127 coarse 30 shape_ma 127
+set 6001 partials 0
+end
+case Noise_colors_123456 Noise 51200
+in 
+out out
+init seed 1193046
+set 0 color 0
+set 401 color 1
+set 802 color 2
+set 1203 color 3
+set 1600 color 4
+set 2001 color 5
+set 2402 color 6
+set 2803 color 7
+set 3200 color 8
+set 3601 color 9
+set 4002 color 10
+set 4403 color 11
+set 4800 color 12
+set 5201 color 13
+set 5602 color 14
+set 6003 color 15
+set 6400 color 16
+set 6801 color 17
+set 7202 color 18
+set 7603 color 19
+set 8000 color 20
+set 8401 color 21
+set 8802 color 22
+set 9203 color 23
+set 9600 color 24
+set 10001 color 25
+set 10402 color 26
+set 10803 color 27
+set 11200 color 28
+set 11601 color 29
+set 12002 color 30
+set 12403 color 31
+set 12800 color 32
+set 13201 color 33
+set 13602 color 34
+set 14003 color 35
+set 14400 color 36
+set 14801 color 37
+set 15202 color 38
+set 15603 color 39
+set 16000 color 40
+set 16401 color 41
+set 16802 color 42
+set 17203 color 43
+set 17600 color 44
+set 18001 color 45
+set 18402 color 46
+set 18803 color 47
+set 19200 color 48
+set 19601 color 49
+set 20002 color 50
+set 20403 color 51
+set 20800 color 52
+set 21201 color 53
+set 21602 color 54
+set 22003 color 55
+set 22400 color 56
+set 22801 color 57
+set 23202 color 58
+set 23603 color 59
+set 24000 color 60
+set 24401 color 61
+set 24802 color 62
+set 25203 color 63
+set 25600 color 64
+set 26001 color 65
+set 26402 color 66
+set 26803 color 67
+set 27200 color 68
+set 27601 color 69
+set 28002 color 70
+set 28403 color 71
+set 28800 color 72
+set 29201 color 73
+set 29602 color 74
+set 30003 color 75
+set 30400 color 76
+set 30801 color 77
+set 31202 color 78
+set 31603 color 79
+set 32000 color 80
+set 32401 color 81
+set 32802 color 82
+set 33203 color 83
+set 33600 color 84
+set 34001 color 85
+set 34402 color 86
+set 34803 color 87
+set 35200 color 88
+set 35601 color 89
+set 36002 color 90
+set 36403 color 91
+set 36800 color 92
+set 37201 color 93
+set 37602 color 94
+set 38003 color 95
+set 38400 color 96
+set 38801 color 97
+set 39202 color 98
+set 39603 color 99
+set 40000 color 100
+set 40401 color 101
+set 40802 color 102
+set 41203 color 103
+set 41600 color 104
+set 42001 color 105
+set 42402 color 106
+set 42803 color 107
+set 43200 color 108
+set 43601 color 109
+set 44002 color 110
+set 44403 color 111
+set 44800 color 112
+set 45201 color 113
+set 45602 color 114
+set 46003 color 115
+set 46400 color 116
+set 46801 color 117
+set 47202 color 118
+set 47603 color 119
+set 48000 color 120
+set 48401 color 121
+set 48802 color 122
+set 49203 color 123
+set 49600 color 124
+set 50001 color 125
+set 50402 color 126
+set 50803 color 127
+end
+case Noise_colors_800001 Noise 51200
+in 
+out out
+init seed 8388609
+set 0 color 0
+set 401 color 1
+set 802 color 2
+set 1203 color 3
+set 1600 color 4
+set 2001 color 5
+set 2402 color 6
+set 2803 color 7
+set 3200 color 8
+set 3601 color 9
+set 4002 color 10
+set 4403 color 11
+set 4800 color 12
+set 5201 color 13
+set 5602 color 14
+set 6003 color 15
+set 6400 color 16
+set 6801 color 17
+set 7202 color 18
+set 7603 color 19
+set 8000 color 20
+set 8401 color 21
+set 8802 color 22
+set 9203 color 23
+set 9600 color 24
+set 10001 color 25
+set 10402 color 26
+set 10803 color 27
+set 11200 color 28
+set 11601 color 29
+set 12002 color 30
+set 12403 color 31
+set 12800 color 32
+set 13201 color 33
+set 13602 color 34
+set 14003 color 35
+set 14400 color 36
+set 14801 color 37
+set 15202 color 38
+set 15603 color 39
+set 16000 color 40
+set 16401 color 41
+set 16802 color 42
+set 17203 color 43
+set 17600 color 44
+set 18001 color 45
+set 18402 color 46
+set 18803 color 47
+set 19200 color 48
+set 19601 color 49
+set 20002 color 50
+set 20403 color 51
+set 20800 color 52
+set 21201 color 53
+set 21602 color 54
+set 22003 color 55
+set 22400 color 56
+set 22801 color 57
+set 23202 color 58
+set 23603 color 59
+set 24000 color 60
+set 24401 color 61
+set 24802 color 62
+set 25203 color 63
+set 25600 color 64
+set 26001 color 65
+set 26402 color 66
+set 26803 color 67
+set 27200 color 68
+set 27601 color 69
+set 28002 color 70
+set 28403 color 71
+set 28800 color 72
+set 29201 color 73
+set 29602 color 74
+set 30003 color 75
+set 30400 color 76
+set 30801 color 77
+set 31202 color 78
+set 31603 color 79
+set 32000 color 80
+set 32401 color 81
+set 32802 color 82
+set 33203 color 83
+set 33600 color 84
+set 34001 color 85
+set 34402 color 86
+set 34803 color 87
+set 35200 color 88
+set 35601 color 89
+set 36002 color 90
+set 36403 color 91
+set 36800 color 92
+set 37201 color 93
+set 37602 color 94
+set 38003 color 95
+set 38400 color 96
+set 38801 color 97
+set 39202 color 98
+set 39603 color 99
+set 40000 color 100
+set 40401 color 101
+set 40802 color 102
+set 41203 color 103
+set 41600 color 104
+set 42001 color 105
+set 42402 color 106
+set 42803 color 107
+set 43200 color 108
+set 43601 color 109
+set 44002 color 110
+set 44403 color 111
+set 44800 color 112
+set 45201 color 113
+set 45602 color 114
+set 46003 color 115
+set 46400 color 116
+set 46801 color 117
+set 47202 color 118
+set 47603 color 119
+set 48000 color 120
+set 48401 color 121
+set 48802 color 122
+set 49203 color 123
+set 49600 color 124
+set 50001 color 125
+set 50402 color 126
+set 50803 color 127
+end
+case LfoA_sweep LfoA 40000
+in rate_in note reset
+out out slv
+init phase 3979076
+set 0 range 2 rate 120
+set 700 phase 65
+set 1401 range 1 phase 0 rate_mod 127
+set 2102 kbt 127 mute 0 mono 0
+set 2803 waveform 4
+set 3500 mute 0
+set 4201 mute 1
+set 4902 rate_mod 126 phase 126
+set 5603 mute 0 phase 65 waveform 1
+set 6300 range 2
+set 7001 range 1 rate_mod 0
+set 7702 rate 2
+set 8403 phase 63 waveform 0 mute 0
+set 9100 range 1
+set 9801 range 1 kbt 127
+set 10502 phase 65
+set 11203 waveform 2 phase 63
+set 11900 range 0
+set 12601 rate_mod 54
+set 13302 range 2
+set 14003 range 2 rate_mod 65 mono 0
+set 14700 mute 1
+set 15401 mono 0 kbt 63
+set 16102 kbt 76
+set 16803 rate 0 mute 0
+set 17500 phase 1
+set 18201 rate_mod 127 kbt 33
+set 18902 waveform 2 rate 2
+set 19603 mute 0 rate 64 range 0
+set 20300 rate 0 kbt 63 mono 1
+set 21001 waveform 3
+set 21702 waveform 0 rate 64
+set 22403 rate_mod 63
+set 23100 mute 0
+set 23801 rate 0 waveform 4
+set 24502 mono 0 kbt 18 rate 1
+set 25203 mute 0 rate 76
+set 25900 waveform 4
+set 26601 mute 1 kbt 63 rate_mod 2
+set 27302 range 1
+set 28003 rate 59
+set 28700 range 1 phase 1
+set 29401 rate_mod 1 range 0
+set 30102 kbt 1
+set 30803 rate 103 kbt 0
+set 31500 mono 1 mute 0
+set 32201 range 0
+set 32902 range 2 mute 1 kbt 127
+set 33603 range 2 kbt 112
+set 34300 rate 63 mute 1 mono 0
+set 35001 waveform 2 phase 64 mono 1
+set 35702 waveform 2 phase 0 mute 1
+set 36403 waveform 2 phase 127
+set 37100 waveform 3 kbt 65 range 2
+set 37801 waveform 0
+set 38502 range 0 kbt 0
+set 39203 range 0 waveform 2 kbt 88
+set 39900 waveform 2 mute 0 mono 0
+end
+case LfoA_waves LfoA 40000
+in rate_in note reset
+out out slv
+init phase 3094512
+set 0 waveform 0 range 0 rate 127
+set 2601 waveform 0 range 1 rate 100
+set 5202 waveform 0 range 2 rate 100
+set 7803 waveform 1 range 0 rate 127
+set 10400 waveform 1 range 1 rate 100
+set 13001 waveform 1 range 2 rate 100
+set 15602 waveform 2 range 0 rate 127
+set 18203 waveform 2 range 1 rate 100
+set 20800 waveform 2 range 2 rate 100
+set 23401 waveform 3 range 0 rate 127
+set 26002 waveform 3 range 1 rate 100
+set 28603 waveform 3 range 2 rate 100
+set 31200 waveform 4 range 0 rate 127
+set 33801 waveform 4 range 1 rate 100
+set 36402 waveform 4 range 2 rate 100
+end
+case LfoC_sweep LfoC 40000
+in rate_in
+out out slv
+init phase 874578
+set 0 range 2 rate 120
+set 700 mute 0
+set 1401 rate 24 rate_mod 64
+set 2102 rate_mod 31 waveform 4 mute 0
+set 2803 mute 0 rate 64 mono 1
+set 3500 mono 0
+set 4201 mute 0 rate 0 range 2
+set 4902 waveform 0 range 2 rate 32
+set 5603 rate 65
+set 6300 range 2 rate 2 mono 0
+set 7001 mono 1 rate 15
+set 7702 mono 1 rate 0
+set 8403 mute 0
+set 9100 mute 0 rate_mod 65
+set 9801 mono 0
+set 10502 mute 0 rate_mod 126 mono 0
+set 11203 mono 0 rate_mod 2
+set 11900 mono 1 rate 1 range 2
+set 12601 mono 1 range 2
+set 13302 waveform 3
+set 14003 range 1 mono 1
+set 14700 mute 1 mono 0 range 1
+set 15401 range 0 rate_mod 64
+set 16102 mute 1
+set 16803 waveform 1 range 2 mono 0
+set 17500 range 2
+set 18201 mute 1 rate 64
+set 18902 mute 0
+set 19603 rate_mod 65 rate 0 mute 0
+set 20300 mono 0
+set 21001 rate 63
+set 21702 rate 64
+set 22403 rate_mod 111
+set 23100 mono 0 range 1
+set 23801 mute 0 rate_mod 64 waveform 4
+set 24502 mono 0 range 1 rate 126
+set 25203 waveform 4 rate 65
+set 25900 rate_mod 65
+set 26601 rate_mod 63
+set 27302 mute 0 rate 0 range 2
+set 28003 mono 1 mute 0 waveform 2
+set 28700 mono 1 waveform 4 mute 1
+set 29401 waveform 1 mono 0 rate 1
+set 30102 mute 0 mono 0
+set 30803 mute 0
+set 31500 waveform 4
+set 32201 rate 126
+set 32902 mono 1
+set 33603 rate_mod 2 rate 126
+set 34300 mute 0 rate_mod 1
+set 35001 rate 65 mono 1 rate_mod 126
+set 35702 waveform 4 mono 0 mute 0
+set 36403 mute 1 mono 1
+set 37100 waveform 2
+set 37801 mono 1
+set 38502 waveform 1
+set 39203 rate_mod 109
+set 39900 mute 1 mono 1
+end
+case LfoC_waves LfoC 40000
+in rate_in
+out out slv
+init phase 4795425
+set 0 waveform 0 range 0 rate 127
+set 2601 waveform 0 range 1 rate 100
+set 5202 waveform 0 range 2 rate 100
+set 7803 waveform 1 range 0 rate 127
+set 10400 waveform 1 range 1 rate 100
+set 13001 waveform 1 range 2 rate 100
+set 15602 waveform 2 range 0 rate 127
+set 18203 waveform 2 range 1 rate 100
+set 20800 waveform 2 range 2 rate 100
+set 23401 waveform 3 range 0 rate 127
+set 26002 waveform 3 range 1 rate 100
+set 28603 waveform 3 range 2 rate 100
+set 31200 waveform 4 range 0 rate 127
+set 33801 waveform 4 range 1 rate 100
+set 36402 waveform 4 range 2 rate 100
+end
+case LfoSlaveA_sweep LfoSlave 20000
+in mst reset
+out out
+init kind 0 phase 755041
+set 0 rate 127
+set 500 waveform 4 rate 2
+set 1001 waveform 2 rate 71 mute 0
+set 1502 rate 2
+set 2003 phase 127
+set 2500 phase 63
+set 3001 waveform 3 phase 65 mute 0
+set 3502 waveform 0 rate 1 mute 1
+set 4003 waveform 4
+set 4500 waveform 1 rate 64 phase 63
+set 5001 waveform 1
+set 5502 mute 0 phase 1 waveform 4
+set 6003 phase 56 rate 2 mute 0
+set 6500 rate 126 mute 0 waveform 1
+set 7001 mute 0 waveform 4 rate 63
+set 7502 rate 126 mute 1
+set 8003 phase 2 waveform 2 rate 64
+set 8500 rate 65 waveform 0
+set 9001 mute 0 rate 2
+set 9502 phase 1 mute 1
+set 10003 phase 2
+set 10500 phase 2
+set 11001 waveform 1
+set 11502 phase 126 waveform 1 mute 1
+set 12003 phase 127 waveform 4
+set 12500 rate 63
+set 13001 rate 127
+set 13502 phase 27
+set 14003 rate 2 phase 64 waveform 3
+set 14500 rate 106 waveform 3
+set 15001 waveform 0
+set 15502 mute 0 waveform 1 phase 64
+set 16003 waveform 0
+set 16500 mute 0
+set 17001 rate 2
+set 17502 waveform 1 phase 126
+set 18003 waveform 2 mute 0
+set 18500 waveform 1 rate 0 mute 0
+set 19001 rate 1
+set 19502 rate 0 phase 64
+end
+case LfoSlaveB_sweep LfoSlave 20000
+in mst reset
+out out
+init kind 1 phase -6825958
+set 0 rate 127
+set 500 phase 63 rate 0 waveform 4
+set 1001 waveform 4 phase 3
+set 1502 phase 2
+set 2003 rate 126 mute 0 phase 88
+set 2500 mute 0
+set 3001 phase 2 mute 0
+set 3502 waveform 4 mute 0 phase 123
+set 4003 mute 0
+set 4500 waveform 1 rate 1
+set 5001 rate 126
+set 5502 rate 63 waveform 2
+set 6003 rate 64
+set 6500 rate 65 waveform 2 phase 126
+set 7001 waveform 4
+set 7502 rate 65
+set 8003 mute 0 rate 1 waveform 1
+set 8500 phase 2 waveform 3
+set 9001 phase 1 rate 1
+set 9502 phase 99 rate 1 mute 1
+set 10003 rate 65 phase 0
+set 10500 waveform 4 rate 1
+set 11001 mute 1
+set 11502 phase 40
+set 12003 mute 0
+set 12500 phase 1 waveform 2 rate 101
+set 13001 mute 0
+set 13502 phase 65
+set 14003 mute 1 rate 126 waveform 2
+set 14500 rate 1
+set 15001 mute 0
+set 15502 waveform 4 rate 0 mute 0
+set 16003 mute 0 phase 63 rate 65
+set 16500 waveform 2
+set 17001 waveform 3
+set 17502 mute 0 phase 126
+set 18003 mute 0 phase 127 rate 2
+set 18500 waveform 3 mute 0
+set 19001 phase 65 rate 125 mute 0
+set 19502 waveform 0
+end
+case LfoSlaveC_sweep LfoSlave 20000
+in mst reset
+out out
+init kind 2 phase -2767973
+set 0 rate 127
+set 500 phase 2 mute 0
+set 1001 phase 127 waveform 1
+set 1502 mute 0
+set 2003 rate 64 phase 65 waveform 3
+set 2500 phase 84 mute 1
+set 3001 mute 1 phase 127 waveform 1
+set 3502 waveform 4 mute 0
+set 4003 mute 1 rate 64 waveform 0
+set 4500 mute 0 waveform 0
+set 5001 mute 0 rate 102
+set 5502 waveform 4 phase 81
+set 6003 phase 127
+set 6500 waveform 4
+set 7001 rate 32 phase 63
+set 7502 waveform 3
+set 8003 waveform 2
+set 8500 waveform 4 mute 0
+set 9001 mute 1 phase 63 waveform 2
+set 9502 rate 1
+set 10003 rate 127 phase 63
+set 10500 mute 1
+set 11001 waveform 0 phase 65 mute 1
+set 11502 waveform 4 phase 0 mute 1
+set 12003 waveform 0
+set 12500 phase 115
+set 13001 waveform 0 rate 64 mute 0
+set 13502 waveform 3 rate 85 phase 65
+set 14003 rate 33 waveform 2 mute 1
+set 14500 waveform 0 rate 60
+set 15001 rate 1 waveform 3
+set 15502 waveform 1 rate 2
+set 16003 phase 126
+set 16500 waveform 4 mute 1
+set 17001 rate 126
+set 17502 phase 64
+set 18003 waveform 2 mute 1
+set 18500 mute 0 phase 126
+set 19001 rate 127 waveform 3
+set 19502 mute 1 phase 127
+end
+case LfoSlaveE_sweep LfoSlave 20000
+in mst reset
+out out
+init kind 3 phase 7530059
+set 0 rate 127
+set 500 mute 0 phase 63 waveform 0
+set 1001 rate 126 waveform 3
+set 1502 waveform 2
+set 2003 waveform 4
+set 2500 mute 0 waveform 3
+set 3001 rate 64 phase 65 waveform 1
+set 3502 phase 100
+set 4003 rate 87
+set 4500 waveform 3 phase 126
+set 5001 mute 0 rate 63 waveform 1
+set 5502 phase 64 waveform 4 rate 64
+set 6003 waveform 4 rate 127
+set 6500 phase 111 waveform 1
+set 7001 waveform 3 mute 0
+set 7502 rate 64 waveform 3 mute 1
+set 8003 waveform 0
+set 8500 rate 0 phase 64
+set 9001 waveform 0 phase 17
+set 9502 phase 64 mute 1 rate 126
+set 10003 mute 1 waveform 1 rate 126
+set 10500 rate 126 phase 126 mute 0
+set 11001 phase 103 mute 0 waveform 3
+set 11502 waveform 3 mute 1
+set 12003 rate 16 waveform 3 mute 0
+set 12500 phase 0 rate 63
+set 13001 mute 0 waveform 1 rate 126
+set 13502 rate 126 waveform 1 mute 1
+set 14003 mute 1 rate 65
+set 14500 rate 63
+set 15001 mute 1 phase 38 rate 114
+set 15502 phase 32 mute 0 rate 0
+set 16003 phase 63 rate 115 waveform 4
+set 16500 rate 38 phase 126
+set 17001 rate 8
+set 17502 phase 37
+set 18003 mute 0
+set 18500 rate 64
+set 19001 waveform 2 rate 65 phase 0
+set 19502 waveform 1 mute 0
+end
+case PortamentoA_sweep PortamentoA 30000
+in in on
+out out
+set 0 time 64
+set 1500 time 97
+set 3001 time 2
+set 4502 time 126
+set 6003 time 2
+set 7500 time 126
+set 9001 time 1
+set 10502 time 126
+set 12003 time 127
+set 13500 time 89
+set 15001 time 64
+set 16502 time 126
+set 18003 time 2
+set 19500 time 127
+set 21001 time 2
+set 22502 time 2
+set 24003 time 33
+set 25500 time 2
+set 27001 time 64
+set 28502 time 63
+end
+case PortamentoB_sweep PortamentoB 30000
+in in jmp
+out out
+set 0 time 64
+set 1500 time 64
+set 3001 time 59
+set 4502 time 1
+set 6003 time 115
+set 7500 time 65
+set 9001 time 21
+set 10502 time 63
+set 12003 time 2
+set 13500 time 64
+set 15001 time 127
+set 16502 time 64
+set 18003 time 126
+set 19500 time 19
+set 21001 time 64
+set 22502 time 2
+set 24003 time 0
+set 25500 time 65
+set 27001 time 2
+set 28502 time 2
+end
+case AdEnv_sweep AdEnv 60000
+in trig amp
+out out
+set 0 attack 10 decay 40
+set 2000 decay 126
+set 4001 gate 1
+set 6002 attack 127
+set 8003 attack 64 decay 65 gate 0
+set 10000 attack 1 gate 1
+set 12001 attack 31 gate 1
+set 14002 gate 0 decay 64
+set 16003 attack 127
+set 18000 decay 2 gate 0 attack 64
+set 20001 gate 0
+set 22002 decay 1
+set 24003 attack 51 gate 0
+set 26000 attack 2 gate 0
+set 28001 gate 0
+set 30002 gate 0 attack 0 decay 127
+set 32003 decay 48
+set 34000 gate 0
+set 36001 gate 1 attack 63 decay 98
+set 38002 attack 0
+set 40003 attack 64
+set 42000 gate 0 decay 63
+set 44001 gate 0 decay 21 attack 104
+set 46002 decay 33 gate 1 attack 42
+set 48003 gate 1
+set 50000 attack 6 gate 1
+set 52001 attack 63 gate 1
+set 54002 attack 0 decay 63 gate 0
+set 56003 attack 127 decay 1 gate 1
+set 58000 gate 0 attack 5
+end
+case AdEnv_all_times AdEnv 76800
+in trig amp
+out out
+set 0 attack 0 decay 127 gate 0
+set 600 attack 1 decay 126 gate 1
+set 1200 attack 2 decay 125 gate 0
+set 1800 attack 3 decay 124 gate 1
+set 2400 attack 4 decay 123 gate 0
+set 3000 attack 5 decay 122 gate 1
+set 3600 attack 6 decay 121 gate 0
+set 4200 attack 7 decay 120 gate 1
+set 4800 attack 8 decay 119 gate 0
+set 5400 attack 9 decay 118 gate 1
+set 6000 attack 10 decay 117 gate 0
+set 6600 attack 11 decay 116 gate 1
+set 7200 attack 12 decay 115 gate 0
+set 7800 attack 13 decay 114 gate 1
+set 8400 attack 14 decay 113 gate 0
+set 9000 attack 15 decay 112 gate 1
+set 9600 attack 16 decay 111 gate 0
+set 10200 attack 17 decay 110 gate 1
+set 10800 attack 18 decay 109 gate 0
+set 11400 attack 19 decay 108 gate 1
+set 12000 attack 20 decay 107 gate 0
+set 12600 attack 21 decay 106 gate 1
+set 13200 attack 22 decay 105 gate 0
+set 13800 attack 23 decay 104 gate 1
+set 14400 attack 24 decay 103 gate 0
+set 15000 attack 25 decay 102 gate 1
+set 15600 attack 26 decay 101 gate 0
+set 16200 attack 27 decay 100 gate 1
+set 16800 attack 28 decay 99 gate 0
+set 17400 attack 29 decay 98 gate 1
+set 18000 attack 30 decay 97 gate 0
+set 18600 attack 31 decay 96 gate 1
+set 19200 attack 32 decay 95 gate 0
+set 19800 attack 33 decay 94 gate 1
+set 20400 attack 34 decay 93 gate 0
+set 21000 attack 35 decay 92 gate 1
+set 21600 attack 36 decay 91 gate 0
+set 22200 attack 37 decay 90 gate 1
+set 22800 attack 38 decay 89 gate 0
+set 23400 attack 39 decay 88 gate 1
+set 24000 attack 40 decay 87 gate 0
+set 24600 attack 41 decay 86 gate 1
+set 25200 attack 42 decay 85 gate 0
+set 25800 attack 43 decay 84 gate 1
+set 26400 attack 44 decay 83 gate 0
+set 27000 attack 45 decay 82 gate 1
+set 27600 attack 46 decay 81 gate 0
+set 28200 attack 47 decay 80 gate 1
+set 28800 attack 48 decay 79 gate 0
+set 29400 attack 49 decay 78 gate 1
+set 30000 attack 50 decay 77 gate 0
+set 30600 attack 51 decay 76 gate 1
+set 31200 attack 52 decay 75 gate 0
+set 31800 attack 53 decay 74 gate 1
+set 32400 attack 54 decay 73 gate 0
+set 33000 attack 55 decay 72 gate 1
+set 33600 attack 56 decay 71 gate 0
+set 34200 attack 57 decay 70 gate 1
+set 34800 attack 58 decay 69 gate 0
+set 35400 attack 59 decay 68 gate 1
+set 36000 attack 60 decay 67 gate 0
+set 36600 attack 61 decay 66 gate 1
+set 37200 attack 62 decay 65 gate 0
+set 37800 attack 63 decay 64 gate 1
+set 38400 attack 64 decay 63 gate 0
+set 39000 attack 65 decay 62 gate 1
+set 39600 attack 66 decay 61 gate 0
+set 40200 attack 67 decay 60 gate 1
+set 40800 attack 68 decay 59 gate 0
+set 41400 attack 69 decay 58 gate 1
+set 42000 attack 70 decay 57 gate 0
+set 42600 attack 71 decay 56 gate 1
+set 43200 attack 72 decay 55 gate 0
+set 43800 attack 73 decay 54 gate 1
+set 44400 attack 74 decay 53 gate 0
+set 45000 attack 75 decay 52 gate 1
+set 45600 attack 76 decay 51 gate 0
+set 46200 attack 77 decay 50 gate 1
+set 46800 attack 78 decay 49 gate 0
+set 47400 attack 79 decay 48 gate 1
+set 48000 attack 80 decay 47 gate 0
+set 48600 attack 81 decay 46 gate 1
+set 49200 attack 82 decay 45 gate 0
+set 49800 attack 83 decay 44 gate 1
+set 50400 attack 84 decay 43 gate 0
+set 51000 attack 85 decay 42 gate 1
+set 51600 attack 86 decay 41 gate 0
+set 52200 attack 87 decay 40 gate 1
+set 52800 attack 88 decay 39 gate 0
+set 53400 attack 89 decay 38 gate 1
+set 54000 attack 90 decay 37 gate 0
+set 54600 attack 91 decay 36 gate 1
+set 55200 attack 92 decay 35 gate 0
+set 55800 attack 93 decay 34 gate 1
+set 56400 attack 94 decay 33 gate 0
+set 57000 attack 95 decay 32 gate 1
+set 57600 attack 96 decay 31 gate 0
+set 58200 attack 97 decay 30 gate 1
+set 58800 attack 98 decay 29 gate 0
+set 59400 attack 99 decay 28 gate 1
+set 60000 attack 100 decay 27 gate 0
+set 60600 attack 101 decay 26 gate 1
+set 61200 attack 102 decay 25 gate 0
+set 61800 attack 103 decay 24 gate 1
+set 62400 attack 104 decay 23 gate 0
+set 63000 attack 105 decay 22 gate 1
+set 63600 attack 106 decay 21 gate 0
+set 64200 attack 107 decay 20 gate 1
+set 64800 attack 108 decay 19 gate 0
+set 65400 attack 109 decay 18 gate 1
+set 66000 attack 110 decay 17 gate 0
+set 66600 attack 111 decay 16 gate 1
+set 67200 attack 112 decay 15 gate 0
+set 67800 attack 113 decay 14 gate 1
+set 68400 attack 114 decay 13 gate 0
+set 69000 attack 115 decay 12 gate 1
+set 69600 attack 116 decay 11 gate 0
+set 70200 attack 117 decay 10 gate 1
+set 70800 attack 118 decay 9 gate 0
+set 71400 attack 119 decay 8 gate 1
+set 72000 attack 120 decay 7 gate 0
+set 72600 attack 121 decay 6 gate 1
+set 73200 attack 122 decay 5 gate 0
+set 73800 attack 123 decay 4 gate 1
+set 74400 attack 124 decay 3 gate 0
+set 75000 attack 125 decay 2 gate 1
+set 75600 attack 126 decay 1 gate 0
+set 76200 attack 127 decay 0 gate 1
+end
+case ControlMixer_levels ControlMixer 10240
+in in1 in2
+out out
+set 0 level1 0 level2 127 mode 0 inv1 0 inv2 0
+set 40 level1 1 level2 126 mode 0 inv1 0 inv2 0
+set 80 level1 2 level2 125 mode 0 inv1 0 inv2 0
+set 120 level1 3 level2 124 mode 0 inv1 1 inv2 0
+set 160 level1 4 level2 123 mode 0 inv1 1 inv2 0
+set 200 level1 5 level2 122 mode 0 inv1 1 inv2 1
+set 240 level1 6 level2 121 mode 0 inv1 0 inv2 1
+set 280 level1 7 level2 120 mode 0 inv1 0 inv2 1
+set 320 level1 8 level2 119 mode 0 inv1 0 inv2 1
+set 360 level1 9 level2 118 mode 0 inv1 1 inv2 1
+set 400 level1 10 level2 117 mode 0 inv1 1 inv2 0
+set 440 level1 11 level2 116 mode 0 inv1 1 inv2 0
+set 480 level1 12 level2 115 mode 0 inv1 0 inv2 0
+set 520 level1 13 level2 114 mode 0 inv1 0 inv2 0
+set 560 level1 14 level2 113 mode 0 inv1 0 inv2 0
+set 600 level1 15 level2 112 mode 0 inv1 1 inv2 1
+set 640 level1 16 level2 111 mode 0 inv1 1 inv2 1
+set 680 level1 17 level2 110 mode 0 inv1 1 inv2 1
+set 720 level1 18 level2 109 mode 0 inv1 0 inv2 1
+set 760 level1 19 level2 108 mode 0 inv1 0 inv2 1
+set 800 level1 20 level2 107 mode 0 inv1 0 inv2 0
+set 840 level1 21 level2 106 mode 0 inv1 1 inv2 0
+set 880 level1 22 level2 105 mode 0 inv1 1 inv2 0
+set 920 level1 23 level2 104 mode 0 inv1 1 inv2 0
+set 960 level1 24 level2 103 mode 0 inv1 0 inv2 0
+set 1000 level1 25 level2 102 mode 0 inv1 0 inv2 1
+set 1040 level1 26 level2 101 mode 0 inv1 0 inv2 1
+set 1080 level1 27 level2 100 mode 0 inv1 1 inv2 1
+set 1120 level1 28 level2 99 mode 0 inv1 1 inv2 1
+set 1160 level1 29 level2 98 mode 0 inv1 1 inv2 1
+set 1200 level1 30 level2 97 mode 0 inv1 0 inv2 0
+set 1240 level1 31 level2 96 mode 0 inv1 0 inv2 0
+set 1280 level1 32 level2 95 mode 0 inv1 0 inv2 0
+set 1320 level1 33 level2 94 mode 0 inv1 1 inv2 0
+set 1360 level1 34 level2 93 mode 0 inv1 1 inv2 0
+set 1400 level1 35 level2 92 mode 0 inv1 1 inv2 1
+set 1440 level1 36 level2 91 mode 0 inv1 0 inv2 1
+set 1480 level1 37 level2 90 mode 0 inv1 0 inv2 1
+set 1520 level1 38 level2 89 mode 0 inv1 0 inv2 1
+set 1560 level1 39 level2 88 mode 0 inv1 1 inv2 1
+set 1600 level1 40 level2 87 mode 0 inv1 1 inv2 0
+set 1640 level1 41 level2 86 mode 0 inv1 1 inv2 0
+set 1680 level1 42 level2 85 mode 0 inv1 0 inv2 0
+set 1720 level1 43 level2 84 mode 0 inv1 0 inv2 0
+set 1760 level1 44 level2 83 mode 0 inv1 0 inv2 0
+set 1800 level1 45 level2 82 mode 0 inv1 1 inv2 1
+set 1840 level1 46 level2 81 mode 0 inv1 1 inv2 1
+set 1880 level1 47 level2 80 mode 0 inv1 1 inv2 1
+set 1920 level1 48 level2 79 mode 0 inv1 0 inv2 1
+set 1960 level1 49 level2 78 mode 0 inv1 0 inv2 1
+set 2000 level1 50 level2 77 mode 0 inv1 0 inv2 0
+set 2040 level1 51 level2 76 mode 0 inv1 1 inv2 0
+set 2080 level1 52 level2 75 mode 0 inv1 1 inv2 0
+set 2120 level1 53 level2 74 mode 0 inv1 1 inv2 0
+set 2160 level1 54 level2 73 mode 0 inv1 0 inv2 0
+set 2200 level1 55 level2 72 mode 0 inv1 0 inv2 1
+set 2240 level1 56 level2 71 mode 0 inv1 0 inv2 1
+set 2280 level1 57 level2 70 mode 0 inv1 1 inv2 1
+set 2320 level1 58 level2 69 mode 0 inv1 1 inv2 1
+set 2360 level1 59 level2 68 mode 0 inv1 1 inv2 1
+set 2400 level1 60 level2 67 mode 0 inv1 0 inv2 0
+set 2440 level1 61 level2 66 mode 0 inv1 0 inv2 0
+set 2480 level1 62 level2 65 mode 0 inv1 0 inv2 0
+set 2520 level1 63 level2 64 mode 0 inv1 1 inv2 0
+set 2560 level1 64 level2 63 mode 0 inv1 1 inv2 0
+set 2600 level1 65 level2 62 mode 0 inv1 1 inv2 1
+set 2640 level1 66 level2 61 mode 0 inv1 0 inv2 1
+set 2680 level1 67 level2 60 mode 0 inv1 0 inv2 1
+set 2720 level1 68 level2 59 mode 0 inv1 0 inv2 1
+set 2760 level1 69 level2 58 mode 0 inv1 1 inv2 1
+set 2800 level1 70 level2 57 mode 0 inv1 1 inv2 0
+set 2840 level1 71 level2 56 mode 0 inv1 1 inv2 0
+set 2880 level1 72 level2 55 mode 0 inv1 0 inv2 0
+set 2920 level1 73 level2 54 mode 0 inv1 0 inv2 0
+set 2960 level1 74 level2 53 mode 0 inv1 0 inv2 0
+set 3000 level1 75 level2 52 mode 0 inv1 1 inv2 1
+set 3040 level1 76 level2 51 mode 0 inv1 1 inv2 1
+set 3080 level1 77 level2 50 mode 0 inv1 1 inv2 1
+set 3120 level1 78 level2 49 mode 0 inv1 0 inv2 1
+set 3160 level1 79 level2 48 mode 0 inv1 0 inv2 1
+set 3200 level1 80 level2 47 mode 0 inv1 0 inv2 0
+set 3240 level1 81 level2 46 mode 0 inv1 1 inv2 0
+set 3280 level1 82 level2 45 mode 0 inv1 1 inv2 0
+set 3320 level1 83 level2 44 mode 0 inv1 1 inv2 0
+set 3360 level1 84 level2 43 mode 0 inv1 0 inv2 0
+set 3400 level1 85 level2 42 mode 0 inv1 0 inv2 1
+set 3440 level1 86 level2 41 mode 0 inv1 0 inv2 1
+set 3480 level1 87 level2 40 mode 0 inv1 1 inv2 1
+set 3520 level1 88 level2 39 mode 0 inv1 1 inv2 1
+set 3560 level1 89 level2 38 mode 0 inv1 1 inv2 1
+set 3600 level1 90 level2 37 mode 0 inv1 0 inv2 0
+set 3640 level1 91 level2 36 mode 0 inv1 0 inv2 0
+set 3680 level1 92 level2 35 mode 0 inv1 0 inv2 0
+set 3720 level1 93 level2 34 mode 0 inv1 1 inv2 0
+set 3760 level1 94 level2 33 mode 0 inv1 1 inv2 0
+set 3800 level1 95 level2 32 mode 0 inv1 1 inv2 1
+set 3840 level1 96 level2 31 mode 0 inv1 0 inv2 1
+set 3880 level1 97 level2 30 mode 0 inv1 0 inv2 1
+set 3920 level1 98 level2 29 mode 0 inv1 0 inv2 1
+set 3960 level1 99 level2 28 mode 0 inv1 1 inv2 1
+set 4000 level1 100 level2 27 mode 0 inv1 1 inv2 0
+set 4040 level1 101 level2 26 mode 0 inv1 1 inv2 0
+set 4080 level1 102 level2 25 mode 0 inv1 0 inv2 0
+set 4120 level1 103 level2 24 mode 0 inv1 0 inv2 0
+set 4160 level1 104 level2 23 mode 0 inv1 0 inv2 0
+set 4200 level1 105 level2 22 mode 0 inv1 1 inv2 1
+set 4240 level1 106 level2 21 mode 0 inv1 1 inv2 1
+set 4280 level1 107 level2 20 mode 0 inv1 1 inv2 1
+set 4320 level1 108 level2 19 mode 0 inv1 0 inv2 1
+set 4360 level1 109 level2 18 mode 0 inv1 0 inv2 1
+set 4400 level1 110 level2 17 mode 0 inv1 0 inv2 0
+set 4440 level1 111 level2 16 mode 0 inv1 1 inv2 0
+set 4480 level1 112 level2 15 mode 0 inv1 1 inv2 0
+set 4520 level1 113 level2 14 mode 0 inv1 1 inv2 0
+set 4560 level1 114 level2 13 mode 0 inv1 0 inv2 0
+set 4600 level1 115 level2 12 mode 0 inv1 0 inv2 1
+set 4640 level1 116 level2 11 mode 0 inv1 0 inv2 1
+set 4680 level1 117 level2 10 mode 0 inv1 1 inv2 1
+set 4720 level1 118 level2 9 mode 0 inv1 1 inv2 1
+set 4760 level1 119 level2 8 mode 0 inv1 1 inv2 1
+set 4800 level1 120 level2 7 mode 0 inv1 0 inv2 0
+set 4840 level1 121 level2 6 mode 0 inv1 0 inv2 0
+set 4880 level1 122 level2 5 mode 0 inv1 0 inv2 0
+set 4920 level1 123 level2 4 mode 0 inv1 1 inv2 0
+set 4960 level1 124 level2 3 mode 0 inv1 1 inv2 0
+set 5000 level1 125 level2 2 mode 0 inv1 1 inv2 1
+set 5040 level1 126 level2 1 mode 0 inv1 0 inv2 1
+set 5080 level1 127 level2 0 mode 0 inv1 0 inv2 1
+set 5120 level1 0 level2 127 mode 1 inv1 0 inv2 1
+set 5160 level1 1 level2 126 mode 1 inv1 1 inv2 1
+set 5200 level1 2 level2 125 mode 1 inv1 1 inv2 0
+set 5240 level1 3 level2 124 mode 1 inv1 1 inv2 0
+set 5280 level1 4 level2 123 mode 1 inv1 0 inv2 0
+set 5320 level1 5 level2 122 mode 1 inv1 0 inv2 0
+set 5360 level1 6 level2 121 mode 1 inv1 0 inv2 0
+set 5400 level1 7 level2 120 mode 1 inv1 1 inv2 1
+set 5440 level1 8 level2 119 mode 1 inv1 1 inv2 1
+set 5480 level1 9 level2 118 mode 1 inv1 1 inv2 1
+set 5520 level1 10 level2 117 mode 1 inv1 0 inv2 1
+set 5560 level1 11 level2 116 mode 1 inv1 0 inv2 1
+set 5600 level1 12 level2 115 mode 1 inv1 0 inv2 0
+set 5640 level1 13 level2 114 mode 1 inv1 1 inv2 0
+set 5680 level1 14 level2 113 mode 1 inv1 1 inv2 0
+set 5720 level1 15 level2 112 mode 1 inv1 1 inv2 0
+set 5760 level1 16 level2 111 mode 1 inv1 0 inv2 0
+set 5800 level1 17 level2 110 mode 1 inv1 0 inv2 1
+set 5840 level1 18 level2 109 mode 1 inv1 0 inv2 1
+set 5880 level1 19 level2 108 mode 1 inv1 1 inv2 1
+set 5920 level1 20 level2 107 mode 1 inv1 1 inv2 1
+set 5960 level1 21 level2 106 mode 1 inv1 1 inv2 1
+set 6000 level1 22 level2 105 mode 1 inv1 0 inv2 0
+set 6040 level1 23 level2 104 mode 1 inv1 0 inv2 0
+set 6080 level1 24 level2 103 mode 1 inv1 0 inv2 0
+set 6120 level1 25 level2 102 mode 1 inv1 1 inv2 0
+set 6160 level1 26 level2 101 mode 1 inv1 1 inv2 0
+set 6200 level1 27 level2 100 mode 1 inv1 1 inv2 1
+set 6240 level1 28 level2 99 mode 1 inv1 0 inv2 1
+set 6280 level1 29 level2 98 mode 1 inv1 0 inv2 1
+set 6320 level1 30 level2 97 mode 1 inv1 0 inv2 1
+set 6360 level1 31 level2 96 mode 1 inv1 1 inv2 1
+set 6400 level1 32 level2 95 mode 1 inv1 1 inv2 0
+set 6440 level1 33 level2 94 mode 1 inv1 1 inv2 0
+set 6480 level1 34 level2 93 mode 1 inv1 0 inv2 0
+set 6520 level1 35 level2 92 mode 1 inv1 0 inv2 0
+set 6560 level1 36 level2 91 mode 1 inv1 0 inv2 0
+set 6600 level1 37 level2 90 mode 1 inv1 1 inv2 1
+set 6640 level1 38 level2 89 mode 1 inv1 1 inv2 1
+set 6680 level1 39 level2 88 mode 1 inv1 1 inv2 1
+set 6720 level1 40 level2 87 mode 1 inv1 0 inv2 1
+set 6760 level1 41 level2 86 mode 1 inv1 0 inv2 1
+set 6800 level1 42 level2 85 mode 1 inv1 0 inv2 0
+set 6840 level1 43 level2 84 mode 1 inv1 1 inv2 0
+set 6880 level1 44 level2 83 mode 1 inv1 1 inv2 0
+set 6920 level1 45 level2 82 mode 1 inv1 1 inv2 0
+set 6960 level1 46 level2 81 mode 1 inv1 0 inv2 0
+set 7000 level1 47 level2 80 mode 1 inv1 0 inv2 1
+set 7040 level1 48 level2 79 mode 1 inv1 0 inv2 1
+set 7080 level1 49 level2 78 mode 1 inv1 1 inv2 1
+set 7120 level1 50 level2 77 mode 1 inv1 1 inv2 1
+set 7160 level1 51 level2 76 mode 1 inv1 1 inv2 1
+set 7200 level1 52 level2 75 mode 1 inv1 0 inv2 0
+set 7240 level1 53 level2 74 mode 1 inv1 0 inv2 0
+set 7280 level1 54 level2 73 mode 1 inv1 0 inv2 0
+set 7320 level1 55 level2 72 mode 1 inv1 1 inv2 0
+set 7360 level1 56 level2 71 mode 1 inv1 1 inv2 0
+set 7400 level1 57 level2 70 mode 1 inv1 1 inv2 1
+set 7440 level1 58 level2 69 mode 1 inv1 0 inv2 1
+set 7480 level1 59 level2 68 mode 1 inv1 0 inv2 1
+set 7520 level1 60 level2 67 mode 1 inv1 0 inv2 1
+set 7560 level1 61 level2 66 mode 1 inv1 1 inv2 1
+set 7600 level1 62 level2 65 mode 1 inv1 1 inv2 0
+set 7640 level1 63 level2 64 mode 1 inv1 1 inv2 0
+set 7680 level1 64 level2 63 mode 1 inv1 0 inv2 0
+set 7720 level1 65 level2 62 mode 1 inv1 0 inv2 0
+set 7760 level1 66 level2 61 mode 1 inv1 0 inv2 0
+set 7800 level1 67 level2 60 mode 1 inv1 1 inv2 1
+set 7840 level1 68 level2 59 mode 1 inv1 1 inv2 1
+set 7880 level1 69 level2 58 mode 1 inv1 1 inv2 1
+set 7920 level1 70 level2 57 mode 1 inv1 0 inv2 1
+set 7960 level1 71 level2 56 mode 1 inv1 0 inv2 1
+set 8000 level1 72 level2 55 mode 1 inv1 0 inv2 0
+set 8040 level1 73 level2 54 mode 1 inv1 1 inv2 0
+set 8080 level1 74 level2 53 mode 1 inv1 1 inv2 0
+set 8120 level1 75 level2 52 mode 1 inv1 1 inv2 0
+set 8160 level1 76 level2 51 mode 1 inv1 0 inv2 0
+set 8200 level1 77 level2 50 mode 1 inv1 0 inv2 1
+set 8240 level1 78 level2 49 mode 1 inv1 0 inv2 1
+set 8280 level1 79 level2 48 mode 1 inv1 1 inv2 1
+set 8320 level1 80 level2 47 mode 1 inv1 1 inv2 1
+set 8360 level1 81 level2 46 mode 1 inv1 1 inv2 1
+set 8400 level1 82 level2 45 mode 1 inv1 0 inv2 0
+set 8440 level1 83 level2 44 mode 1 inv1 0 inv2 0
+set 8480 level1 84 level2 43 mode 1 inv1 0 inv2 0
+set 8520 level1 85 level2 42 mode 1 inv1 1 inv2 0
+set 8560 level1 86 level2 41 mode 1 inv1 1 inv2 0
+set 8600 level1 87 level2 40 mode 1 inv1 1 inv2 1
+set 8640 level1 88 level2 39 mode 1 inv1 0 inv2 1
+set 8680 level1 89 level2 38 mode 1 inv1 0 inv2 1
+set 8720 level1 90 level2 37 mode 1 inv1 0 inv2 1
+set 8760 level1 91 level2 36 mode 1 inv1 1 inv2 1
+set 8800 level1 92 level2 35 mode 1 inv1 1 inv2 0
+set 8840 level1 93 level2 34 mode 1 inv1 1 inv2 0
+set 8880 level1 94 level2 33 mode 1 inv1 0 inv2 0
+set 8920 level1 95 level2 32 mode 1 inv1 0 inv2 0
+set 8960 level1 96 level2 31 mode 1 inv1 0 inv2 0
+set 9000 level1 97 level2 30 mode 1 inv1 1 inv2 1
+set 9040 level1 98 level2 29 mode 1 inv1 1 inv2 1
+set 9080 level1 99 level2 28 mode 1 inv1 1 inv2 1
+set 9120 level1 100 level2 27 mode 1 inv1 0 inv2 1
+set 9160 level1 101 level2 26 mode 1 inv1 0 inv2 1
+set 9200 level1 102 level2 25 mode 1 inv1 0 inv2 0
+set 9240 level1 103 level2 24 mode 1 inv1 1 inv2 0
+set 9280 level1 104 level2 23 mode 1 inv1 1 inv2 0
+set 9320 level1 105 level2 22 mode 1 inv1 1 inv2 0
+set 9360 level1 106 level2 21 mode 1 inv1 0 inv2 0
+set 9400 level1 107 level2 20 mode 1 inv1 0 inv2 1
+set 9440 level1 108 level2 19 mode 1 inv1 0 inv2 1
+set 9480 level1 109 level2 18 mode 1 inv1 1 inv2 1
+set 9520 level1 110 level2 17 mode 1 inv1 1 inv2 1
+set 9560 level1 111 level2 16 mode 1 inv1 1 inv2 1
+set 9600 level1 112 level2 15 mode 1 inv1 0 inv2 0
+set 9640 level1 113 level2 14 mode 1 inv1 0 inv2 0
+set 9680 level1 114 level2 13 mode 1 inv1 0 inv2 0
+set 9720 level1 115 level2 12 mode 1 inv1 1 inv2 0
+set 9760 level1 116 level2 11 mode 1 inv1 1 inv2 0
+set 9800 level1 117 level2 10 mode 1 inv1 1 inv2 1
+set 9840 level1 118 level2 9 mode 1 inv1 0 inv2 1
+set 9880 level1 119 level2 8 mode 1 inv1 0 inv2 1
+set 9920 level1 120 level2 7 mode 1 inv1 0 inv2 1
+set 9960 level1 121 level2 6 mode 1 inv1 1 inv2 1
+set 10000 level1 122 level2 5 mode 1 inv1 1 inv2 0
+set 10040 level1 123 level2 4 mode 1 inv1 1 inv2 0
+set 10080 level1 124 level2 3 mode 1 inv1 0 inv2 0
+set 10120 level1 125 level2 2 mode 1 inv1 0 inv2 0
+set 10160 level1 126 level2 1 mode 1 inv1 0 inv2 0
+set 10200 level1 127 level2 0 mode 1 inv1 1 inv2 1
+end
+case ClkDiv_sweep ClkDiv 30000
+in clk reset
+out out
+set 0 divider 0
+set 600 divider 2
+set 1201 divider 63
+set 1802 divider 108
+set 2403 divider 2
+set 3000 divider 127
+set 3601 divider 1
+set 4202 divider 65
+set 4803 divider 127
+set 5400 divider 127
+set 6001 divider 1
+set 6602 divider 63
+set 7203 divider 64
+set 7800 divider 0
+set 8401 divider 0
+set 9002 divider 60
+set 9603 divider 2
+set 10200 divider 126
+set 10801 divider 127
+set 11402 divider 65
+set 12003 divider 63
+set 12600 divider 64
+set 13201 divider 11
+set 13802 divider 50
+set 14403 divider 65
+set 15000 divider 126
+set 15601 divider 0
+set 16202 divider 48
+set 16803 divider 126
+set 17400 divider 52
+set 18001 divider 65
+set 18602 divider 1
+set 19203 divider 127
+set 19800 divider 1
+set 20401 divider 126
+set 21002 divider 65
+set 21603 divider 1
+set 22200 divider 126
+set 22801 divider 126
+set 23402 divider 63
+set 24003 divider 64
+set 24600 divider 126
+set 25201 divider 2
+set 25802 divider 127
+set 26403 divider 65
+set 27000 divider 24
+set 27601 divider 127
+set 28202 divider 98
+set 28803 divider 61
+set 29400 divider 37
+end
+case RndPulsGen_densities RndPulsGen 38400
+in 
+out out
+init seed 13579991
+set 0 density 0
+set 300 density 1
+set 600 density 2
+set 900 density 3
+set 1200 density 4
+set 1500 density 5
+set 1800 density 6
+set 2100 density 7
+set 2400 density 8
+set 2700 density 9
+set 3000 density 10
+set 3300 density 11
+set 3600 density 12
+set 3900 density 13
+set 4200 density 14
+set 4500 density 15
+set 4800 density 16
+set 5100 density 17
+set 5400 density 18
+set 5700 density 19
+set 6000 density 20
+set 6300 density 21
+set 6600 density 22
+set 6900 density 23
+set 7200 density 24
+set 7500 density 25
+set 7800 density 26
+set 8100 density 27
+set 8400 density 28
+set 8700 density 29
+set 9000 density 30
+set 9300 density 31
+set 9600 density 32
+set 9900 density 33
+set 10200 density 34
+set 10500 density 35
+set 10800 density 36
+set 11100 density 37
+set 11400 density 38
+set 11700 density 39
+set 12000 density 40
+set 12300 density 41
+set 12600 density 42
+set 12900 density 43
+set 13200 density 44
+set 13500 density 45
+set 13800 density 46
+set 14100 density 47
+set 14400 density 48
+set 14700 density 49
+set 15000 density 50
+set 15300 density 51
+set 15600 density 52
+set 15900 density 53
+set 16200 density 54
+set 16500 density 55
+set 16800 density 56
+set 17100 density 57
+set 17400 density 58
+set 17700 density 59
+set 18000 density 60
+set 18300 density 61
+set 18600 density 62
+set 18900 density 63
+set 19200 density 64
+set 19500 density 65
+set 19800 density 66
+set 20100 density 67
+set 20400 density 68
+set 20700 density 69
+set 21000 density 70
+set 21300 density 71
+set 21600 density 72
+set 21900 density 73
+set 22200 density 74
+set 22500 density 75
+set 22800 density 76
+set 23100 density 77
+set 23400 density 78
+set 23700 density 79
+set 24000 density 80
+set 24300 density 81
+set 24600 density 82
+set 24900 density 83
+set 25200 density 84
+set 25500 density 85
+set 25800 density 86
+set 26100 density 87
+set 26400 density 88
+set 26700 density 89
+set 27000 density 90
+set 27300 density 91
+set 27600 density 92
+set 27900 density 93
+set 28200 density 94
+set 28500 density 95
+set 28800 density 96
+set 29100 density 97
+set 29400 density 98
+set 29700 density 99
+set 30000 density 100
+set 30300 density 101
+set 30600 density 102
+set 30900 density 103
+set 31200 density 104
+set 31500 density 105
+set 31800 density 106
+set 32100 density 107
+set 32400 density 108
+set 32700 density 109
+set 33000 density 110
+set 33300 density 111
+set 33600 density 112
+set 33900 density 113
+set 34200 density 114
+set 34500 density 115
+set 34800 density 116
+set 35100 density 117
+set 35400 density 118
+set 35700 density 119
+set 36000 density 120
+set 36300 density 121
+set 36600 density 122
+set 36900 density 123
+set 37200 density 124
+set 37500 density 125
+set 37800 density 126
+set 38100 density 127
+end
+case RndPulsGen_fast_seed RndPulsGen 20000
+in 
+out out
+init seed 1
+set 0 density 127
+end
+case PartialGen_ranges PartialGen 32768
+in x
+out out
+set 0 range 0
+set 257 range 1
+set 514 range 2
+set 771 range 3
+set 1024 range 4
+set 1281 range 5
+set 1538 range 6
+set 1795 range 7
+set 2048 range 8
+set 2305 range 9
+set 2562 range 10
+set 2819 range 11
+set 3072 range 12
+set 3329 range 13
+set 3586 range 14
+set 3843 range 15
+set 4096 range 16
+set 4353 range 17
+set 4610 range 18
+set 4867 range 19
+set 5120 range 20
+set 5377 range 21
+set 5634 range 22
+set 5891 range 23
+set 6144 range 24
+set 6401 range 25
+set 6658 range 26
+set 6915 range 27
+set 7168 range 28
+set 7425 range 29
+set 7682 range 30
+set 7939 range 31
+set 8192 range 32
+set 8449 range 33
+set 8706 range 34
+set 8963 range 35
+set 9216 range 36
+set 9473 range 37
+set 9730 range 38
+set 9987 range 39
+set 10240 range 40
+set 10497 range 41
+set 10754 range 42
+set 11011 range 43
+set 11264 range 44
+set 11521 range 45
+set 11778 range 46
+set 12035 range 47
+set 12288 range 48
+set 12545 range 49
+set 12802 range 50
+set 13059 range 51
+set 13312 range 52
+set 13569 range 53
+set 13826 range 54
+set 14083 range 55
+set 14336 range 56
+set 14593 range 57
+set 14850 range 58
+set 15107 range 59
+set 15360 range 60
+set 15617 range 61
+set 15874 range 62
+set 16131 range 63
+set 16384 range 64
+set 16641 range 65
+set 16898 range 66
+set 17155 range 67
+set 17408 range 68
+set 17665 range 69
+set 17922 range 70
+set 18179 range 71
+set 18432 range 72
+set 18689 range 73
+set 18946 range 74
+set 19203 range 75
+set 19456 range 76
+set 19713 range 77
+set 19970 range 78
+set 20227 range 79
+set 20480 range 80
+set 20737 range 81
+set 20994 range 82
+set 21251 range 83
+set 21504 range 84
+set 21761 range 85
+set 22018 range 86
+set 22275 range 87
+set 22528 range 88
+set 22785 range 89
+set 23042 range 90
+set 23299 range 91
+set 23552 range 92
+set 23809 range 93
+set 24066 range 94
+set 24323 range 95
+set 24576 range 96
+set 24833 range 97
+set 25090 range 98
+set 25347 range 99
+set 25600 range 100
+set 25857 range 101
+set 26114 range 102
+set 26371 range 103
+set 26624 range 104
+set 26881 range 105
+set 27138 range 106
+set 27395 range 107
+set 27648 range 108
+set 27905 range 109
+set 28162 range 110
+set 28419 range 111
+set 28672 range 112
+set 28929 range 113
+set 29186 range 114
+set 29443 range 115
+set 29696 range 116
+set 29953 range 117
+set 30210 range 118
+set 30467 range 119
+set 30720 range 120
+set 30977 range 121
+set 31234 range 122
+set 31491 range 123
+set 31744 range 124
+set 32001 range 125
+set 32258 range 126
+set 32515 range 127
+end
+case PartialGen_sweep PartialGen 8000
+in x
+out out
+set 0 range 127
+set 400 range 65
+set 801 range 64
+set 1202 range 126
+set 1603 range 63
+set 2000 range 2
+set 2401 range 2
+set 2802 range 127
+set 3203 range 51
+set 3600 range 63
+set 4001 range 127
+set 4402 range 127
+set 4803 range 106
+set 5200 range 127
+set 5601 range 127
+set 6002 range 126
+set 6403 range 65
+set 6800 range 126
+set 7201 range 38
+set 7602 range 1
+end
+case Constant_all Constant 256
+in level unipolar
+out out
+end
+case EnvFollower_sweep EnvFollower 60000
+in in
+out out
+set 0 Attack 0 Release 20
+set 1500 Attack 1
+set 3001 Release 126
+set 4502 Attack 126 Release 2
+set 6003 Release 64
+set 7500 Release 65 Attack 65
+set 9001 Attack 64 Release 1
+set 10502 Release 126 Attack 0
+set 12003 Attack 65
+set 13500 Attack 126
+set 15001 Release 1 Attack 0
+set 16502 Release 65 Attack 64
+set 18003 Release 126 Attack 126
+set 19500 Release 0 Attack 74
+set 21001 Attack 127
+set 22502 Attack 65
+set 24003 Release 2 Attack 64
+set 25500 Attack 70 Release 79
+set 27001 Attack 63
+set 28502 Attack 65 Release 63
+set 30003 Release 125 Attack 14
+set 31500 Release 127
+set 33001 Release 127 Attack 63
+set 34502 Attack 8
+set 36003 Release 2 Attack 2
+set 37500 Attack 1 Release 126
+set 39001 Attack 126 Release 127
+set 40502 Release 65 Attack 3
+set 42003 Release 1 Attack 13
+set 43500 Release 65 Attack 63
+set 45001 Attack 67 Release 121
+set 46502 Attack 0 Release 2
+set 48003 Release 127
+set 49500 Release 102 Attack 64
+set 51001 Attack 43
+set 52502 Attack 64
+set 54003 Attack 64 Release 14
+set 55500 Release 127 Attack 2
+set 57001 Release 2 Attack 71
+set 58502 Release 1 Attack 65
+end
+case EnvFollower_all_times EnvFollower 51200
+in in
+out out
+set 0 Attack 0 Release 127
+set 401 Attack 1 Release 126
+set 802 Attack 2 Release 125
+set 1203 Attack 3 Release 124
+set 1600 Attack 4 Release 123
+set 2001 Attack 5 Release 122
+set 2402 Attack 6 Release 121
+set 2803 Attack 7 Release 120
+set 3200 Attack 8 Release 119
+set 3601 Attack 9 Release 118
+set 4002 Attack 10 Release 117
+set 4403 Attack 11 Release 116
+set 4800 Attack 12 Release 115
+set 5201 Attack 13 Release 114
+set 5602 Attack 14 Release 113
+set 6003 Attack 15 Release 112
+set 6400 Attack 16 Release 111
+set 6801 Attack 17 Release 110
+set 7202 Attack 18 Release 109
+set 7603 Attack 19 Release 108
+set 8000 Attack 20 Release 107
+set 8401 Attack 21 Release 106
+set 8802 Attack 22 Release 105
+set 9203 Attack 23 Release 104
+set 9600 Attack 24 Release 103
+set 10001 Attack 25 Release 102
+set 10402 Attack 26 Release 101
+set 10803 Attack 27 Release 100
+set 11200 Attack 28 Release 99
+set 11601 Attack 29 Release 98
+set 12002 Attack 30 Release 97
+set 12403 Attack 31 Release 96
+set 12800 Attack 32 Release 95
+set 13201 Attack 33 Release 94
+set 13602 Attack 34 Release 93
+set 14003 Attack 35 Release 92
+set 14400 Attack 36 Release 91
+set 14801 Attack 37 Release 90
+set 15202 Attack 38 Release 89
+set 15603 Attack 39 Release 88
+set 16000 Attack 40 Release 87
+set 16401 Attack 41 Release 86
+set 16802 Attack 42 Release 85
+set 17203 Attack 43 Release 84
+set 17600 Attack 44 Release 83
+set 18001 Attack 45 Release 82
+set 18402 Attack 46 Release 81
+set 18803 Attack 47 Release 80
+set 19200 Attack 48 Release 79
+set 19601 Attack 49 Release 78
+set 20002 Attack 50 Release 77
+set 20403 Attack 51 Release 76
+set 20800 Attack 52 Release 75
+set 21201 Attack 53 Release 74
+set 21602 Attack 54 Release 73
+set 22003 Attack 55 Release 72
+set 22400 Attack 56 Release 71
+set 22801 Attack 57 Release 70
+set 23202 Attack 58 Release 69
+set 23603 Attack 59 Release 68
+set 24000 Attack 60 Release 67
+set 24401 Attack 61 Release 66
+set 24802 Attack 62 Release 65
+set 25203 Attack 63 Release 64
+set 25600 Attack 64 Release 63
+set 26001 Attack 65 Release 62
+set 26402 Attack 66 Release 61
+set 26803 Attack 67 Release 60
+set 27200 Attack 68 Release 59
+set 27601 Attack 69 Release 58
+set 28002 Attack 70 Release 57
+set 28403 Attack 71 Release 56
+set 28800 Attack 72 Release 55
+set 29201 Attack 73 Release 54
+set 29602 Attack 74 Release 53
+set 30003 Attack 75 Release 52
+set 30400 Attack 76 Release 51
+set 30801 Attack 77 Release 50
+set 31202 Attack 78 Release 49
+set 31603 Attack 79 Release 48
+set 32000 Attack 80 Release 47
+set 32401 Attack 81 Release 46
+set 32802 Attack 82 Release 45
+set 33203 Attack 83 Release 44
+set 33600 Attack 84 Release 43
+set 34001 Attack 85 Release 42
+set 34402 Attack 86 Release 41
+set 34803 Attack 87 Release 40
+set 35200 Attack 88 Release 39
+set 35601 Attack 89 Release 38
+set 36002 Attack 90 Release 37
+set 36403 Attack 91 Release 36
+set 36800 Attack 92 Release 35
+set 37201 Attack 93 Release 34
+set 37602 Attack 94 Release 33
+set 38003 Attack 95 Release 32
+set 38400 Attack 96 Release 31
+set 38801 Attack 97 Release 30
+set 39202 Attack 98 Release 29
+set 39603 Attack 99 Release 28
+set 40000 Attack 100 Release 27
+set 40401 Attack 101 Release 26
+set 40802 Attack 102 Release 25
+set 41203 Attack 103 Release 24
+set 41600 Attack 104 Release 23
+set 42001 Attack 105 Release 22
+set 42402 Attack 106 Release 21
+set 42803 Attack 107 Release 20
+set 43200 Attack 108 Release 19
+set 43601 Attack 109 Release 18
+set 44002 Attack 110 Release 17
+set 44403 Attack 111 Release 16
+set 44800 Attack 112 Release 15
+set 45201 Attack 113 Release 14
+set 45602 Attack 114 Release 13
+set 46003 Attack 115 Release 12
+set 46400 Attack 116 Release 11
+set 46801 Attack 117 Release 10
+set 47202 Attack 118 Release 9
+set 47603 Attack 119 Release 8
+set 48000 Attack 120 Release 7
+set 48401 Attack 121 Release 6
+set 48802 Attack 122 Release 5
+set 49203 Attack 123 Release 4
+set 49600 Attack 124 Release 3
+set 50001 Attack 125 Release 2
+set 50402 Attack 126 Release 1
+set 50803 Attack 127 Release 0
+end
+case Smooth_all_times Smooth 25600
+in in
+out out
+set 0 Time 0
+set 200 Time 1
+set 400 Time 2
+set 600 Time 3
+set 800 Time 4
+set 1000 Time 5
+set 1200 Time 6
+set 1400 Time 7
+set 1600 Time 8
+set 1800 Time 9
+set 2000 Time 10
+set 2200 Time 11
+set 2400 Time 12
+set 2600 Time 13
+set 2800 Time 14
+set 3000 Time 15
+set 3200 Time 16
+set 3400 Time 17
+set 3600 Time 18
+set 3800 Time 19
+set 4000 Time 20
+set 4200 Time 21
+set 4400 Time 22
+set 4600 Time 23
+set 4800 Time 24
+set 5000 Time 25
+set 5200 Time 26
+set 5400 Time 27
+set 5600 Time 28
+set 5800 Time 29
+set 6000 Time 30
+set 6200 Time 31
+set 6400 Time 32
+set 6600 Time 33
+set 6800 Time 34
+set 7000 Time 35
+set 7200 Time 36
+set 7400 Time 37
+set 7600 Time 38
+set 7800 Time 39
+set 8000 Time 40
+set 8200 Time 41
+set 8400 Time 42
+set 8600 Time 43
+set 8800 Time 44
+set 9000 Time 45
+set 9200 Time 46
+set 9400 Time 47
+set 9600 Time 48
+set 9800 Time 49
+set 10000 Time 50
+set 10200 Time 51
+set 10400 Time 52
+set 10600 Time 53
+set 10800 Time 54
+set 11000 Time 55
+set 11200 Time 56
+set 11400 Time 57
+set 11600 Time 58
+set 11800 Time 59
+set 12000 Time 60
+set 12200 Time 61
+set 12400 Time 62
+set 12600 Time 63
+set 12800 Time 64
+set 13000 Time 65
+set 13200 Time 66
+set 13400 Time 67
+set 13600 Time 68
+set 13800 Time 69
+set 14000 Time 70
+set 14200 Time 71
+set 14400 Time 72
+set 14600 Time 73
+set 14800 Time 74
+set 15000 Time 75
+set 15200 Time 76
+set 15400 Time 77
+set 15600 Time 78
+set 15800 Time 79
+set 16000 Time 80
+set 16200 Time 81
+set 16400 Time 82
+set 16600 Time 83
+set 16800 Time 84
+set 17000 Time 85
+set 17200 Time 86
+set 17400 Time 87
+set 17600 Time 88
+set 17800 Time 89
+set 18000 Time 90
+set 18200 Time 91
+set 18400 Time 92
+set 18600 Time 93
+set 18800 Time 94
+set 19000 Time 95
+set 19200 Time 96
+set 19400 Time 97
+set 19600 Time 98
+set 19800 Time 99
+set 20000 Time 100
+set 20200 Time 101
+set 20400 Time 102
+set 20600 Time 103
+set 20800 Time 104
+set 21000 Time 105
+set 21200 Time 106
+set 21400 Time 107
+set 21600 Time 108
+set 21800 Time 109
+set 22000 Time 110
+set 22200 Time 111
+set 22400 Time 112
+set 22600 Time 113
+set 22800 Time 114
+set 23000 Time 115
+set 23200 Time 116
+set 23400 Time 117
+set 23600 Time 118
+set 23800 Time 119
+set 24000 Time 120
+set 24200 Time 121
+set 24400 Time 122
+set 24600 Time 123
+set 24800 Time 124
+set 25000 Time 125
+set 25200 Time 126
+set 25400 Time 127
+end
+case CompareAB_mix CompareAB 6000
+in a b
+out out
+end

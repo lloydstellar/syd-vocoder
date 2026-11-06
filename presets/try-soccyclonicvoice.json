@@ -1,0 +1,311 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-soccyclonicvoice",
+ "name": "Try: SocCyclonicVoice",
+ "credit": "Stupid Octave Cat",
+ "source": {
+  "file": "SocCyclonicVoice.pch",
+  "format": "3.0",
+  "patchName": "SocCyclonicVoice",
+  "url": "https://electro-music.org/nm_classic/011_1_patches/Stupid_Octave_Cat_%28Justin%29/SocCyclonicVoice.pch",
+  "sha256": "3861adb8f058bd910225b8267d9bcdb6a179298170f66cfc05d3cd0bd52f84d5"
+ },
+ "notes": "Source: https://electro-music.org/nm_classic/011_1_patches/Stupid_Octave_Cat_%28Justin%29/SocCyclonicVoice.pch. The Cylon vocoder with a VocalFilter talk box on the compressed voice, mixed under the vocoder.",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0,
+    "midi.startKey1": 44
+   }
+  },
+  {
+   "block": "B4",
+   "modules": [
+    "FilterB1 (FilterB, type 87)"
+   ],
+   "fields": {
+    "vf.type": 1,
+    "vf.freqB": 45
+   }
+  },
+  {
+   "block": "B5",
+   "modules": [
+    "EqMid1 (EqMid, type 103)"
+   ],
+   "fields": {
+    "eq.on": 1,
+    "eq.freq": 76,
+    "eq.gain": 82,
+    "eq.bw": 0,
+    "eq.inLevel": 106
+   }
+  },
+  {
+   "block": "B6",
+   "modules": [
+    "WaveWrapper1 (WaveWrap, type 74)"
+   ],
+   "fields": {
+    "fold.on": 1,
+    "fold.wrap": 58,
+    "fold.selfMod": 41
+   }
+  },
+  {
+   "block": "B8",
+   "modules": [
+    "Compressor1 (Compressor, type 21)"
+   ],
+   "fields": {
+    "comp.in.on": 1,
+    "comp.in.attack": 0,
+    "comp.in.release": 83,
+    "comp.in.threshold": 22,
+    "comp.in.ratio": 45,
+    "comp.in.refLevel": 36,
+    "comp.in.limiter": 22,
+    "comp.in.link": 0
+   }
+  },
+  {
+   "block": "C6 VEF",
+   "modules": [
+    "EnvFollower1 (EnvFollower, type 71)"
+   ],
+   "fields": {
+    "vef.attack": 0,
+    "vef.release": 20
+   }
+  },
+  {
+   "block": "C2 C5 C4 O3",
+   "modules": [
+    "OscB1 (OscB, type 8)",
+    "Constant1 (Constant, type 43)",
+    "ADSR-Env1 (ADSR, type 20)",
+    "FilterF1 (FilterF, type 92)",
+    "EqShelving1 (EqShelving, type 104)"
+   ],
+   "fields": {
+    "osc1.type": 3,
+    "osc1.coarse": 63,
+    "osc1.fine": 64,
+    "osc1.kbt": 0,
+    "osc1.wave": 3,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 127,
+    "route.osc1.pitch2.src": 3,
+    "route.osc1.pwm.amount": 18,
+    "route.osc1.pwm.src": 8,
+    "route.osc1.pwm.constLevel": 127,
+    "route.osc1.pwm.constUnipolar": 1,
+    "vca.shape": 1,
+    "vca.attack": 32,
+    "vca.decay": 23,
+    "vca.sustain": 127,
+    "vca.release": 68,
+    "vca.invert": 0,
+    "vca.on": 1,
+    "vca.position": 1,
+    "vca.gate": 0,
+    "cf.type": 2,
+    "cf.freq": 127,
+    "cf.kbt": 0,
+    "cf.res": 0,
+    "cf.slope": 0,
+    "route.cf.fm1.amount": 0,
+    "route.cf.fm2.amount": 0,
+    "shelf.position": 1,
+    "shelf.freq": 30,
+    "shelf.gain": 0,
+    "shelf.mode": 0,
+    "shelf.inLevel": 127
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 2,
+    "voc.band2": 3,
+    "voc.band3": 4,
+    "voc.band4": 5,
+    "voc.band5": 6,
+    "voc.band6": 7,
+    "voc.band7": 8,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 125,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O2 dry talk box",
+   "modules": [
+    "VocalFilter1 (VocalFilter, type 45)",
+    "ADSR-Env1 (ADSR, type 20)",
+    "Mixer1 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "dry.mode": 2,
+    "dry.source": 1,
+    "dry.levelDry": 93,
+    "dry.levelWet": 127,
+    "dry.vowelOn": 1,
+    "dry.vowelL": 1,
+    "dry.vowelM": 0,
+    "dry.vowelR": 4,
+    "dry.vowelIn": 100,
+    "dry.vowelSel": 66,
+    "dry.vowelFreq": 61,
+    "dry.vowelRes": 65,
+    "route.dry.vowelNav.amount": 79,
+    "route.dry.vowelFm.amount": 99,
+    "route.dry.vowelNav.src": 3,
+    "route.dry.vowelFm.src": 3,
+    "dry.env.shape": 1,
+    "dry.env.attack": 32,
+    "dry.env.decay": 23,
+    "dry.env.sustain": 127,
+    "dry.env.release": 68,
+    "dry.env.invert": 0,
+    "dry.envOn": 1
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 120
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K1: 2 outputs1 / level"
+ ],
+ "knobs": [
+  {
+   "label": "Osc Coarse",
+   "nord": "K2: OscB1 / Freq coarse",
+   "targets": [
+    {
+     "field": "osc1.coarse",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 63
+  },
+  {
+   "label": "Cutoff",
+   "nord": "K3: FilterF1 / frequency",
+   "targets": [
+    {
+     "field": "cf.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Wrap",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "fold.wrap",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 58
+  },
+  {
+   "label": "Talk Box Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "dry.levelDry",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 93
+  },
+  {
+   "label": "Talk Box Vowel",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "dry.vowelSel",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 66
+  },
+  {
+   "label": "Talk Box Freq",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "dry.vowelFreq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 61
+  },
+  {
+   "label": "Comp Threshold",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "comp.in.threshold",
+     "min": 0,
+     "max": 42
+    }
+   ],
+   "value": 66
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -6.6
+}

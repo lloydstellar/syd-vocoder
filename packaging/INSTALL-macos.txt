@@ -1,0 +1,36 @@
+Syd Vocoder for macOS (VST3, Apple silicon and Intel)
+=====================================================
+
+Install
+-------
+
+1. Close your DAW.
+2. Copy the folder "Syd Vocoder.vst3" to one of these folders:
+
+       ~/Library/Audio/Plug-Ins/VST3/     (only for your user account)
+       /Library/Audio/Plug-Ins/VST3/      (for all users, needs an administrator password)
+
+   In the Finder, press Cmd+Shift+G and type the path to open it.
+3. The plugin is not notarized by Apple (it is ad-hoc signed), so macOS blocks a copy that
+   came from the internet. Remove the quarantine flag once in Terminal:
+
+       xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/"Syd Vocoder.vst3"
+
+   (use /Library/Audio/Plug-Ins/VST3/"Syd Vocoder.vst3" and put sudo in front if you
+   installed it for all users). Right-click > Open does not work for plugins.
+   If the DAW still refuses to load it, open System Settings > Privacy & Security; when
+   macOS reports that "Syd Vocoder" was blocked, click "Allow Anyway" and start the DAW again.
+4. Start the DAW and rescan plugins if it does not find Syd Vocoder by itself.
+
+To uninstall, delete "Syd Vocoder.vst3" from the folder you copied it to.
+
+Using it
+--------
+
+Syd Vocoder is an instrument: load it on a MIDI track, play the carrier with MIDI and send
+your voice to its sidechain input. The manual explains the routing for Ableton Live and
+other hosts, every control and the presets. Logic Pro needs an Audio Unit, which Syd Vocoder
+does not have.
+
+Licence: GNU Affero General Public License v3.0 (LICENSE.txt). The embedded fonts are under the
+SIL Open Font License 1.1 (FONTS-OFL.txt).

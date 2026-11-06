@@ -1,0 +1,260 @@
+{
+ "format": "syd-preset 1",
+ "id": "ai-voc-phase",
+ "name": "AI Voc Phase",
+ "credit": "Silence de Luxe",
+ "source": {
+  "file": "AI Voc Phase.pch",
+  "format": "3.0",
+  "patchName": "AI Voc Phase"
+ },
+ "notes": "(c) patched by Silence de Luxe",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 2,
+  "micro": 2,
+  "default": 2
+ },
+ "synthesis": "shared",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 2,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 1
+   }
+  },
+  {
+   "block": "B2 noise",
+   "modules": [
+    "VOC ctrl 1 (Noise, type 31)",
+    "VOC ctrl 2 (Noise, type 31)",
+    "VOC ctrl Mix (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "mod.mix": 1,
+    "mod.mixer.src1": 3,
+    "mod.mixer.src2": 0,
+    "mod.mixer.src3": 4,
+    "mod.mixer.level1": 127,
+    "mod.mixer.level2": 127,
+    "mod.mixer.level3": 127,
+    "mod.noise1.color": 0,
+    "mod.noise2.color": 40
+   }
+  },
+  {
+   "block": "C1",
+   "modules": [
+    "SilenceDeLuxe (AudioIn, type 2)"
+   ],
+   "fields": {
+    "carrier.synthGain": "off",
+    "carrier.mainL": "unity",
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "output LFOs",
+   "modules": [
+    "LFO 1 (LFOA, type 24)",
+    "LFOSlv1 (LFOSlvC, type 28)"
+   ],
+   "fields": {
+    "olfo1.type": 1,
+    "olfo1.rate": 55,
+    "olfo1.range": 1,
+    "olfo1.wave": 0,
+    "olfo1.mono": 0,
+    "route.olfo1.rateMod.amount": 0,
+    "olfo1.phase": 87,
+    "route.olfo1.rateMod.src": 0,
+    "olfo2.type": 3,
+    "olfo2.slaveKind": 2,
+    "olfo2.master": 1,
+    "olfo2.rate": 22
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 6,
+    "voc.band2": 5,
+    "voc.band3": 13,
+    "voc.band4": 5,
+    "voc.band5": 12,
+    "voc.band6": 6,
+    "voc.band7": 2,
+    "voc.band8": 8,
+    "voc.band9": 10,
+    "voc.band10": 12,
+    "voc.band11": 13,
+    "voc.band12": 10,
+    "voc.band13": 6,
+    "voc.band14": 12,
+    "voc.band15": 13,
+    "voc.band16": 14,
+    "voc.level": 84,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O8",
+   "modules": [
+    "Phaser (Phaser, type 102)"
+   ],
+   "fields": {
+    "ph.on": 1,
+    "ph.rate": 26,
+    "ph.lfo": 1,
+    "ph.center": 93,
+    "ph.feedback": 76,
+    "ph.peaks": 2,
+    "ph.spread": 92,
+    "ph.depth": 99,
+    "ph.inLevel": 127,
+    "route.ph.cfMod.amount": 81,
+    "route.ph.spreadMod.amount": 64,
+    "route.ph.cfMod.src": 10,
+    "route.ph.spreadMod.src": 9
+   }
+  },
+  {
+   "block": "O10",
+   "modules": [
+    "AMP (Amplifier, type 81)"
+   ],
+   "fields": {
+    "pg.gain": "amp:115"
+   }
+  },
+  {
+   "block": "autopan",
+   "modules": [
+    "Pan (Pan, type 47)"
+   ],
+   "fields": {
+    "pan.on": 1,
+    "pan.pan": 64,
+    "route.pan.mod.amount": 14,
+    "route.pan.mod.src": 9
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "(c) (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Vocoder Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 84
+  },
+  {
+   "label": "Noise Color",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "mod.noise2.color",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 40
+  },
+  {
+   "label": "Phaser Center",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ph.center",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 93
+  },
+  {
+   "label": "Phaser Feedback",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ph.feedback",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 76
+  },
+  {
+   "label": "Phaser Depth",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ph.depth",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 99
+  },
+  {
+   "label": "Sweep Rate",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "olfo1.rate",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 55
+  },
+  {
+   "label": "Boost",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "pg.gain[0]",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 115
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 4.2
+}

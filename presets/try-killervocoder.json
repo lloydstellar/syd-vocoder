@@ -1,0 +1,281 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-killervocoder",
+ "name": "Try: KillerVocoder",
+ "credit": "Kristian Dyresberg",
+ "source": {
+  "file": "KillerVocoder.pch",
+  "format": "3.0",
+  "patchName": "KillerVocoder",
+  "url": "https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder01/KillerVocoder.pch"
+ },
+ "notes": "Source: https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder01/KillerVocoder.pch.",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0,
+    "midi.startKey1": 48
+   }
+  },
+  {
+   "block": "B3",
+   "modules": [
+    "Amplifier3 (Amplifier, type 81)",
+    "Amplifier4 (Amplifier, type 81)"
+   ],
+   "fields": {
+    "vg.gain": "amp:64,amp:64"
+   }
+  },
+  {
+   "block": "B4 FilterF",
+   "modules": [
+    "FilterF1 (FilterF, type 92)"
+   ],
+   "fields": {
+    "vf.type": 3,
+    "vf.freqF": 57,
+    "vf.kbtF": 64,
+    "vf.resF": 15,
+    "vf.slopeF": 0
+   }
+  },
+  {
+   "block": "post gain",
+   "modules": [
+    "Amplifier2 (Amplifier, type 81)",
+    "Amplifier1 (Amplifier, type 81)"
+   ],
+   "fields": {
+    "vg.postGain": "amp:127,amp:127"
+   }
+  },
+  {
+   "block": "C2 C5",
+   "modules": [
+    "MasterOsc1 (MasterOsc, type 97)",
+    "OscSlvC1 (OscSlvC, type 11)",
+    "OscSlvC3 (OscSlvC, type 11)",
+    "OscSlvC2 (OscSlvC, type 11)",
+    "OscSlvC4 (OscSlvC, type 11)",
+    "Mixer1 (Mixer (8), type 40)",
+    "ADSR-Env1 (ADSR, type 20)"
+   ],
+   "fields": {
+    "osc1.type": 1,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "slv1.type": 1,
+    "slv1.master": 0,
+    "slv1.detune": 64,
+    "slv1.fine": 64,
+    "route.slv1.fma.amount": 0,
+    "route.slv1.fma.src": 0,
+    "slv1.level": 127,
+    "slv2.type": 1,
+    "slv2.master": 0,
+    "slv2.detune": 64,
+    "slv2.fine": 77,
+    "route.slv2.fma.amount": 0,
+    "route.slv2.fma.src": 0,
+    "slv2.level": 127,
+    "slv3.type": 1,
+    "slv3.master": 0,
+    "slv3.detune": 76,
+    "slv3.fine": 76,
+    "route.slv3.fma.amount": 0,
+    "route.slv3.fma.src": 0,
+    "slv3.level": 127,
+    "slv4.type": 1,
+    "slv4.master": 0,
+    "slv4.detune": 52,
+    "slv4.fine": 70,
+    "route.slv4.fma.amount": 0,
+    "route.slv4.fma.src": 0,
+    "slv4.level": 127,
+    "cmix.type": 2,
+    "mix.minus6": 0,
+    "cmix8.src1": 2,
+    "cmix8.src2": 3,
+    "cmix8.src3": 4,
+    "cmix8.src4": 11,
+    "cmix8.src5": 99,
+    "cmix8.src6": 99,
+    "cmix8.src7": 99,
+    "cmix8.src8": 99,
+    "vca.shape": 0,
+    "vca.attack": 0,
+    "vca.decay": 77,
+    "vca.sustain": 127,
+    "vca.release": 0,
+    "vca.invert": 0,
+    "vca.on": 1,
+    "vca.gate": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 0,
+    "voc.band2": 1,
+    "voc.band3": 2,
+    "voc.band4": 3,
+    "voc.band5": 4,
+    "voc.band6": 5,
+    "voc.band7": 6,
+    "voc.band8": 7,
+    "voc.band9": 8,
+    "voc.band10": 9,
+    "voc.band11": 10,
+    "voc.band12": 11,
+    "voc.band13": 12,
+    "voc.band14": 13,
+    "voc.band15": 14,
+    "voc.band16": 15,
+    "voc.level": 127,
+    "voc.emphasis": 0,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O9",
+   "modules": [
+    "StereoChorus1 (StereoChorus, type 94)"
+   ],
+   "fields": {
+    "ch.on": 1,
+    "ch.detune": 43,
+    "ch.amount": 64
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Voice Cutoff",
+   "nord": "K1: FilterF1 / frequency",
+   "targets": [
+    {
+     "field": "vf.freqF",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 57
+  },
+  {
+   "label": "Voice Resonance",
+   "nord": "K2: FilterF1 / resonance",
+   "targets": [
+    {
+     "field": "vf.resF",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 15
+  },
+  {
+   "label": "Chorus Rate",
+   "nord": "K3: StereoChorus1 / detune",
+   "targets": [
+    {
+     "field": "ch.detune",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 43
+  },
+  {
+   "label": "Octave Detune",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "slv3.detune",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 76
+  },
+  {
+   "label": "Sub Detune",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "slv4.detune",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 52
+  },
+  {
+   "label": "Release",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vca.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 0
+  },
+  {
+   "label": "Chorus Amount",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ch.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -6.9
+}

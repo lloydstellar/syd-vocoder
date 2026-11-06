@@ -1,0 +1,268 @@
+{
+ "format": "syd-preset 1",
+ "id": "cylon",
+ "name": "Cylon",
+ "credit": "Tommi Lindell",
+ "source": {
+  "file": "Cylon.pch",
+  "format": "2.10",
+  "patchName": "Cylon"
+ },
+ "notes": "Starbuck ! Behind You !!!\n\nprogrammed by Tommi Lindell",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "2.10",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 1,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B4",
+   "modules": [
+    "FilterB1 (FilterB, type 87)"
+   ],
+   "fields": {
+    "vf.type": 1,
+    "vf.freqB": 45
+   }
+  },
+  {
+   "block": "B5",
+   "modules": [
+    "EqMid1 (EqMid, type 103)"
+   ],
+   "fields": {
+    "eq.on": 1,
+    "eq.freq": 76,
+    "eq.gain": 82,
+    "eq.bw": 0,
+    "eq.inLevel": 106
+   }
+  },
+  {
+   "block": "B6",
+   "modules": [
+    "WaveWrapper1 (WaveWrap, type 74)"
+   ],
+   "fields": {
+    "fold.on": 1,
+    "fold.wrap": 58,
+    "fold.selfMod": 41
+   }
+  },
+  {
+   "block": "B8",
+   "modules": [
+    "Compressor1 (Compressor, type 21)"
+   ],
+   "fields": {
+    "comp.in.on": 1,
+    "comp.in.attack": 0,
+    "comp.in.release": 83,
+    "comp.in.threshold": 22,
+    "comp.in.ratio": 45,
+    "comp.in.refLevel": 36,
+    "comp.in.limiter": 22,
+    "comp.in.link": 0
+   }
+  },
+  {
+   "block": "C2 C5 C4 O3",
+   "modules": [
+    "OscB1 (OscB, type 8)",
+    "Constant1 (Constant, type 43)",
+    "ADSR-Env1 (ADSR, type 20)",
+    "FilterF1 (FilterF, type 92)",
+    "EqShelving1 (EqShelving, type 104)"
+   ],
+   "fields": {
+    "osc1.type": 3,
+    "osc1.coarse": 52,
+    "osc1.fine": 64,
+    "osc1.kbt": 64,
+    "osc1.wave": 3,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "route.osc1.pwm.amount": 18,
+    "route.osc1.pwm.src": 8,
+    "route.osc1.pwm.constLevel": 127,
+    "route.osc1.pwm.constUnipolar": 1,
+    "vca.shape": 1,
+    "vca.attack": 32,
+    "vca.decay": 23,
+    "vca.sustain": 127,
+    "vca.release": 68,
+    "vca.invert": 0,
+    "vca.on": 1,
+    "vca.position": 1,
+    "vca.gate": 0,
+    "cf.type": 2,
+    "cf.freq": 100,
+    "cf.kbt": 0,
+    "cf.res": 0,
+    "cf.slope": 0,
+    "route.cf.fm1.amount": 0,
+    "route.cf.fm2.amount": 0,
+    "shelf.position": 1,
+    "shelf.freq": 30,
+    "shelf.gain": 0,
+    "shelf.mode": 0,
+    "shelf.inLevel": 127
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 2,
+    "voc.band2": 3,
+    "voc.band3": 4,
+    "voc.band4": 5,
+    "voc.band5": 6,
+    "voc.band6": 7,
+    "voc.band7": 8,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 125,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K6: EqMid1 / bandwidth",
+  "K8: Compressor1 / ratio",
+  "K9: Compressor1 / ref level",
+  "K18: 2 outputs1 / level"
+ ],
+ "knobs": [
+  {
+   "label": "Wrap",
+   "nord": "K10: WaveWrapper1 / wrap",
+   "targets": [
+    {
+     "field": "fold.wrap",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 58
+  },
+  {
+   "label": "EQ Level",
+   "nord": "K2: EqMid1 / in level",
+   "targets": [
+    {
+     "field": "eq.inLevel",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 106
+  },
+  {
+   "label": "EQ Freq",
+   "nord": "K4: EqMid1 / freq",
+   "targets": [
+    {
+     "field": "eq.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 76
+  },
+  {
+   "label": "EQ Gain",
+   "nord": "K5: EqMid1 / gain",
+   "targets": [
+    {
+     "field": "eq.gain",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 82
+  },
+  {
+   "label": "Comp Threshold",
+   "nord": "K7: Compressor1 / treshold",
+   "targets": [
+    {
+     "field": "comp.in.threshold",
+     "min": 0,
+     "max": 42
+    }
+   ],
+   "value": 66
+  },
+  {
+   "label": "Pulse Width",
+   "nord": "K13: OscB1 / PWidth",
+   "targets": [
+    {
+     "field": "route.osc1.pwm.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 18
+  },
+  {
+   "label": "Cutoff",
+   "nord": "K16: FilterF1 / frequency",
+   "targets": [
+    {
+     "field": "cf.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 100
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -0.8
+}

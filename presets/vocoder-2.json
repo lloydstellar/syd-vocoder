@@ -1,0 +1,256 @@
+{
+ "format": "syd-preset 1",
+ "id": "vocoder-2",
+ "name": "Vocoder 2",
+ "credit": "krc",
+ "source": {
+  "file": "Vocoder 2.pch",
+  "format": "2.10",
+  "patchName": "Vocoder 2"
+ },
+ "notes": "",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "2.10",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 1,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B2",
+   "modules": [
+    "Mixer2 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "io.voiceInput": 1,
+    "mod.mix": 1,
+    "mod.mixer.src1": 1,
+    "mod.mixer.src2": 2,
+    "mod.mixer.src3": 0,
+    "mod.mixer.level1": 127,
+    "mod.mixer.level2": 127,
+    "mod.mixer.level3": 127
+   }
+  },
+  {
+   "block": "C6 VEF",
+   "modules": [
+    "EnvFollower1 (EnvFollower, type 71)"
+   ],
+   "fields": {
+    "vef.attack": 81,
+    "vef.release": 55
+   }
+  },
+  {
+   "block": "C6 LFO",
+   "modules": [
+    "LFOA2 (LFOA, type 24)"
+   ],
+   "fields": {
+    "lfo1.on": 1,
+    "lfo1.mode": 0,
+    "lfo1.rate": 50,
+    "lfo1.range": 2,
+    "lfo1.wave": 4,
+    "lfo1.phase": 64,
+    "lfo1.mono": 0
+   }
+  },
+  {
+   "block": "C7",
+   "modules": [
+    "PortamentoB1 (PortamentoB, type 16)"
+   ],
+   "fields": {
+    "port.mode": 2,
+    "port.time": 68
+   }
+  },
+  {
+   "block": "C2 C5",
+   "modules": [
+    "OscA1 (OscA, type 7)",
+    "ADSR-Env1 (ADSR, type 20)"
+   ],
+   "fields": {
+    "osc1.type": 2,
+    "osc1.coarse": 52,
+    "osc1.fine": 64,
+    "osc1.kbt": 0,
+    "osc1.pw": 44,
+    "osc1.wave": 3,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 1,
+    "route.osc1.pitch2.amount": 127,
+    "route.osc1.pitch2.src": 7,
+    "route.osc1.pwm.amount": 27,
+    "route.osc1.pwm.src": 3,
+    "vca.shape": 0,
+    "vca.attack": 0,
+    "vca.decay": 77,
+    "vca.sustain": 127,
+    "vca.release": 68,
+    "vca.invert": 0,
+    "vca.on": 1,
+    "vca.gate": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 0,
+    "voc.band2": 1,
+    "voc.band3": 2,
+    "voc.band4": 3,
+    "voc.band5": 4,
+    "voc.band6": 5,
+    "voc.band7": 6,
+    "voc.band8": 7,
+    "voc.band9": 8,
+    "voc.band10": 9,
+    "voc.band11": 10,
+    "voc.band12": 11,
+    "voc.band13": 12,
+    "voc.band14": 13,
+    "voc.band15": 14,
+    "voc.band16": 15,
+    "voc.level": 93,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "Main Outs (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Pulse Width",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "osc1.pw",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 44
+  },
+  {
+   "label": "PW Follow",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "route.osc1.pwm.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 27
+  },
+  {
+   "label": "Glide",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "port.time",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 68
+  },
+  {
+   "label": "Follow Attack",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vef.attack",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 81
+  },
+  {
+   "label": "Follow Release",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vef.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 55
+  },
+  {
+   "label": "Vibrato Rate",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "lfo1.rate",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 50
+  },
+  {
+   "label": "Release",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vca.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 68
+  }
+ ],
+ "morph": {
+  "label": "Vibrato",
+  "nord": "Aftertouch: Morph 1",
+  "value": 0,
+  "midi": "aftertouch",
+  "targets": [
+   {
+    "field": "route.osc1.pitch1.amount",
+    "range": 46,
+    "law": "tab32",
+    "min": 0,
+    "max": 127,
+    "nord": "OscA1 / pitch mod 1"
+   }
+  ]
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 8.8
+}

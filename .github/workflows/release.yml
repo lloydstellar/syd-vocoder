@@ -1,0 +1,178 @@
+# Builds, tests and packages Syd Vocoder for Windows, macOS (universal) and Linux.
+# Runs by hand (Actions tab) or when a tag v* is pushed; for a tag it also creates the
+# GitHub release with the three packages. See docs/building.md, "Releases".
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+env:
+  # Must match the GIT_TAG of JUCE in CMakeLists.txt.
+  JUCE_TAG: "9.0.5"
+
+jobs:
+  manual:
+    name: Manual (PDF)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-noto-mono
+      - name: Build the PDF
+        run: scripts/build-manual.sh dist/manual.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manual
+          path: dist/manual.pdf
+          if-no-files-found: error
+
+  linux:
+    name: Linux x64
+    needs: manual
+    # The oldest supported runner, so the plugin loads on distributions with glibc 2.35 or newer.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build pkg-config \
+            libasound2-dev libfreetype-dev libfontconfig1-dev \
+            libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev \
+            libxrandr-dev libxrender-dev libxi-dev
+      - name: Cache JUCE
+        id: juce-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/juce
+          key: juce-${{ env.JUCE_TAG }}-${{ runner.os }}
+      - name: Download JUCE
+        if: steps.juce-cache.outputs.cache-hit != 'true'
+        run: git clone --depth 1 --branch "$JUCE_TAG" https://github.com/juce-framework/JUCE.git "${{ runner.temp }}/juce"
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DFETCHCONTENT_SOURCE_DIR_JUCE="${{ runner.temp }}/juce"
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - uses: actions/download-artifact@v4
+        with:
+          name: manual
+          path: manual
+      - name: Package
+        run: scripts/package.sh build --manual-pdf manual/manual.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SydVocoder-linux-x64
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  macos:
+    name: macOS universal
+    needs: manual
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Ninja
+        run: brew install ninja
+      - name: Cache JUCE
+        id: juce-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/juce
+          key: juce-${{ env.JUCE_TAG }}-${{ runner.os }}
+      - name: Download JUCE
+        if: steps.juce-cache.outputs.cache-hit != 'true'
+        run: git clone --depth 1 --branch "$JUCE_TAG" https://github.com/juce-framework/JUCE.git "${{ runner.temp }}/juce"
+      - name: Configure
+        run: >
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+          -DFETCHCONTENT_SOURCE_DIR_JUCE="${{ runner.temp }}/juce"
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - uses: actions/download-artifact@v4
+        with:
+          name: manual
+          path: manual
+      - name: Package
+        run: scripts/package.sh build --manual-pdf manual/manual.pdf
+      - name: Check that the package is universal
+        run: ls dist/SydVocoder-*-macos-universal.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SydVocoder-macos-universal
+          path: dist/*.zip
+          if-no-files-found: error
+
+  windows:
+    name: Windows x64
+    needs: manual
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache JUCE
+        id: juce-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/juce
+          key: juce-${{ env.JUCE_TAG }}-${{ runner.os }}
+      - name: Download JUCE
+        if: steps.juce-cache.outputs.cache-hit != 'true'
+        run: git clone --depth 1 --branch "$env:JUCE_TAG" https://github.com/juce-framework/JUCE.git "${{ runner.temp }}/juce"
+      - name: Configure
+        run: |
+          $juce = "${{ runner.temp }}/juce" -replace '\\', '/'
+          cmake -S . -B build-windows -A x64 "-DFETCHCONTENT_SOURCE_DIR_JUCE=$juce"
+      - name: Build
+        run: cmake --build build-windows --config Release --parallel
+      - name: Test
+        run: ctest --test-dir build-windows -C Release --output-on-failure
+      - uses: actions/download-artifact@v4
+        with:
+          name: manual
+          path: manual
+      - name: Package
+        run: .\scripts\package.ps1 -BuildDir build-windows -ManualPdf manual\manual.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SydVocoder-windows-x64
+          path: dist/*.zip
+          if-no-files-found: error
+
+  release:
+    name: GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, macos, windows]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: SydVocoder-*
+          path: dist
+          merge-multiple: true
+      - name: List the files
+        run: ls -l dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Syd Vocoder ${{ github.ref_name }}
+          files: |
+            dist/SydVocoder-*-windows-x64.zip
+            dist/SydVocoder-*-macos-universal.zip
+            dist/SydVocoder-*-linux-x64.tar.gz
+          fail_on_unmatched_files: true

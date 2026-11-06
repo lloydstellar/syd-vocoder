@@ -1,0 +1,304 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-pulsevocoder",
+ "name": "Try: PulseVocoder",
+ "credit": "Rob Hordijk",
+ "source": {
+  "file": "PulseVocoder.pch",
+  "format": "3.0",
+  "patchName": "PulseVocoder",
+  "url": "https://electro-music.com/nm_classic/014_threads/Folder/Vocoder/PulseVocoder.pch",
+  "sha256": "41f21e9a3efe0aa406f9fb74f5f0a750ee837e8530cd65688434eba26e1077b6"
+ },
+ "notes": "Source: https://electro-music.com/nm_classic/014_threads/Folder/Vocoder/PulseVocoder.pch (thread \"Vocal Pitch Follow\" of the nord-modular mailing list). Rob Hordijk's example of a carrier for intelligibility: a train of spikes plus a little highpassed noise. The patch's formant alternative (its P <-> F switch) is not part of this preset.",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 8,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "shared",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 1,
+    "midi.startKey1": 52,
+    "midi.startKey2": 55,
+    "midi.startKey3": 56,
+    "midi.startKey4": 55,
+    "midi.startKey5": 57,
+    "midi.startKey6": 53,
+    "midi.startKey7": 52,
+    "midi.startKey8": 55,
+    "midi.startKey9": 55,
+    "midi.startKey10": 53,
+    "midi.startKey11": 52,
+    "midi.startKey12": 50
+   }
+  },
+  {
+   "block": "B2",
+   "modules": [
+    "#6 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "io.voiceInput": 1,
+    "mod.mix": 1,
+    "mod.mixer.src1": 0,
+    "mod.mixer.src2": 1,
+    "mod.mixer.src3": 2,
+    "mod.mixer.level1": 127,
+    "mod.mixer.level2": 127,
+    "mod.mixer.level3": 127
+   }
+  },
+  {
+   "block": "B8",
+   "modules": [
+    "Compressor1 (Compressor, type 21)"
+   ],
+   "fields": {
+    "comp.in.on": 1,
+    "comp.in.attack": 0,
+    "comp.in.release": 20,
+    "comp.in.threshold": 18,
+    "comp.in.ratio": 20,
+    "comp.in.refLevel": 30,
+    "comp.in.limiter": 12,
+    "comp.in.link": 0
+   }
+  },
+  {
+   "block": "C2 C11 C12 C5",
+   "modules": [
+    "#1 (MasterOsc, type 97)",
+    "#2 (OscSlvE, type 13)",
+    "Pitch (Constant, type 43)",
+    "Square (Sample&Hold, type 53)",
+    "#8 (LogicInv, type 70)",
+    "HP (FilterD, type 49)",
+    "Pulse (GainControl, type 44)",
+    "Noise (Noise, type 31)",
+    "#10 (FilterB, type 87)",
+    "#12 (Mixer (3), type 19)",
+    "P <-> F (4-1Switch, type 79)",
+    "ADSR (ADSR, type 20)"
+   ],
+   "fields": {
+    "osc1.type": 1,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 127,
+    "route.osc1.pitch1.src": 8,
+    "route.osc1.pitch1.constLevel": 64,
+    "route.osc1.pitch1.constUnipolar": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "slv1.type": 3,
+    "slv1.master": 0,
+    "slv1.detune": 64,
+    "slv1.fine": 64,
+    "spk.on": 1,
+    "spk.trig": 2,
+    "spk.freq": 60,
+    "spk.kbt": 64,
+    "spk.res": 31,
+    "spk.shift": 0,
+    "spk.level": 127,
+    "route.spk.fm.amount": 64,
+    "route.spk.fm.src": 8,
+    "route.spk.fm.constLevel": 64,
+    "route.spk.fm.constUnipolar": 0,
+    "noise.on": 1,
+    "noise.color": 24,
+    "noise.hpOn": 1,
+    "noise.hpFreq": 107,
+    "noise.level": 127,
+    "cmix.type": 1,
+    "cmix.src1": 12,
+    "cmix.src2": 12,
+    "cmix.src3": 5,
+    "csw.on": 1,
+    "csw.level": 127,
+    "vca.shape": 0,
+    "vca.attack": 21,
+    "vca.decay": 77,
+    "vca.sustain": 127,
+    "vca.release": 39,
+    "vca.invert": 0,
+    "vca.on": 1,
+    "vca.gate": 0,
+    "vca.position": 1
+   }
+  },
+  {
+   "block": "O11 shared",
+   "modules": [
+    "Rob Hordijk (2Output, type 4)",
+    "Carrier (PolyAreaIn, type 127)",
+    "#8 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "voice.outLevel": 127,
+    "voice.plus6": 0,
+    "voice.polyMix": 1,
+    "voice.polyLevelL": 127,
+    "voice.polyLevelR": 127
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 64,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "Output (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K2: P <-> F / in",
+  "K3: FormantOsc / timbre"
+ ],
+ "knobs": [
+  {
+   "label": "Pitch",
+   "nord": "K1: Pitch / value",
+   "targets": [
+    {
+     "field": "route.osc1.pitch1.constLevel",
+     "min": 0,
+     "max": 127
+    },
+    {
+     "field": "route.spk.fm.constLevel",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "Spike Freq",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "spk.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 60
+  },
+  {
+   "label": "Spike Res",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "spk.res",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 31
+  },
+  {
+   "label": "Noise Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "noise.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Noise Highpass",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "noise.hpFreq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 107
+  },
+  {
+   "label": "Attack",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vca.attack",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 21
+  },
+  {
+   "label": "Release",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vca.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 39
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [
+  "FormantOsc (FormantOsc, type 96): formant path: reaches only 4-1Switch inputs 3 and 4, not selected (Input sel 1)",
+  "LowBoost (Mixer (3), type 19): formant path: reaches only 4-1Switch inputs 3 and 4, not selected (Input sel 1)",
+  "Filter (FilterC, type 50): formant path: reaches only 4-1Switch inputs 3 and 4, not selected (Input sel 1)"
+ ],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 11.6
+}

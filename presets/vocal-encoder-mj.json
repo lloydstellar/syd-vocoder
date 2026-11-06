@@ -1,0 +1,272 @@
+{
+ "format": "syd-preset 1",
+ "id": "vocal-encoder-mj",
+ "name": "Vocal Encoder MJ",
+ "credit": "M. Jentsch",
+ "source": {
+  "file": "Vocal Encoder MJ.pch",
+  "format": "2.10",
+  "patchName": "Vocal Encoder MJ"
+ },
+ "notes": "",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 8,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "2.10",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B2",
+   "modules": [
+    "Mixer2 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "io.voiceInput": 1,
+    "mod.mix": 1,
+    "mod.mixer.src1": 1,
+    "mod.mixer.src2": 2,
+    "mod.mixer.src3": 0,
+    "mod.mixer.level1": 105,
+    "mod.mixer.level2": 105,
+    "mod.mixer.level3": 127
+   }
+  },
+  {
+   "block": "B5",
+   "modules": [
+    "EqMid1 (EqMid, type 103)"
+   ],
+   "fields": {
+    "eq.on": 1,
+    "eq.freq": 92,
+    "eq.gain": 103,
+    "eq.bw": 99,
+    "eq.inLevel": 127
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "OscB1 (OscB, type 8)",
+    "OscSlvC1 (OscSlvC, type 11)",
+    "OscSlvC2 (OscSlvC, type 11)",
+    "Mixer1 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "osc1.type": 3,
+    "osc1.coarse": 52,
+    "osc1.fine": 59,
+    "osc1.kbt": 64,
+    "osc1.wave": 2,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "route.osc1.pwm.amount": 0,
+    "route.osc1.pwm.src": 0,
+    "slv1.type": 1,
+    "slv1.master": 0,
+    "slv1.detune": 76,
+    "slv1.fine": 64,
+    "slv2.type": 1,
+    "slv2.master": 0,
+    "slv2.detune": 64,
+    "slv2.fine": 74,
+    "cmix.type": 1,
+    "cmix.src1": 0,
+    "osc1.level": 127,
+    "cmix.src2": 2,
+    "slv1.level": 127,
+    "cmix.src3": 3,
+    "slv2.level": 127,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 0,
+    "voc.band2": 1,
+    "voc.band3": 2,
+    "voc.band4": 3,
+    "voc.band5": 4,
+    "voc.band6": 5,
+    "voc.band7": 6,
+    "voc.band8": 7,
+    "voc.band9": 8,
+    "voc.band10": 9,
+    "voc.band11": 10,
+    "voc.band12": 11,
+    "voc.band13": 12,
+    "voc.band14": 13,
+    "voc.band15": 14,
+    "voc.band16": 15,
+    "voc.level": 64,
+    "voc.emphasis": 0,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O1",
+   "modules": [
+    "ADSR-Env1 (ADSR, type 20)"
+   ],
+   "fields": {
+    "post.shape": 2,
+    "post.attack": 26,
+    "post.decay": 69,
+    "post.sustain": 127,
+    "post.release": 72,
+    "post.invert": 0,
+    "post.on": 1
+   }
+  },
+  {
+   "block": "O5",
+   "modules": [
+    "Expander1 (Expander, type 105)"
+   ],
+   "fields": {
+    "gate.out.on": 1,
+    "gate.out.attack": 0,
+    "gate.out.release": 0,
+    "gate.out.threshold": 0,
+    "gate.out.ratio": 0,
+    "gate.out.gate": 12,
+    "gate.out.hold": 0,
+    "gate.out.link": 0,
+    "gate.out.position": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 115
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K1: 2 outputs1 / level",
+  "K8: ADSR-Env1 / sustain",
+  "K10: ADSR-Env1 / decay",
+  "K16: Mixer1 / in sense 1",
+  "K18: Mixer1 / in sense 3"
+ ],
+ "knobs": [
+  {
+   "label": "Vocoder Level",
+   "nord": "K3: Vocoder1 / outgain",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "EQ Freq",
+   "nord": "K4: EqMid1 / freq",
+   "targets": [
+    {
+     "field": "eq.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 92
+  },
+  {
+   "label": "EQ Gain",
+   "nord": "K5: EqMid1 / gain",
+   "targets": [
+    {
+     "field": "eq.gain",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 103
+  },
+  {
+   "label": "EQ Width",
+   "nord": "K6: EqMid1 / bandwidth",
+   "targets": [
+    {
+     "field": "eq.bw",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 99
+  },
+  {
+   "label": "Attack",
+   "nord": "K7: ADSR-Env1 / attack",
+   "targets": [
+    {
+     "field": "post.attack",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 26
+  },
+  {
+   "label": "Release",
+   "nord": "K11: ADSR-Env1 / release",
+   "targets": [
+    {
+     "field": "post.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 72
+  },
+  {
+   "label": "Octave Level",
+   "nord": "K17: Mixer1 / in sense 2",
+   "targets": [
+    {
+     "field": "slv1.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 16.7
+}

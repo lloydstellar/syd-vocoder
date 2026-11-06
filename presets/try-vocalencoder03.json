@@ -1,0 +1,246 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-vocalencoder03",
+ "name": "VocalEncoder03",
+ "credit": "James Clark",
+ "source": {
+  "file": "VocalEncoder03.pch",
+  "format": "3.0",
+  "patchName": "VocalEncoder03",
+  "url": "https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder02/VocalEncoder03.pch"
+ },
+ "notes": "Source: https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder02/VocalEncoder03.pch. Its AudioIn is named \"M. Jentsch\": probably derived from Markus Jentsch's Vocal Encoder.",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0,
+    "midi.startKey1": 57
+   }
+  },
+  {
+   "block": "B8",
+   "modules": [
+    "Compressor1 (Compressor, type 21)"
+   ],
+   "fields": {
+    "comp.in.on": 1,
+    "comp.in.attack": 0,
+    "comp.in.release": 0,
+    "comp.in.threshold": 18,
+    "comp.in.ratio": 27,
+    "comp.in.refLevel": 30,
+    "comp.in.limiter": 24,
+    "comp.in.link": 0
+   }
+  },
+  {
+   "block": "output LFO",
+   "modules": [
+    "LFOC1 (LFOC, type 26)"
+   ],
+   "fields": {
+    "olfo1.type": 2,
+    "olfo1.rate": 45,
+    "olfo1.range": 1,
+    "olfo1.wave": 0,
+    "olfo1.mono": 0,
+    "route.olfo1.rateMod.amount": 0,
+    "route.olfo1.rateMod.src": 0
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "OscB1 (OscB, type 8)",
+    "OscSlvB1 (OscSlvB, type 10)",
+    "OscSlvB2 (OscSlvB, type 10)",
+    "Mixer1 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "osc1.type": 3,
+    "osc1.coarse": 52,
+    "osc1.fine": 84,
+    "osc1.kbt": 64,
+    "osc1.wave": 3,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "route.osc1.pwm.amount": 48,
+    "route.osc1.pwm.src": 9,
+    "slv1.type": 2,
+    "slv1.master": 0,
+    "slv1.detune": 52,
+    "slv1.fine": 64,
+    "slv1.pw": 64,
+    "route.slv1.pwm.amount": 50,
+    "route.slv1.pwm.src": 9,
+    "slv2.type": 2,
+    "slv2.master": 0,
+    "slv2.detune": 64,
+    "slv2.fine": 54,
+    "slv2.pw": 64,
+    "route.slv2.pwm.amount": 46,
+    "route.slv2.pwm.src": 9,
+    "cmix.type": 1,
+    "cmix.src1": 0,
+    "osc1.level": 127,
+    "cmix.src2": 2,
+    "slv1.level": 127,
+    "cmix.src3": 3,
+    "slv2.level": 127,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 0,
+    "voc.band2": 1,
+    "voc.band3": 2,
+    "voc.band4": 3,
+    "voc.band5": 4,
+    "voc.band6": 5,
+    "voc.band7": 6,
+    "voc.band8": 7,
+    "voc.band9": 8,
+    "voc.band10": 9,
+    "voc.band11": 10,
+    "voc.band12": 11,
+    "voc.band13": 12,
+    "voc.band14": 13,
+    "voc.band15": 14,
+    "voc.band16": 15,
+    "voc.level": 127,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K18: 2 outputs1 / level"
+ ],
+ "knobs": [
+  {
+   "label": "Vocoder Level",
+   "nord": "K3: Vocoder1 / outgain",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Osc Coarse",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "osc1.coarse",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 52
+  },
+  {
+   "label": "PWM Rate",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "olfo1.rate",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 45
+  },
+  {
+   "label": "PWM Depth",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "route.osc1.pwm.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 48
+  },
+  {
+   "label": "Pulse Detune",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "slv1.detune",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 52
+  },
+  {
+   "label": "Comp Threshold",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "comp.in.threshold",
+     "min": 0,
+     "max": 42
+    }
+   ],
+   "value": 54
+  },
+  {
+   "label": "Comp Ratio",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "comp.in.ratio",
+     "min": 0,
+     "max": 66
+    }
+   ],
+   "value": 52
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -6.0
+}

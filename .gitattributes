@@ -1,0 +1,11 @@
+# All text files use LF, also on Windows checkouts (presets and test cases break with CRLF).
+* text=auto eol=lf
+
+# Test vectors: raw binary, never convert line endings.
+*.bin binary
+*.f32 binary
+*.f64 binary
+*.i16 binary
+*.i24 binary
+*.codes binary
+*.y96 binary

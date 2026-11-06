@@ -1,0 +1,231 @@
+{
+ "format": "syd-preset 1",
+ "id": "indigo",
+ "name": "Indigo",
+ "credit": "Skeleton",
+ "source": {
+  "file": "Indigo.pch",
+  "format": "3.0",
+  "patchName": "Indigo"
+ },
+ "notes": "",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 4,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "C6",
+   "modules": [
+    "LFOSlvB1 (LFOSlvB, type 27)",
+    "Diode1 (Diode, type 82)"
+   ],
+   "fields": {
+    "lfo1.on": 1,
+    "lfo1.mode": 1,
+    "lfo1.slaveKind": 1,
+    "lfo1.rate": 68,
+    "lfo1.unipolar": 1
+   }
+  },
+  {
+   "block": "C2 C4",
+   "modules": [
+    "SpectralOsc1 (SpectralOsc, type 107)",
+    "SpectralOsc1 (SpectralOsc, type 107)",
+    "Mixer1 (Mixer (3), type 19)",
+    "VocalFilter1 (VocalFilter, type 45)"
+   ],
+   "fields": {
+    "osc1.type": 4,
+    "osc1.coarse": 65,
+    "osc1.fine": 0,
+    "osc1.shape": 84,
+    "osc1.partials": 1,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "osc2.type": 4,
+    "osc2.coarse": 78,
+    "osc2.fine": 127,
+    "osc2.shape": 56,
+    "osc2.partials": 0,
+    "osc2.kbt": 1,
+    "route.osc2.pitch1.amount": 0,
+    "route.osc2.pitch1.src": 0,
+    "route.osc2.pitch2.amount": 0,
+    "route.osc2.pitch2.src": 0,
+    "cmix.type": 1,
+    "cmix.src1": 0,
+    "osc1.level": 127,
+    "cmix.src2": 1,
+    "osc2.level": 78,
+    "cmix.src3": 99,
+    "vca.on": 0,
+    "cf.type": 5,
+    "cf.vowelL": 3,
+    "cf.vowelM": 1,
+    "cf.vowelR": 8,
+    "cf.vowelIn": 100,
+    "cf.vowelSel": 74,
+    "cf.vowelFreq": 53,
+    "cf.vowelRes": 31,
+    "route.cf.vowelNav.amount": 0,
+    "route.cf.vowelNav.src": 0,
+    "route.cf.vowelFm.amount": 14,
+    "route.cf.vowelFm.src": 1
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 64,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "SIVERMAN (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Vowel",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "cf.vowelSel",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 74
+  },
+  {
+   "label": "Formant",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "cf.vowelFreq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 53
+  },
+  {
+   "label": "Resonance",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "cf.vowelRes",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 31
+  },
+  {
+   "label": "Wobble",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "route.cf.vowelFm.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 14
+  },
+  {
+   "label": "Wobble Rate",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "lfo1.rate",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 68
+  },
+  {
+   "label": "Brightness",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "osc1.shape",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 84
+  },
+  {
+   "label": "Osc 2 Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "osc2.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 78
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 7.9
+}

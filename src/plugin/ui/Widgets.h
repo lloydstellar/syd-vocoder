@@ -1,0 +1,117 @@
+#pragma once
+
+#include "plugin/ui/Skin.h"
+
+#include <functional>
+
+namespace syd::ui
+{
+// A rotary knob: cap of knobDiameter centred in a larger component, so that the shadow
+// (and a rendered filmstrip with its margin) fits inside the bounds. Only the cap and
+// the Morph ring take the mouse.
+class Knob final : public juce::Slider
+{
+public:
+    explicit Knob (bool morph = false);
+    bool hitTest (int x, int y) override;
+};
+
+// A panel button: a face inside a margin that holds its shadow. Only the face takes the mouse.
+class PanelButton final : public juce::TextButton
+{
+public:
+    PanelButton (const juce::String& text, const juce::String& icon, int margin);
+    bool hitTest (int x, int y) override;
+};
+
+// The dark label box above a control (text set per preset; empty = control not used).
+class LabelBox final : public juce::Component
+{
+public:
+    LabelBox() { setInterceptsMouseClicks (false, false); }
+    void set (const juce::String& t, bool enabled);
+    void paint (juce::Graphics&) override;
+
+private:
+    juce::String text;
+    bool active = true;
+};
+
+// A round LED, drawn centred in its bounds; the bounds leave room for the glow.
+class Led final : public juce::Component
+{
+public:
+    Led (const juce::String& skinName, juce::Colour on, float diameter);
+    void setLit (bool);
+    bool isLit() const noexcept { return lit; }
+    void paint (juce::Graphics&) override;
+
+private:
+    juce::String name;
+    juce::Colour colour;
+    float diameter;
+    bool lit = false;
+};
+
+// Small text printed on the panel (not in a box), for LED captions.
+class PanelText final : public juce::Component
+{
+public:
+    explicit PanelText (const juce::String& t) : text (t) { setInterceptsMouseClicks (false, false); }
+    void paint (juce::Graphics&) override;
+
+private:
+    juce::String text;
+};
+
+// The two-line preset display (LCD): line 1 number and name, line 2 the author or the
+// value of the control under the mouse. A click opens the preset menu.
+class PresetDisplay final : public juce::Component
+{
+public:
+    PresetDisplay();
+    void setLines (const juce::String& first, const juce::String& second);
+    void paint (juce::Graphics&) override;
+    void mouseDown (const juce::MouseEvent&) override;
+    std::function<void()> onClick;
+
+    static constexpr int margin = 8; // around the face, for the shadow
+
+private:
+    juce::String line1, line2;
+};
+
+// The two-digit red LED display (VOICES).
+class LedDisplay final : public juce::Component
+{
+public:
+    LedDisplay() { setInterceptsMouseClicks (false, false); }
+    void setValue (int v);
+    void paint (juce::Graphics&) override;
+
+    static constexpr int margin = 8;
+
+private:
+    int value = -1;
+};
+
+// A modal panel over the whole editor: a dark veil, a panel in the middle and a Close
+// button. A click outside the panel closes it as well.
+class Overlay : public juce::Component
+{
+public:
+    Overlay();
+    void paint (juce::Graphics&) override;
+    void resized() override;
+    void mouseDown (const juce::MouseEvent&) override;
+    std::function<void()> onClose;
+
+protected:
+    juce::Rectangle<int> panel;       // set by the subclass in its constructor
+    juce::Rectangle<int> content() const { return panel.reduced (24, 20).withTrimmedBottom (40); }
+    virtual void layout() {}
+
+private:
+    PanelButton close { "CLOSE", {}, 4 };
+};
+} // namespace syd::ui

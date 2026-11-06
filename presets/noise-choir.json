@@ -1,0 +1,247 @@
+{
+ "format": "syd-preset 1",
+ "id": "noise-choir",
+ "name": "Noise Choir",
+ "credit": "Lloyd Stellar",
+ "source": {
+  "original": true,
+  "replaces": "OscVocoder.pch"
+ },
+ "notes": "Hold a chord: two coloured noises in the modulator make it breathe without a voice. Sing to turn the breath into words. Morph narrows the square wave.",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": null,
+  "micro": null,
+  "default": 4
+ },
+ "synthesis": "shared",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 4,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 1
+   }
+  },
+  {
+   "block": "B2",
+   "modules": [],
+   "fields": {
+    "mod.mix": 1,
+    "mod.mixer.src1": 1,
+    "mod.mixer.src2": 3,
+    "mod.mixer.src3": 4,
+    "mod.mixer.level1": 127,
+    "mod.mixer.level2": 70,
+    "mod.mixer.level3": 62,
+    "mod.noise1.color": 20,
+    "mod.noise2.color": 90
+   }
+  },
+  {
+   "block": "C2 C5",
+   "modules": [],
+   "fields": {
+    "osc1.type": 2,
+    "osc1.wave": 3,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 64,
+    "osc1.pw": 64,
+    "osc2.type": 2,
+    "osc2.wave": 2,
+    "osc2.coarse": 76,
+    "osc2.fine": 66,
+    "osc2.kbt": 64,
+    "cmix.type": 1,
+    "cmix.src1": 0,
+    "cmix.src2": 1,
+    "cmix.src3": 99,
+    "osc1.level": 120,
+    "osc2.level": 110,
+    "vca.on": 1,
+    "vca.gate": 0,
+    "vca.shape": 1,
+    "vca.attack": 60,
+    "vca.decay": 77,
+    "vca.sustain": 127,
+    "vca.release": 80
+   }
+  },
+  {
+   "block": "O11 shared",
+   "modules": [],
+   "fields": {
+    "voice.outLevel": 120,
+    "voice.plus6": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 96,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O8",
+   "modules": [],
+   "fields": {
+    "ph.on": 1,
+    "ph.rate": 30,
+    "ph.lfo": 1,
+    "ph.center": 60,
+    "ph.feedback": 80,
+    "ph.peaks": 2,
+    "ph.spread": 80,
+    "ph.depth": 70,
+    "ph.inLevel": 127
+   }
+  },
+  {
+   "block": "O9",
+   "modules": [],
+   "fields": {
+    "ch.on": 1,
+    "ch.detune": 50,
+    "ch.amount": 70
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [],
+   "fields": {
+    "out.level": 122
+   }
+  }
+ ],
+ "knobs": [
+  {
+   "label": "Voice Level",
+   "nord": "added",
+   "value": 127,
+   "targets": [
+    {
+     "field": "mod.mixer.level1",
+     "min": 0,
+     "max": 127
+    }
+   ]
+  },
+  {
+   "label": "Breath",
+   "nord": "added",
+   "value": 70,
+   "targets": [
+    {
+     "field": "mod.mixer.level2",
+     "min": 0,
+     "max": 127
+    }
+   ]
+  },
+  {
+   "label": "Hiss",
+   "nord": "added",
+   "value": 62,
+   "targets": [
+    {
+     "field": "mod.mixer.level3",
+     "min": 0,
+     "max": 127
+    }
+   ]
+  },
+  {
+   "label": "Attack",
+   "nord": "added",
+   "value": 60,
+   "targets": [
+    {
+     "field": "vca.attack",
+     "min": 0,
+     "max": 127
+    }
+   ]
+  },
+  {
+   "label": "Release",
+   "nord": "added",
+   "value": 80,
+   "targets": [
+    {
+     "field": "vca.release",
+     "min": 0,
+     "max": 127
+    }
+   ]
+  },
+  {
+   "label": "Phaser Rate",
+   "nord": "added",
+   "value": 30,
+   "targets": [
+    {
+     "field": "ph.rate",
+     "min": 0,
+     "max": 127
+    }
+   ]
+  },
+  {
+   "label": "Chorus Amount",
+   "nord": "added",
+   "value": 70,
+   "targets": [
+    {
+     "field": "ch.amount",
+     "min": 0,
+     "max": 127
+    }
+   ]
+  }
+ ],
+ "morph": {
+  "label": "Pulse Width",
+  "nord": "added",
+  "value": 0,
+  "midi": "none",
+  "targets": [
+   {
+    "field": "osc1.pw",
+    "range": 50,
+    "law": "linpw",
+    "min": 0,
+    "max": 127,
+    "nord": "OscA / Pulse width"
+   }
+  ]
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 5.1
+}

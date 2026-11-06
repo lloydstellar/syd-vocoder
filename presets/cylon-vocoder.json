@@ -1,0 +1,237 @@
+{
+ "format": "syd-preset 1",
+ "id": "cylon-vocoder",
+ "name": "cylon vocoder",
+ "credit": "unknown author",
+ "source": {
+  "file": "cylon vocoder.pch",
+  "format": "3.0",
+  "patchName": "cylon vocoder"
+ },
+ "notes": "",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B2",
+   "modules": [
+    "L/R mix (X-Fade, type 18)"
+   ],
+   "fields": {
+    "io.voiceInput": 1,
+    "mod.mix": 2,
+    "mod.xfade": 64
+   }
+  },
+  {
+   "block": "C6",
+   "modules": [
+    "EnvFollower (EnvFollower, type 71)"
+   ],
+   "fields": {
+    "vef.attack": 0,
+    "vef.release": 0
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "vco (OscA, type 7)"
+   ],
+   "fields": {
+    "osc1.type": 2,
+    "osc1.coarse": 28,
+    "osc1.fine": 64,
+    "osc1.kbt": 64,
+    "osc1.pw": 64,
+    "osc1.wave": 3,
+    "route.osc1.pitch1.amount": 47,
+    "route.osc1.pitch1.src": 3,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "route.osc1.pwm.amount": 0,
+    "route.osc1.pwm.src": 6,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 2,
+    "voc.band2": 3,
+    "voc.band3": 4,
+    "voc.band4": 6,
+    "voc.band5": 7,
+    "voc.band6": 8,
+    "voc.band7": 9,
+    "voc.band8": 10,
+    "voc.band9": 11,
+    "voc.band10": 12,
+    "voc.band11": 13,
+    "voc.band12": 14,
+    "voc.band13": 15,
+    "voc.band14": 16,
+    "voc.band15": 0,
+    "voc.band16": 0,
+    "voc.level": 127,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O4",
+   "modules": [
+    "vol env (ADSR, type 20)"
+   ],
+   "fields": {
+    "outvca.shape": 0,
+    "outvca.attack": 9,
+    "outvca.decay": 77,
+    "outvca.sustain": 127,
+    "outvca.release": 95,
+    "outvca.invert": 0,
+    "outvca.on": 1,
+    "outvca.gate": 1
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "vol (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K12: vol env / decay",
+  "K15: vol env / sustain"
+ ],
+ "knobs": [
+  {
+   "label": "Osc Coarse",
+   "nord": "K2: vco / freq coarse",
+   "targets": [
+    {
+     "field": "osc1.coarse",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 28
+  },
+  {
+   "label": "Pitch Mod",
+   "nord": "K3: vco / pitch mod 1",
+   "targets": [
+    {
+     "field": "route.osc1.pitch1.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 47
+  },
+  {
+   "label": "Follow Attack",
+   "nord": "K5: EnvFollower / attack",
+   "targets": [
+    {
+     "field": "vef.attack",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 0
+  },
+  {
+   "label": "Follow Release",
+   "nord": "K6: EnvFollower / release",
+   "targets": [
+    {
+     "field": "vef.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 0
+  },
+  {
+   "label": "Attack",
+   "nord": "K9: vol env / attack",
+   "targets": [
+    {
+     "field": "outvca.attack",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 9
+  },
+  {
+   "label": "Release",
+   "nord": "K18: vol env / release",
+   "targets": [
+    {
+     "field": "outvca.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 95
+  },
+  {
+   "label": "Level",
+   "nord": "K1: vol / level",
+   "targets": [
+    {
+     "field": "out.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  }
+ ],
+ "morph": {
+  "label": "PW Mod",
+  "nord": "K4: Morph 1",
+  "value": 48,
+  "midi": "none",
+  "targets": [
+   {
+    "field": "route.osc1.pwm.amount",
+    "range": 50,
+    "law": "lin16",
+    "min": 0,
+    "max": 127,
+    "nord": "vco / PW mod"
+   }
+  ]
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 0.1
+}

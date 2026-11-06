@@ -1,0 +1,244 @@
+{
+ "format": "syd-preset 1",
+ "id": "basic-vocoder",
+ "name": "BasicVocoder",
+ "credit": "jsd",
+ "source": {
+  "file": "BasicVocoder.pch",
+  "format": "3.0",
+  "patchName": "BasicVocoder"
+ },
+ "notes": "Derek Pick wrote:\nI bought the NM for a few days ago and I do not have much practice yet.\nSo i'm wondering if someone allready programmed a vocoder patch?\nActually I'm searching for a computer voice. It should sound like something like the\nsong of Kraftwerk \"Computer World\".\n\nTry this one. It's very basic but it has a nice clarity to it.\nPlug your voice into the left audio input.\n\nshare and enjoy\n-jsd-",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 3
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 3,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0,
+    "midi.startKey1": 36
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "OscA1 (OscA, type 7)",
+    "OscSlvB1 (OscSlvB, type 10)",
+    "Mixer2 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "osc1.type": 2,
+    "osc1.coarse": 57,
+    "osc1.fine": 63,
+    "osc1.kbt": 64,
+    "osc1.pw": 64,
+    "osc1.wave": 1,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "route.osc1.pwm.amount": 0,
+    "route.osc1.pwm.src": 0,
+    "slv1.type": 2,
+    "slv1.master": 0,
+    "slv1.detune": 68,
+    "slv1.fine": 64,
+    "slv1.pw": 2,
+    "route.slv1.pwm.amount": 0,
+    "route.slv1.pwm.src": 0,
+    "cmix.type": 1,
+    "cmix.src1": 0,
+    "osc1.level": 127,
+    "cmix.src2": 2,
+    "slv1.level": 127,
+    "cmix.src3": 99,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 1,
+    "voc.band3": 3,
+    "voc.band4": 6,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 13,
+    "voc.band16": 16,
+    "voc.level": 105,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O2",
+   "modules": [
+    "Mixer1 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "dry.mode": 2,
+    "dry.source": 0,
+    "dry.levelDry": 0,
+    "dry.levelWet": 127
+   }
+  },
+  {
+   "block": "O8",
+   "modules": [
+    "Phaser1 (Phaser, type 102)"
+   ],
+   "fields": {
+    "ph.on": 1,
+    "ph.rate": 29,
+    "ph.lfo": 0,
+    "ph.center": 20,
+    "ph.feedback": 93,
+    "ph.peaks": 0,
+    "ph.spread": 91,
+    "ph.depth": 89,
+    "ph.inLevel": 127
+   }
+  },
+  {
+   "block": "O9",
+   "modules": [
+    "StereoChorus1 (StereoChorus, type 94)"
+   ],
+   "fields": {
+    "ch.on": 1,
+    "ch.detune": 49,
+    "ch.amount": 61
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 99
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Level",
+   "nord": "K1: 2 outputs1 / level",
+   "targets": [
+    {
+     "field": "out.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 99
+  },
+  {
+   "label": "Osc Coarse",
+   "nord": "K3: OscA1 / freq coarse",
+   "targets": [
+    {
+     "field": "osc1.coarse",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 57
+  },
+  {
+   "label": "Vocoder Level",
+   "nord": "K5: Vocoder1 / outgain",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 105
+  },
+  {
+   "label": "Waveform",
+   "nord": "K6: OscA1 / waveform",
+   "targets": [
+    {
+     "field": "osc1.wave",
+     "min": 0,
+     "max": 3
+    }
+   ],
+   "value": 32
+  },
+  {
+   "label": "Pulse Detune",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "slv1.detune",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 68
+  },
+  {
+   "label": "Phaser Center",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ph.center",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 20
+  },
+  {
+   "label": "Chorus Amount",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ch.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 61
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 4.8
+}

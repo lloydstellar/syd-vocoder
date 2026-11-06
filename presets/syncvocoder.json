@@ -1,0 +1,257 @@
+{
+ "format": "syd-preset 1",
+ "id": "syncvocoder",
+ "name": "syncVocoder",
+ "credit": "J. J. Clark",
+ "source": {
+  "file": "syncVocoder.pch",
+  "format": "2.10",
+  "patchName": "syncVocoder"
+ },
+ "notes": "JJClark (C) 1999",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "2.10",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "voice phaser",
+   "modules": [
+    "Phaser1 (Phaser, type 102)"
+   ],
+   "fields": {
+    "vph.on": 1,
+    "vph.rate": 36,
+    "vph.lfo": 1,
+    "vph.center": 62,
+    "vph.feedback": 9,
+    "vph.peaks": 4,
+    "vph.spread": 101,
+    "vph.depth": 91,
+    "vph.inLevel": 87
+   }
+  },
+  {
+   "block": "C2 SineBank",
+   "modules": [
+    "MasterOsc1 (MasterOsc, type 97)",
+    "OscA1 (OscA, type 7)",
+    "OscSineBank1 (OscSineBank, type 106)"
+   ],
+   "fields": {
+    "osc1.type": 1,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "osc2.type": 2,
+    "osc2.coarse": 40,
+    "osc2.fine": 64,
+    "osc2.kbt": 64,
+    "osc2.pw": 43,
+    "osc2.wave": 2,
+    "route.osc2.pitch1.amount": 0,
+    "route.osc2.pitch1.src": 0,
+    "route.osc2.pitch2.amount": 0,
+    "route.osc2.pitch2.src": 0,
+    "route.osc2.pwm.amount": 0,
+    "route.osc2.pwm.src": 0,
+    "route.osc2.sync.src": 13,
+    "sb.on": 1,
+    "sb.master": 0,
+    "sb.mixin": 1,
+    "cmix.type": 0,
+    "cmix.direct": 6,
+    "vca.on": 0,
+    "route.sb.sync.src": 13,
+    "sb.partial1.detune": 64,
+    "sb.partial1.fine": 56,
+    "sb.partial1.level": 114,
+    "sb.partial1.mute": 0,
+    "sb.partial2.detune": 53,
+    "sb.partial2.fine": 72,
+    "sb.partial2.level": 127,
+    "sb.partial2.mute": 0,
+    "sb.partial3.detune": 83,
+    "sb.partial3.fine": 58,
+    "sb.partial3.level": 90,
+    "sb.partial3.mute": 0,
+    "sb.partial4.detune": 83,
+    "sb.partial4.fine": 75,
+    "sb.partial4.level": 87,
+    "sb.partial4.mute": 0,
+    "sb.partial5.detune": 88,
+    "sb.partial5.fine": 73,
+    "sb.partial5.level": 67,
+    "sb.partial5.mute": 0,
+    "sb.partial6.detune": 52,
+    "sb.partial6.fine": 57,
+    "sb.partial6.level": 54,
+    "sb.partial6.mute": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 0,
+    "voc.band2": 1,
+    "voc.band3": 2,
+    "voc.band4": 3,
+    "voc.band5": 4,
+    "voc.band6": 5,
+    "voc.band7": 6,
+    "voc.band8": 7,
+    "voc.band9": 8,
+    "voc.band10": 9,
+    "voc.band11": 10,
+    "voc.band12": 11,
+    "voc.band13": 12,
+    "voc.band14": 13,
+    "voc.band15": 14,
+    "voc.band16": 15,
+    "voc.level": 120,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O9",
+   "modules": [
+    "StereoChorus1 (StereoChorus, type 94)"
+   ],
+   "fields": {
+    "ch.on": 1,
+    "ch.detune": 74,
+    "ch.amount": 101
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 122
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Bank Pitch",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "osc1.coarse",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "Saw Pitch",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "osc2.coarse",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 40
+  },
+  {
+   "label": "Phaser Center",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vph.center",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 62
+  },
+  {
+   "label": "Phaser Depth",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vph.depth",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 91
+  },
+  {
+   "label": "Phaser Rate",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vph.rate",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 36
+  },
+  {
+   "label": "Vocoder Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 120
+  },
+  {
+   "label": "Chorus Amount",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ch.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 101
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 2.3
+}

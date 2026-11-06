@@ -1,0 +1,207 @@
+{
+ "format": "syd-preset 1",
+ "id": "vocal-encoder2-mj",
+ "name": "VocalEncoder2 MJ",
+ "credit": "M. Jentsch",
+ "source": {
+  "file": "VocalEncoder2 MJ.pch",
+  "format": "2.10",
+  "patchName": "VocalEncoder2 MJ"
+ },
+ "notes": "",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 8,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "2.10",
+ "carrier": "sidechain",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B8",
+   "modules": [
+    "Compressor1 (Compressor, type 21)"
+   ],
+   "fields": {
+    "comp.in.on": 1,
+    "comp.in.attack": 0,
+    "comp.in.release": 0,
+    "comp.in.threshold": 18,
+    "comp.in.ratio": 27,
+    "comp.in.refLevel": 30,
+    "comp.in.limiter": 24,
+    "comp.in.link": 0
+   }
+  },
+  {
+   "block": "C1",
+   "modules": [
+    "M. Jentsch (AudioIn, type 2)"
+   ],
+   "fields": {
+    "carrier.synthGain": "off",
+    "carrier.scR": "unity"
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 0,
+    "voc.band2": 1,
+    "voc.band3": 2,
+    "voc.band4": 3,
+    "voc.band5": 4,
+    "voc.band6": 5,
+    "voc.band7": 6,
+    "voc.band8": 7,
+    "voc.band9": 8,
+    "voc.band10": 9,
+    "voc.band11": 10,
+    "voc.band12": 11,
+    "voc.band13": 12,
+    "voc.band14": 13,
+    "voc.band15": 14,
+    "voc.band16": 15,
+    "voc.level": 127,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 115
+   }
+  },
+  {
+   "block": "C2 C5 (plugin, for CARRIER = INT)",
+   "modules": [],
+   "fields": {
+    "osc1.type": 2,
+    "osc1.wave": 2,
+    "vca.on": 1,
+    "vca.shape": 0,
+    "vca.attack": 23,
+    "vca.decay": 77,
+    "vca.sustain": 127,
+    "vca.release": 51
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Vocoder Level",
+   "nord": "K3: Vocoder1 / outgain",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Level",
+   "nord": "K1: 2 outputs1 / level",
+   "targets": [
+    {
+     "field": "out.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 115
+  },
+  {
+   "label": "Comp Threshold",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "comp.in.threshold",
+     "min": 0,
+     "max": 42
+    }
+   ],
+   "value": 54
+  },
+  {
+   "label": "Comp Ratio",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "comp.in.ratio",
+     "min": 0,
+     "max": 66
+    }
+   ],
+   "value": 52
+  },
+  {
+   "label": "Comp Release",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "comp.in.release",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 0
+  },
+  {
+   "label": "Comp Ref",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "comp.in.refLevel",
+     "min": 0,
+     "max": 42
+    }
+   ],
+   "value": 90
+  },
+  {
+   "label": "Emphasis",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "voc.emphasis",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "value": 64
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 2.3
+}

@@ -1,0 +1,329 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-harmonysisters",
+ "name": "HarmonySisters",
+ "credit": "Tommi Lindell",
+ "source": {
+  "file": "HarmonySisters.pch",
+  "format": "2.10",
+  "patchName": "HarmonySisters",
+  "url": "https://www.cim.mcgill.ca/~clark/nordmodularbook/nm_book_patches.zip",
+  "sha256": "9eebbad840796446c027ed2048b255048ff1828d11bdce024198b9b5e2dc839d"
+ },
+ "notes": "Source: https://www.cim.mcgill.ca/~clark/nordmodularbook/nm_book_patches.zip (also https://electro-music.com/nm_classic/014_threads/Folder/Speech/HarmonySisters.pch). As you can see, this is a vocoder patch.\nThere\u00b4s some nostalgy in this one (it\u00b4s named after a famous finnish vocal trio from the\n78 rpm era).  I think that the vocoder settings are just right, but I\u00b4d like to get better\narticulation for this, so if anyone comes up with improvements, please let me know.\n\nprogrammed by Tommi Lindell",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 5,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "2.10",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B3",
+   "modules": [
+    "Amplifier1 (Amplifier, type 81)"
+   ],
+   "fields": {
+    "vg.gain": "amp:127"
+   }
+  },
+  {
+   "block": "B5",
+   "modules": [
+    "EqMid1 (EqMid, type 103)"
+   ],
+   "fields": {
+    "eq.on": 1,
+    "eq.freq": 72,
+    "eq.gain": 43,
+    "eq.bw": 35,
+    "eq.inLevel": 124
+   }
+  },
+  {
+   "block": "B8",
+   "modules": [
+    "Compressor1 (Compressor, type 21)"
+   ],
+   "fields": {
+    "comp.in.on": 1,
+    "comp.in.attack": 0,
+    "comp.in.release": 95,
+    "comp.in.threshold": 15,
+    "comp.in.ratio": 45,
+    "comp.in.refLevel": 35,
+    "comp.in.limiter": 23,
+    "comp.in.link": 0
+   }
+  },
+  {
+   "block": "C6",
+   "modules": [
+    "LFOSlvC1 (LFOSlvC, type 28)",
+    "LFOSlvC2 (LFOSlvC, type 28)"
+   ],
+   "fields": {
+    "lfo1.on": 1,
+    "lfo1.mode": 1,
+    "lfo1.slaveKind": 2,
+    "lfo1.rate": 104,
+    "lfo2.on": 1,
+    "lfo2.mode": 1,
+    "lfo2.slaveKind": 2,
+    "lfo2.rate": 102
+   }
+  },
+  {
+   "block": "C2 C5",
+   "modules": [
+    "FormantOsc1 (FormantOsc, type 96)",
+    "OscSlvB1 (OscSlvB, type 10)",
+    "Mixer2 (Mixer (3), type 19)",
+    "ADSR-Env1 (ADSR, type 20)"
+   ],
+   "fields": {
+    "osc1.type": 5,
+    "osc1.coarse": 76,
+    "osc1.fine": 60,
+    "osc1.kbt": 1,
+    "osc1.timbre": 118,
+    "route.osc1.pitch1.amount": 36,
+    "route.osc1.pitch1.src": 1,
+    "route.osc1.pitch2.amount": 21,
+    "route.osc1.pitch2.src": 2,
+    "slv1.type": 2,
+    "slv1.master": 0,
+    "slv1.detune": 64,
+    "slv1.fine": 64,
+    "slv1.pw": 64,
+    "route.slv1.pwm.amount": 19,
+    "route.slv1.pwm.src": 1,
+    "cmix.type": 1,
+    "cmix.src1": 0,
+    "osc1.level": 124,
+    "cmix.src2": 2,
+    "slv1.level": 116,
+    "cmix.src3": 99,
+    "vca.shape": 1,
+    "vca.attack": 64,
+    "vca.decay": 23,
+    "vca.sustain": 127,
+    "vca.release": 68,
+    "vca.invert": 0,
+    "vca.on": 1,
+    "vca.gate": 0,
+    "vca.position": 1
+   }
+  },
+  {
+   "block": "C4 formant bank",
+   "modules": [
+    "FilterC2 (FilterC, type 50)",
+    "FilterC1 (FilterC, type 50)",
+    "FilterC3 (FilterC, type 50)",
+    "Mixer1 (Mixer (3), type 19)",
+    "FilterD1 (FilterD, type 49)",
+    "Mixer3 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "cf.type": 7,
+    "fbank.freq1": 78,
+    "fbank.res1": 82,
+    "fbank.gc1": 0,
+    "fbank.level1": 127,
+    "fbank.freq2": 87,
+    "fbank.res2": 75,
+    "fbank.gc2": 0,
+    "fbank.level2": 127,
+    "fbank.freq3": 95,
+    "fbank.res3": 68,
+    "fbank.gc3": 0,
+    "fbank.level3": 114,
+    "fbank.dFreq": 73,
+    "fbank.dKbt": 64,
+    "fbank.dRes": 0,
+    "fbank.levelHp": 67,
+    "fbank.levelBp": 127,
+    "fbank.levelLp": 100
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 9,
+    "voc.band9": 10,
+    "voc.band10": 11,
+    "voc.band11": 12,
+    "voc.band12": 6,
+    "voc.band13": 8,
+    "voc.band14": 15,
+    "voc.band15": 16,
+    "voc.band16": 16,
+    "voc.level": 125,
+    "voc.emphasis": 0,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K2: EqMid1 / in level",
+  "K6: EqMid1 / bandwidth",
+  "K8: Compressor1 / ratio",
+  "K9: Compressor1 / ref level",
+  "K16: Compressor1 / bypass",
+  "K17: Vocoder1 / 33",
+  "K18: 2 outputs1 / level"
+ ],
+ "knobs": [
+  {
+   "label": "Input Boost",
+   "nord": "K1: Amplifier1 / gain",
+   "targets": [
+    {
+     "field": "vg.gain[0]",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "EQ Freq",
+   "nord": "K4: EqMid1 / freq",
+   "targets": [
+    {
+     "field": "eq.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 72
+  },
+  {
+   "label": "EQ Gain",
+   "nord": "K5: EqMid1 / gain",
+   "targets": [
+    {
+     "field": "eq.gain",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 43
+  },
+  {
+   "label": "Comp Threshold",
+   "nord": "K7: Compressor1 / treshold",
+   "targets": [
+    {
+     "field": "comp.in.threshold",
+     "min": 0,
+     "max": 42
+    }
+   ],
+   "value": 45
+  },
+  {
+   "label": "High Level",
+   "nord": "K13: Mixer3 / in sense 1",
+   "targets": [
+    {
+     "field": "fbank.levelHp",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 67
+  },
+  {
+   "label": "Band Level",
+   "nord": "K14: Mixer3 / in sense 2",
+   "targets": [
+    {
+     "field": "fbank.levelBp",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 127
+  },
+  {
+   "label": "Low Level",
+   "nord": "K15: Mixer3 / in sense 3",
+   "targets": [
+    {
+     "field": "fbank.levelLp",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 100
+  }
+ ],
+ "morph": {
+  "label": "Octave Down",
+  "nord": "K3: Morph 1",
+  "value": 0,
+  "midi": "none",
+  "targets": [
+   {
+    "field": "slv1.detune",
+    "range": -12,
+    "law": "detune",
+    "min": 0,
+    "max": 127,
+    "nord": "OscSlvB1 / detune coarse",
+    "partner": "slv1.fine",
+    "partnerRange": 0,
+    "coarse": 1
+   },
+   {
+    "field": "slv1.fine",
+    "range": 0,
+    "law": "detune",
+    "min": 0,
+    "max": 127,
+    "nord": "OscSlvB1 / detune fine",
+    "partner": "slv1.detune",
+    "partnerRange": -12,
+    "coarse": 0
+   }
+  ]
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -3.0
+}

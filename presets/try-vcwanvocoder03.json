@@ -1,0 +1,366 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-vcwanvocoder03",
+ "name": "Try: VCWanVocoder03",
+ "credit": "Wan Kemper",
+ "source": {
+  "file": "VCWanVocoder03.pch",
+  "format": "3.0",
+  "patchName": "VCWanVocoder03",
+  "url": "https://electro-music.org/nm_classic/011_1_patches/Kemper_Wan/VCWanVocoder03.pch",
+  "sha256": "dd9da3d5d5dd25f7b27feacb918c6f7a0c3d6fd205db7fcbe3648319ef9c920b"
+ },
+ "notes": "Source: https://electro-music.org/nm_classic/011_1_patches/Kemper_Wan/VCWanVocoder03.pch. A later VC_WanVocoder (two saws) with a Sibilance crossfade to the gated voice through two highpasses.",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 32,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "shared",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 12,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 1,
+    "midi.startKey1": 62,
+    "midi.startKey3": 59,
+    "midi.startKey4": 57,
+    "midi.startKey5": 57,
+    "midi.startKey6": 59,
+    "midi.startKey8": 57,
+    "midi.startKey9": 59,
+    "midi.startKey11": 63,
+    "midi.startKey12": 58,
+    "midi.startKey13": 59,
+    "midi.startKey14": 63,
+    "midi.startKey15": 62,
+    "midi.startKey16": 58,
+    "midi.startKey17": 55,
+    "midi.startKey18": 57,
+    "midi.startKey19": 60,
+    "midi.startKey21": 66,
+    "midi.startKey22": 61,
+    "midi.startKey23": 69,
+    "midi.startKey24": 66,
+    "midi.startKey25": 62
+   }
+  },
+  {
+   "block": "B3",
+   "modules": [
+    "InpBooster (Amplifier, type 81)"
+   ],
+   "fields": {
+    "vg.gain": "amp:55"
+   }
+  },
+  {
+   "block": "B5",
+   "modules": [
+    "EqMid1 (EqMid, type 103)"
+   ],
+   "fields": {
+    "eq.on": 1,
+    "eq.freq": 99,
+    "eq.gain": 79,
+    "eq.bw": 0,
+    "eq.inLevel": 127
+   }
+  },
+  {
+   "block": "B7",
+   "modules": [
+    "InputGate (Expander, type 105)"
+   ],
+   "fields": {
+    "gate.in.on": 1,
+    "gate.in.attack": 20,
+    "gate.in.release": 32,
+    "gate.in.threshold": 61,
+    "gate.in.ratio": 34,
+    "gate.in.gate": 49,
+    "gate.in.hold": 44,
+    "gate.in.link": 1
+   }
+  },
+  {
+   "block": "C6",
+   "modules": [
+    "LFOSlvA1 (LFOSlvA, type 80)"
+   ],
+   "fields": {
+    "lfo1.on": 1,
+    "lfo1.mode": 1,
+    "lfo1.rate": 97,
+    "lfo1.phase": 64,
+    "lfo1.wave": 1,
+    "lfo1.mono": 0,
+    "lfo1.resetOnGate": 1
+   }
+  },
+  {
+   "block": "C2 C5",
+   "modules": [
+    "MasterOsc1 (MasterOsc, type 97)",
+    "OscSlvC3 (OscSlvC, type 11)",
+    "OscSlvC1 (OscSlvC, type 11)",
+    "OscMix (Mixer (3), type 19)",
+    "ADSR-Env1 (ADSR, type 20)"
+   ],
+   "fields": {
+    "osc1.type": 1,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 19,
+    "route.osc1.pitch1.src": 1,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "slv1.type": 1,
+    "slv1.master": 0,
+    "slv1.detune": 64,
+    "slv1.fine": 54,
+    "slv2.type": 1,
+    "slv2.master": 0,
+    "slv2.detune": 76,
+    "slv2.fine": 64,
+    "cmix.type": 1,
+    "cmix.src1": 2,
+    "slv1.level": 127,
+    "cmix.src2": 3,
+    "slv2.level": 127,
+    "cmix.src3": 99,
+    "vca.shape": 2,
+    "vca.attack": 26,
+    "vca.decay": 64,
+    "vca.sustain": 107,
+    "vca.release": 49,
+    "vca.invert": 0,
+    "vca.on": 1,
+    "vca.gate": 0
+   }
+  },
+  {
+   "block": "O11 shared",
+   "modules": [
+    "1 output1 (1Output, type 5)",
+    "PolyAreaIn1 (PolyAreaIn, type 127)"
+   ],
+   "fields": {
+    "voice.outLevel": 127,
+    "voice.plus6": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 1,
+    "voc.band3": 2,
+    "voc.band4": 3,
+    "voc.band5": 4,
+    "voc.band6": 5,
+    "voc.band7": 6,
+    "voc.band8": 7,
+    "voc.band9": 8,
+    "voc.band10": 9,
+    "voc.band11": 10,
+    "voc.band12": 11,
+    "voc.band13": 12,
+    "voc.band14": 13,
+    "voc.band15": 14,
+    "voc.band16": 15,
+    "voc.level": 94,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O7 on the wet input",
+   "modules": [
+    "PostComp (Compressor, type 21)"
+   ],
+   "fields": {
+    "comp.out.on": 1,
+    "comp.out.attack": 82,
+    "comp.out.release": 10,
+    "comp.out.threshold": 18,
+    "comp.out.ratio": 20,
+    "comp.out.refLevel": 30,
+    "comp.out.limiter": 23,
+    "comp.out.link": 0,
+    "comp.out.position": 1
+   }
+  },
+  {
+   "block": "O2 dry highpass",
+   "modules": [
+    "FilterC2 (FilterC, type 50)",
+    "FilterC1 (FilterC, type 50)",
+    "Amplifier1 (Amplifier, type 81)",
+    "Sibilance (X-Fade, type 18)"
+   ],
+   "fields": {
+    "dry.mode": 1,
+    "dry.source": 1,
+    "dry.wetFirst": 1,
+    "dry.xfade": 42,
+    "dry.gain": "amp:127",
+    "dry.hpStages": 2,
+    "dry.hp1Freq": 101,
+    "dry.hp1Res": 0,
+    "dry.hp1Gc": 0,
+    "dry.hp2Freq": 101,
+    "dry.hp2Res": 0,
+    "dry.hp2Gc": 0
+   }
+  },
+  {
+   "block": "O10",
+   "modules": [
+    "OutBooster (Amplifier, type 81)"
+   ],
+   "fields": {
+    "pg.gain": "amp:118"
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [
+  "K1: 2 outputs1 / level",
+  "K5: Vocoder1 / outgain",
+  "K6: PostComp / release",
+  "K7: ADSR-Env1 / attack",
+  "K8: InputGate / release",
+  "K10: ADSR-Env1 / decay",
+  "K12: PostComp / ratio",
+  "K14: InputGate / ratio",
+  "K15: PostComp / ref level",
+  "K17: InputGate / gate",
+  "K18: PostComp / limiter"
+ ],
+ "knobs": [
+  {
+   "label": "Input Boost",
+   "nord": "K2: InpBooster / gain",
+   "targets": [
+    {
+     "field": "vg.gain[0]",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 55
+  },
+  {
+   "label": "Sibilance",
+   "nord": "K4: Sibilance / crossfade",
+   "targets": [
+    {
+     "field": "dry.xfade",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 42
+  },
+  {
+   "label": "EQ Freq",
+   "nord": "K13: EqMid1 / freq",
+   "targets": [
+    {
+     "field": "eq.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 99
+  },
+  {
+   "label": "EQ Gain",
+   "nord": "K16: EqMid1 / gain",
+   "targets": [
+    {
+     "field": "eq.gain",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 79
+  },
+  {
+   "label": "Gate Threshold",
+   "nord": "K11: InputGate / treshold",
+   "targets": [
+    {
+     "field": "gate.in.threshold",
+     "min": 0,
+     "max": 84
+    }
+   ],
+   "value": 92
+  },
+  {
+   "label": "Comp Threshold",
+   "nord": "K9: PostComp / treshold",
+   "targets": [
+    {
+     "field": "comp.out.threshold",
+     "min": 0,
+     "max": 42
+    }
+   ],
+   "value": 54
+  },
+  {
+   "label": "Booster",
+   "nord": "K3: OutBooster / gain",
+   "targets": [
+    {
+     "field": "pg.gain[0]",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 118
+  }
+ ],
+ "morph": {
+  "label": "Vibrato",
+  "nord": "not assigned",
+  "value": 46,
+  "midi": "cc1",
+  "targets": [
+   {
+    "field": "route.osc1.pitch1.amount",
+    "range": 32,
+    "law": "tab32",
+    "min": 0,
+    "max": 127,
+    "nord": "MasterOsc1 / pitch mod 1"
+   }
+  ]
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": -1.6
+}

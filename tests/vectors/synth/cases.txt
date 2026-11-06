@@ -1,0 +1,171 @@
+# Carrier synth and island chain vectors. Generated, do not edit.
+# Format: see tests/synth_tests.cpp.
+case synth_four_voices 96000 synth 1592594996 4
+params 64 64 64 0 23 77 127 51 127 0
+ev 0 start 0 48
+ev 10 start 1 55
+ev 2001 start 2 60
+ev 2002 start 3 64
+ev 20000 bend 32768
+ev 26003 bend -65536
+ev 30000 retrig 0 67
+ev 40001 release 1
+ev 40002 release 2
+ev 52000 bend 0
+ev 60000 release 0
+ev 60003 release 3
+ev 70000 start 1 72
+ev 70001 retrig 1 74
+ev 90000 release 1
+end
+case synth_eight_voices_plus6 48000 synth 12648430 8
+params 52 59 64 1 5 40 90 20 127 1
+ev 225 start 7 49
+ev 236 retrig 2 21
+ev 1630 retrig 5 37
+ev 1848 release 4
+ev 1903 start 1 88
+ev 2715 retrig 3 43
+ev 3567 release 3
+ev 4144 retrig 2 22
+ev 4327 release 2
+ev 4673 retrig 3 76
+ev 5500 start 1 58
+ev 5755 retrig 2 88
+ev 6408 retrig 7 43
+ev 6934 retrig 2 23
+ev 7047 retrig 4 33
+ev 7644 release 5
+ev 7868 retrig 5 109
+ev 7907 start 1 43
+ev 7918 retrig 5 25
+ev 7966 release 7
+ev 7969 start 0 45
+ev 8473 release 7
+ev 9830 retrig 6 62
+ev 10712 release 0
+ev 11110 start 5 75
+ev 11439 release 2
+ev 11507 start 5 37
+ev 11762 start 7 97
+ev 11950 release 3
+ev 12128 release 3
+ev 13851 retrig 4 57
+ev 14355 retrig 2 76
+ev 14379 release 6
+ev 15154 retrig 2 95
+ev 15247 start 7 76
+ev 16053 retrig 3 76
+ev 16061 start 0 105
+ev 16303 retrig 3 57
+ev 16337 start 0 105
+ev 17000 release 5
+ev 17259 start 0 31
+ev 17414 start 3 69
+ev 17940 release 4
+ev 18259 release 4
+ev 18410 release 4
+ev 18983 release 3
+ev 19930 release 5
+ev 20145 release 2
+ev 20274 start 6 82
+ev 20391 release 4
+ev 21063 release 4
+ev 22846 retrig 0 80
+ev 23514 retrig 4 40
+ev 23528 start 5 81
+ev 24070 start 1 85
+ev 24416 start 2 32
+ev 25014 release 4
+ev 25613 release 2
+ev 25896 release 5
+ev 26032 start 3 24
+ev 26324 retrig 7 26
+ev 26669 retrig 4 55
+ev 27480 start 5 62
+ev 27990 release 3
+ev 28403 release 5
+ev 28756 start 1 51
+ev 28922 release 5
+ev 29019 start 0 102
+ev 29077 start 2 73
+ev 29483 release 3
+ev 29645 retrig 4 32
+ev 29708 start 0 79
+ev 29854 retrig 3 71
+ev 30134 release 6
+ev 30154 release 7
+ev 30499 retrig 0 72
+ev 31023 retrig 4 77
+ev 31215 start 5 73
+ev 31351 retrig 0 45
+ev 31622 retrig 0 33
+ev 31737 release 1
+ev 31861 retrig 7 92
+ev 32457 retrig 5 56
+ev 32584 release 5
+ev 34095 release 6
+ev 35896 release 1
+ev 35915 start 5 73
+ev 35999 release 3
+ev 36308 start 6 85
+ev 37296 release 7
+ev 37959 release 3
+ev 37998 retrig 5 82
+ev 38166 start 3 26
+ev 38418 retrig 5 104
+ev 38457 retrig 3 66
+ev 38825 release 0
+ev 39152 release 7
+ev 39191 start 0 103
+ev 39335 start 7 83
+ev 39524 retrig 5 89
+ev 40285 retrig 7 62
+ev 41377 start 7 108
+ev 41817 release 2
+ev 42066 start 6 78
+ev 42810 release 3
+ev 42969 retrig 6 82
+ev 43051 retrig 6 47
+ev 43076 release 2
+ev 43363 retrig 4 55
+ev 43880 retrig 6 81
+ev 43929 retrig 1 64
+ev 44640 retrig 3 59
+ev 45289 release 5
+ev 45943 start 7 101
+ev 46185 retrig 3 20
+ev 46379 release 6
+ev 46572 release 1
+ev 47026 start 2 60
+ev 47278 start 7 24
+ev 47967 retrig 6 30
+end
+case chain_default 96000 chain 1592594996 4
+params 64 64 64 0 23 77 127 51 127 0
+vocoder 64 1 100 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+ev 0 start 0 48
+ev 10 start 1 55
+ev 2001 start 2 60
+ev 2002 start 3 64
+ev 20000 bend 32768
+ev 26003 bend -65536
+ev 30000 retrig 0 67
+ev 40001 release 1
+ev 40002 release 2
+ev 52000 bend 0
+ev 60000 release 0
+ev 60003 release 3
+ev 70000 start 1 72
+ev 70001 retrig 1 74
+ev 90000 release 1
+end
+case chain_mono_level127 48000 chain 4660 1
+params 64 64 64 2 10 60 100 40 127 1
+vocoder 127 0 127 1 1 3 6 5 6 7 8 9 10 11 12 13 14 13 16
+ev 0 start 0 40
+ev 12000 retrig 0 52
+ev 24000 release 0
+ev 30000 start 0 45
+ev 36000 bend 16384
+end

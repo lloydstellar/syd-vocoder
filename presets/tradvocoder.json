@@ -1,0 +1,214 @@
+{
+ "format": "syd-preset 1",
+ "id": "tradvocoder",
+ "name": "tradvocoder",
+ "credit": "unknown author",
+ "source": {
+  "file": "tradvocoder.pch",
+  "format": "3.0",
+  "patchName": "tradvocoder"
+ },
+ "notes": "",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 4,
+  "micro": 4,
+  "default": 4
+ },
+ "synthesis": "shared",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 4,
+    "midi.bendRange": 2,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 1
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "SpectralOsc1 (SpectralOsc, type 107)"
+   ],
+   "fields": {
+    "osc1.type": 4,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.shape": 90,
+    "osc1.partials": 1,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "O11 shared",
+   "modules": [
+    "1 output1 (1Output, type 5)",
+    "PolyAreaIn1 (PolyAreaIn, type 127)"
+   ],
+   "fields": {
+    "voice.outLevel": 97,
+    "voice.plus6": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 12,
+    "voc.band2": 8,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 12,
+    "voc.band14": 13,
+    "voc.band15": 13,
+    "voc.band16": 7,
+    "voc.level": 74,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O5",
+   "modules": [
+    "Expander1 (Expander, type 105)"
+   ],
+   "fields": {
+    "gate.out.on": 1,
+    "gate.out.attack": 0,
+    "gate.out.release": 0,
+    "gate.out.threshold": 60,
+    "gate.out.ratio": 4,
+    "gate.out.gate": 0,
+    "gate.out.hold": 0,
+    "gate.out.link": 0,
+    "gate.out.position": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 115
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Shape",
+   "nord": "K1: SpectralOsc1 / spectral shape",
+   "targets": [
+    {
+     "field": "osc1.shape",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 90
+  },
+  {
+   "label": "Partials",
+   "nord": "K2: SpectralOsc1 / partials",
+   "targets": [
+    {
+     "field": "osc1.partials",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "Vocoder Level",
+   "nord": "K3: Vocoder1 / outgain",
+   "targets": [
+    {
+     "field": "voc.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 74
+  },
+  {
+   "label": "Coarse",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "osc1.coarse",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "Gate Threshold",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "gate.out.threshold",
+     "min": 0,
+     "max": 84
+    }
+   ],
+   "value": 91
+  },
+  {
+   "label": "Gate Ratio",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "gate.out.ratio",
+     "min": 0,
+     "max": 66
+    }
+   ],
+   "value": 8
+  },
+  {
+   "label": "Emphasis",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "voc.emphasis",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "value": 64
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 17.0
+}

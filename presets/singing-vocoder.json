@@ -1,0 +1,222 @@
+{
+ "format": "syd-preset 1",
+ "id": "singing-vocoder",
+ "name": "SingingVocoder",
+ "credit": "unknown author",
+ "source": {
+  "file": "SingingVocoder.pch",
+  "format": "2.10",
+  "patchName": "SingingVocoder"
+ },
+ "notes": "",
+ "status": "exact",
+ "shipped": false,
+ "voices": {
+  "file": 3,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "2.10",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B5",
+   "modules": [
+    "EqMid1 (EqMid, type 103)"
+   ],
+   "fields": {
+    "eq.on": 1,
+    "eq.freq": 109,
+    "eq.gain": 106,
+    "eq.bw": 104,
+    "eq.inLevel": 127
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "OscA1 (OscA, type 7)"
+   ],
+   "fields": {
+    "osc1.type": 2,
+    "osc1.coarse": 40,
+    "osc1.fine": 64,
+    "osc1.kbt": 64,
+    "osc1.pw": 64,
+    "osc1.wave": 2,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 0,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "route.osc1.pwm.amount": 0,
+    "route.osc1.pwm.src": 0,
+    "vca.on": 0
+   }
+  },
+  {
+   "block": "C4",
+   "modules": [
+    "FilterE1 (FilterE, type 51)"
+   ],
+   "fields": {
+    "cf.type": 1,
+    "cf.mode": 0,
+    "cf.gc": 1,
+    "cf.freq": 116,
+    "cf.kbt": 64,
+    "cf.res": 64,
+    "cf.slope": 1,
+    "route.cf.fm1.amount": 0,
+    "route.cf.fm2.amount": 0,
+    "route.cf.resMod.amount": 0,
+    "route.cf.fm1.src": 0,
+    "route.cf.fm2.src": 0,
+    "route.cf.resMod.src": 0
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 0,
+    "voc.band2": 1,
+    "voc.band3": 2,
+    "voc.band4": 3,
+    "voc.band5": 4,
+    "voc.band6": 5,
+    "voc.band7": 6,
+    "voc.band8": 7,
+    "voc.band9": 8,
+    "voc.band10": 9,
+    "voc.band11": 10,
+    "voc.band12": 11,
+    "voc.band13": 12,
+    "voc.band14": 13,
+    "voc.band15": 14,
+    "voc.band16": 15,
+    "voc.level": 127,
+    "voc.emphasis": 0,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 115
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Osc Coarse",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "osc1.coarse",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 40
+  },
+  {
+   "label": "Cutoff",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "cf.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 116
+  },
+  {
+   "label": "Resonance",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "cf.res",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "EQ Freq",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "eq.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 109
+  },
+  {
+   "label": "EQ Gain",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "eq.gain",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 106
+  },
+  {
+   "label": "EQ Width",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "eq.bw",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 104
+  },
+  {
+   "label": "Level",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "out.level",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 115
+  }
+ ],
+ "morph": {
+  "label": "Morph",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "none",
+  "targets": []
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 12.1
+}

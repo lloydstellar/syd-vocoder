@@ -1,0 +1,95 @@
+# Candidate module vectors. Generated, do not edit. Format: see tests/candidate_block_tests.cpp.
+case oscslve_unison OscSlvE 6000
+in mst
+out out
+p detune 64
+p fine 64
+p phase 5964277
+end
+case oscslve_detuned OscSlvE 6000
+in mst
+out out
+p detune 76
+p fine 60
+p phase 3627173
+end
+case oscslve_high OscSlvE 6000
+in mst
+out out
+p detune 127
+p fine 127
+p phase -1205795
+end
+case samplehold_noise SampleHold 6000
+in trig in
+out out
+end
+case samplehold_sine SampleHold 6000
+in trig in
+out out
+end
+case logicinv LogicInv 2000
+in in
+out out
+end
+case gaincontrol_shift0 GainControl 6000
+in in control
+out out
+p shift 0
+end
+case gaincontrol_shift1 GainControl 6000
+in in control
+out out
+p shift 1
+end
+case switch4_127 Switch4 6000
+in in
+out out
+p level 127
+p mute 0
+end
+case switch4_77 Switch4 6000
+in in
+out out
+p level 77
+p mute 0
+end
+case switch4_mute Switch4 6000
+in in
+out out
+p level 127
+p mute 1
+end
+case formantosc_harmony FormantOsc 6000
+in note pm1 pm2
+out out slv
+p coarse 76
+p fine 60
+p kbt 1
+p timbre 118
+p pma1 36
+p pma2 21
+p phase -6544744
+end
+case formantosc_pulse FormantOsc 6000
+in note pm1 pm2
+out out slv
+p coarse 52
+p fine 64
+p kbt 1
+p timbre 51
+p pma1 127
+p pma2 0
+p phase 1643815
+end
+case formantosc_low FormantOsc 6000
+in note pm1 pm2
+out out slv
+p coarse 20
+p fine 100
+p kbt 0
+p timbre 3
+p pma1 0
+p pma2 90
+p phase 3759363
+end

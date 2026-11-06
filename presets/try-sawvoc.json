@@ -1,0 +1,285 @@
+{
+ "format": "syd-preset 1",
+ "id": "try-sawvoc",
+ "name": "SawVoc",
+ "credit": "Clavia (Micro Modular factory bank)",
+ "source": {
+  "file": "SawVoc.pch",
+  "format": "3.0",
+  "patchName": "SawVoc",
+  "url": "https://web.archive.org/web/20071012162304/http://www.clavia.se/nordmodular/Files/PCpatches/NM30Bank5.zip : SawVoc.pch"
+ },
+ "notes": "Source: https://web.archive.org/web/20071012162304/http://www.clavia.se/nordmodular/Files/PCpatches/NM30Bank5.zip : SawVoc.pch. Micro Modular factory patch (Clavia). The 3.0 file; MM30Bank1.zip has no SawVoc.",
+ "status": "exact",
+ "shipped": true,
+ "voices": {
+  "file": 1,
+  "micro": 1,
+  "default": 1
+ },
+ "synthesis": "per voice",
+ "bandMapOrigin": "3.0",
+ "carrier": "internal",
+ "blocks": [
+  {
+   "block": "MIDI",
+   "modules": [],
+   "fields": {
+    "midi.voices": 1,
+    "midi.bendRange": 1,
+    "midi.octaveShift": 2,
+    "arch.synthesis": 0
+   }
+  },
+  {
+   "block": "B4",
+   "modules": [
+    "FilterB1 (FilterB, type 87)"
+   ],
+   "fields": {
+    "vf.type": 1,
+    "vf.freqB": 28
+   }
+  },
+  {
+   "block": "C4",
+   "modules": [
+    "FilterB2 (FilterB, type 87)"
+   ],
+   "fields": {
+    "cf.type": 6,
+    "cf.freq": 63
+   }
+  },
+  {
+   "block": "B9",
+   "modules": [
+    "Vocoder1 (Vocoder, type 108)"
+   ],
+   "fields": {
+    "voc.band1": 1,
+    "voc.band2": 2,
+    "voc.band3": 3,
+    "voc.band4": 4,
+    "voc.band5": 5,
+    "voc.band6": 6,
+    "voc.band7": 7,
+    "voc.band8": 8,
+    "voc.band9": 9,
+    "voc.band10": 10,
+    "voc.band11": 11,
+    "voc.band12": 12,
+    "voc.band13": 13,
+    "voc.band14": 14,
+    "voc.band15": 15,
+    "voc.band16": 16,
+    "voc.level": 101,
+    "voc.emphasis": 1,
+    "voc.monitor": 0
+   }
+  },
+  {
+   "block": "O9",
+   "modules": [
+    "StereoChorus1 (StereoChorus, type 94)"
+   ],
+   "fields": {
+    "ch.on": 1,
+    "ch.detune": 71,
+    "ch.amount": 82
+   }
+  },
+  {
+   "block": "O5 post",
+   "modules": [
+    "Expander1 (Expander, type 105)"
+   ],
+   "fields": {
+    "gate.out.on": 1,
+    "gate.out.attack": 0,
+    "gate.out.release": 0,
+    "gate.out.threshold": 60,
+    "gate.out.ratio": 22,
+    "gate.out.gate": 0,
+    "gate.out.hold": 0,
+    "gate.out.link": 0,
+    "gate.out.position": 1
+   }
+  },
+  {
+   "block": "O11",
+   "modules": [
+    "2 outputs1 (2Output, type 4)"
+   ],
+   "fields": {
+    "out.level": 127
+   }
+  },
+  {
+   "block": "C6",
+   "modules": [
+    "LFOSlvC1 (LFOSlvC, type 28)"
+   ],
+   "fields": {
+    "lfo1.on": 1,
+    "lfo1.mode": 1,
+    "lfo1.slaveKind": 2,
+    "lfo1.rate": 91
+   }
+  },
+  {
+   "block": "C2",
+   "modules": [
+    "MasterOsc1 (MasterOsc, type 97)",
+    "OscSlvC1 (OscSlvC, type 11)",
+    "OscSlvC2 (OscSlvC, type 11)",
+    "OscSlvC3 (OscSlvC, type 11)",
+    "Mixer1 (Mixer (3), type 19)"
+   ],
+   "fields": {
+    "osc1.type": 1,
+    "osc1.coarse": 64,
+    "osc1.fine": 64,
+    "osc1.kbt": 1,
+    "route.osc1.pitch1.amount": 0,
+    "route.osc1.pitch1.src": 1,
+    "route.osc1.pitch2.amount": 0,
+    "route.osc1.pitch2.src": 0,
+    "slv1.type": 1,
+    "slv1.master": 0,
+    "slv1.detune": 64,
+    "slv1.fine": 64,
+    "slv2.type": 1,
+    "slv2.master": 0,
+    "slv2.detune": 64,
+    "slv2.fine": 60,
+    "slv3.type": 1,
+    "slv3.master": 0,
+    "slv3.detune": 64,
+    "slv3.fine": 68,
+    "vca.on": 0,
+    "cmix.type": 1,
+    "cmix.src1": 2,
+    "slv1.level": 127,
+    "cmix.src2": 3,
+    "slv2.level": 127,
+    "cmix.src3": 4,
+    "slv3.level": 127
+   }
+  }
+ ],
+ "knobsNotShown": [],
+ "knobs": [
+  {
+   "label": "Vibrato",
+   "nord": "K1: MasterOsc1 / pitch mod 1",
+   "targets": [
+    {
+     "field": "route.osc1.pitch1.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 0
+  },
+  {
+   "label": "Saw 2 Detune",
+   "nord": "K2: OscSlvC2 / detune coarse",
+   "targets": [
+    {
+     "field": "slv2.detune",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "Saw 3 Detune",
+   "nord": "K3: OscSlvC3 / detune coarse",
+   "targets": [
+    {
+     "field": "slv3.detune",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 64
+  },
+  {
+   "label": "Vibrato Rate",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "lfo1.rate",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 91
+  },
+  {
+   "label": "Voice Highpass",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "vf.freqB",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 28
+  },
+  {
+   "label": "Carrier Highpass",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "cf.freq",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 63
+  },
+  {
+   "label": "Chorus Amount",
+   "nord": "added",
+   "targets": [
+    {
+     "field": "ch.amount",
+     "min": 0,
+     "max": 127
+    }
+   ],
+   "value": 82
+  }
+ ],
+ "morph": {
+  "label": "Vibrato",
+  "nord": "not assigned",
+  "value": 0,
+  "midi": "cc1",
+  "targets": [
+   {
+    "field": "route.osc1.pitch1.amount",
+    "range": 40,
+    "law": "tab32",
+    "min": 0,
+    "max": 127,
+    "nord": "MasterOsc1 / pitch mod 1"
+   },
+   {
+    "field": "lfo1.rate",
+    "range": 13,
+    "law": "tab1",
+    "min": 0,
+    "max": 127,
+    "nord": "LFOSlvC1 / rate"
+   }
+  ]
+ },
+ "ignored": [],
+ "inputTrimDb": 0.0,
+ "outputTrimDb": 0.2
+}
