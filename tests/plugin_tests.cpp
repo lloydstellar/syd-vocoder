@@ -1,4 +1,4 @@
-// Plugin-level checks on syd::SydVocoderProcessor (no host): the 20 programs and the "Try:" candidates in their order,
+// Plugin-level checks on syd::SydVocoderProcessor (no host): the 21 programs in their order,
 // every program loads its preset at the next block, a preset change keeps VOICES, INPUT and
 // OUTPUT and applies the preset's level trims, a saved state reloads to the same patch values
 // (preset id, knobs, Morph and the fixed controls) and an old state keeps its level, Morph
@@ -8,7 +8,6 @@
 
 #include <cmath>
 #include <cstdio>
-#include <iterator>
 #include <limits>
 #include <memory>
 
@@ -64,14 +63,9 @@ int main()
     auto a = std::make_unique<syd::SydVocoderProcessor>();
     a->prepareToPlay (48000.0, 256);
     expect (a->presetLoadErrors().isEmpty(), "all shipped presets load");
-    // 20 shipped presets, Deep Vocoder first, then by name
+    // 21 shipped presets, Deep Vocoder first, then by name
     // (case-insensitive); the chosen candidates lost their "Try: " prefix, their ids stay.
-    // After them the candidates offered for testing, named "Try: <name>", in a fixed order.
-    const char* tryIds[] = { "try-vocoderstarter", "try-vocodersuperb", "try-multivoc", "try-basicvocoder-peck",
-                             "try-voccarrierswitch" };
-    constexpr int numTry = static_cast<int> (std::size (tryIds));
-    expect (a->getNumPrograms() == 20 + numTry && a->numPresets() == 20 + numTry,
-            "20 programs plus the candidates = the shipped presets");
+    expect (a->getNumPrograms() == 21 && a->numPresets() == 21, "21 programs = the shipped presets");
     // A fresh instance plays Deep Vocoder (program 0).
     expect (a->getCurrentProgram() == 0 && a->preset (0)->id == "wp-vocoder" && a->preset (0)->name == "Deep Vocoder"
                 && a->preset (0)->credit == "Lloyd Stellar",
@@ -87,16 +81,16 @@ int main()
     expect (a->loadedPatch().midiVoices == 4, "a fresh instance plays 4 voices");
     {
         const char* order[] = { "wp-vocoder", "2vocringmod", "basic-vocoder", "try-chordvoc", "cylon-vocoder",
-                                "try-harmonysisters", "keyedvocoder", "try-manhattantrans", "noise-choir",
+                                "try-harmonysisters", "keyedvocoder", "try-manhattantrans", "try-multivoc", "noise-choir",
                                 "try-noisevoc", "try-pulsevoc", "try-robotvoc", "try-sawvoc", "squares", "unvoiced",
                                 "try-unvoicedvocoder02", "vc-wan-vocoder2", "try-vocalencoder03", "vocoder-2",
                                 "try-wierdaccent" };
         const char* names[] = { "Deep Vocoder", "2vocringmod", "BasicVocoder", "ChordVoc", "cylon vocoder",
-                                "HarmonySisters", "keyedvocoder", "ManhattanTrans", "Noise Choir", "NoiseVoc",
+                                "HarmonySisters", "keyedvocoder", "ManhattanTrans", "MultiVoc", "Noise Choir", "NoiseVoc",
                                 "PulseVoc", "RobotVoc", "SawVoc", "Squares", "unvoiced", "UnvoicedVocoder02",
                                 "VC_WanVocoder2", "VocalEncoder03", "Vocoder 2", "WierdAccent" };
-        bool same = a->numPresets() == 20 + numTry, named = same, sorted = true, unique = true, calibrated = true;
-        for (int i = 0; i < a->numPresets() && i < 20; ++i)
+        bool same = a->numPresets() == 21, named = same, sorted = true, unique = true, calibrated = true;
+        for (int i = 0; i < a->numPresets() && i < 21; ++i)
         {
             const auto* p = a->preset (i);
             same = same && p->id == order[i];
@@ -109,18 +103,9 @@ int main()
         }
         expect (same, "program order: Deep Vocoder, then the others by name");
         expect (named, "program names, without \"Try: \"");
-        expect (sorted, "programs 2..20 sorted by name, case-insensitive");
+        expect (sorted, "programs 2..21 sorted by name, case-insensitive");
         expect (unique, "no two shipped presets share a name");
         expect (calibrated, "every shipped preset has measured level trims");
-        bool tries = true;
-        for (int k = 0; k < numTry && 20 + k < a->numPresets(); ++k)
-        {
-            const auto* p = a->preset (20 + k);
-            tries = tries && p->id == tryIds[k] && p->name.rfind ("Try: ", 0) == 0 && p->calibrated;
-            for (int j = 0; j < 20 + k; ++j)
-                tries = tries && ! juce::String (a->preset (j)->name).equalsIgnoreCase (juce::String (p->name));
-        }
-        expect (tries, "the candidates follow, named \"Try: \", calibrated, in their order");
     }
 
     // Hardware: Micro by default; the latency follows the mode (reported on the message thread).

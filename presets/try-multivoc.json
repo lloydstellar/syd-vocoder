@@ -1,7 +1,7 @@
 {
  "format": "syd-preset 1",
  "id": "try-multivoc",
- "name": "Try: MultiVoc",
+ "name": "MultiVoc",
  "credit": "Rob Hordijk",
  "source": {
   "file": "MultiVoc.pch",

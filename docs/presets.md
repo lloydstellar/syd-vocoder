@@ -1,6 +1,6 @@
 # Preset files
 
-The presets are Nord Modular vocoder patches converted to raw Nord values for the fixed chain, plus a few of our own. Twenty ship in the plugin; the other files in `presets/` have `"shipped": false` and are kept because the tests parse and render them. The converter that writes these files from the original `.pch` patches is internal tooling and not part of this repository.
+The presets are Nord Modular vocoder patches converted to raw Nord values for the fixed chain, plus a few of our own. Twenty-one ship in the plugin; the other files in `presets/` have `"shipped": false` and are kept because the tests parse and render them. The converter that writes these files from the original `.pch` patches is internal tooling and not part of this repository.
 
 ## Files
 

@@ -7,6 +7,7 @@ cylon-vocoder
 try-harmonysisters
 keyedvocoder
 try-manhattantrans
+try-multivoc
 noise-choir
 try-noisevoc
 try-pulsevoc
@@ -19,8 +20,3 @@ vc-wan-vocoder2
 try-vocalencoder03
 vocoder-2
 try-wierdaccent
-try-vocoderstarter
-try-vocodersuperb
-try-multivoc
-try-basicvocoder-peck
-try-voccarrierswitch

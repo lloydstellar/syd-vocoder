@@ -12,7 +12,7 @@
  },
  "notes": "Source: https://electro-music.org/nm_classic/011_1_patches/Maarel_Kees_van_der/VocCarrierSwitch.pch. Three saws (root, octave, a fifth above); when you stop singing, a crossfade steered by the envelope of the voice lets the synth itself through. The patch's carrier switch can also take the right input as the carrier; this preset keeps the internal synth. (c) 1999 Kees van der Maarel\n\nWebsite: http://home.kabelfoon.nl/~maarel",
  "status": "exact",
- "shipped": true,
+ "shipped": false,
  "voices": {
   "file": 4,
   "micro": 1,

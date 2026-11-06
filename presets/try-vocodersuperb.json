@@ -11,7 +11,7 @@
  },
  "notes": "Source: https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder02/VocoderSuperb.pch. The design that Vocoder02 extends: highpass, EQ and gain on the voice, a SpectralOsc carrier, a compressor, an envelope and a filter after the vocoder. The patch has its chorus bypassed, so the preset has no chorus. Copyright 1999, Klaus Haaning\nwww.amp-studio.dk\n\nA basic vocoder patch (perhaps with a touch of Yellow Magic Orchestra...)\nThe settings of Eq, compressor and audio VCA should be adjusted with the input\nsignal to get the best results.\n\n(It is the question of this in guinine work WB)",
  "status": "exact",
- "shipped": true,
+ "shipped": false,
  "voices": {
   "file": 4,
   "micro": 1,

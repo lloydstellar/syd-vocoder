@@ -11,7 +11,7 @@
  },
  "notes": "Source: https://electro-music.org/nm_classic/011_2_CategoriesArchive/LineIn/Vocoder02/VocoderStarter.pch. A teaching patch: a low and a high pulse with a key-following PWM plus noise for the unvoiced sounds, an envelope and an EQ after the vocoder. (c) 1998 Wizoo\n\nPatch programmed by Peter Gorges\n\nSimple Vocoder using Low and High Voice plus Unvoiced (Noise).\nChorus Effect by PWM\n\nUse this patch as a starting point for your own vocoder creations",
  "status": "exact",
- "shipped": true,
+ "shipped": false,
  "voices": {
   "file": 8,
   "micro": 1,

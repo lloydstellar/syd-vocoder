@@ -14,7 +14,7 @@ Syd Vocoder rebuilds the sound of the Nord Modular vocoder as closely as it can:
 
 - VST3 instrument for Windows, macOS and Linux. MIDI plays the internal carrier synth; the voice comes in through the sidechain or the main input.
 - The vocoder, carrier oscillators, envelopes and effects in 24-bit fixed point, each block checked by tests against reference vectors with 0 bits of difference.
-- 20 presets based on Nord Modular vocoder patches of the late 1990s and a few of our own, each crediting its author, plus candidate presets named "Try: ..." that are being tested. Levels are calibrated: at the default output, a loud and dynamic voice makes every preset peak between -6 and -3 dBTP.
+- 21 presets based on Nord Modular vocoder patches of the late 1990s and a few of our own, each crediting its author. Levels are calibrated: at the default output, a loud and dynamic voice makes every preset peak between -6 and -3 dBTP.
 - Seven knobs and a Morph knob per preset, with the Nord's knob and morph behaviour and its parameter glide. Morph follows aftertouch or the mod wheel where the patch says so.
 - Up to 32 voices (16 in presets that run a vocoder per voice), with Nord-style voice allocation, drones and sustain pedal.
 - Micro hardware mode: a model of the Micro Modular's 16-bit input converter (filter, clipping, noise) and 18-bit output converter. INPUT sets how hard you drive it.
@@ -36,7 +36,7 @@ You need CMake 3.25 or newer and a C++20 compiler. JUCE 9.0.5 is downloaded duri
 
 Syd Vocoder is made by Lloyd Stellar: [lloydstellar.nl](https://lloydstellar.nl).
 
-The presets are based on Nord Modular vocoder patches shared by their authors in the late 1990s and early 2000s: Roland Kuit and Kees van der Maarel, jsd, Skeleton, James J. Clark, Wan Kemper, krc, Tommi Lindell, the Micro Modular factory bank by Clavia, and authors whose names were not in the patches. Each preset names its author. Deep Vocoder and Noise Choir are by Lloyd Stellar. The candidate presets are based on patches by Peter Gorges, Klaus Haaning, Rob Hordijk, David Peck and Kees van der Maarel.
+The presets are based on Nord Modular vocoder patches shared by their authors in the late 1990s and early 2000s: Roland Kuit and Kees van der Maarel, jsd, Skeleton, James J. Clark, Wan Kemper, krc, Tommi Lindell, Rob Hordijk, the Micro Modular factory bank by Clavia, and authors whose names were not in the patches. Each preset names its author. Deep Vocoder and Noise Choir are by Lloyd Stellar.
 
 Built with [JUCE](https://juce.com) under its AGPLv3 licence option.
 

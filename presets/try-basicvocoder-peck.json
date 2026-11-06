@@ -12,7 +12,7 @@
  },
  "notes": "Source: https://electro-music.org/nm_classic/011_1_patches/Peck_David/BasicVocoder.pch. Not the BasicVocoder by jsd. Three slaves through a stereo chorus before the vocoder, the dry chord mixed in, and the output opened by the envelope of the voice, so the chord can drone and only sounds while you sing.",
  "status": "exact",
- "shipped": true,
+ "shipped": false,
  "voices": {
   "file": 1,
   "micro": 1,
