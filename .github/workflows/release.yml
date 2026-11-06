@@ -171,6 +171,8 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           name: Syd Vocoder ${{ github.ref_name }}
+          # Tags with a suffix (v1.0.0-beta.1) are test builds: marked as pre-release.
+          prerelease: ${{ contains(github.ref_name, '-') }}
           files: |
             dist/SydVocoder-*-windows-x64.zip
             dist/SydVocoder-*-macos-universal.zip
