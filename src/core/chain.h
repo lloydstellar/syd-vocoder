@@ -141,7 +141,7 @@ public:
     // Ramp slots of the web archive blocks (chain_archive.cpp), at the end of the slot table.
     static constexpr int archiveRampSlots = 24;
     // Ramp slots of the later candidate blocks (chain_more.cpp), after all others.
-    static constexpr int moreRampSlots = 8;
+    static constexpr int moreRampSlots = 19;
 
 private:
     struct Voice
@@ -185,6 +185,7 @@ private:
         SampleHold subSh[2];   // C13 sub-octave squares: two toggles (later candidates)
         Word subInv[2] {};     // their LogicInv outputs (control rate, held)
         Smooth vcaSm;          // vca.module = smooth gate: the Smooth of the VCA's gate
+        StereoChorus cch { 0u }; // C14 carrier chorus
         VocoderSynthesis syn;
         // Control-rate outputs (held between ticks) and the oscillators' Slv words.
         Word lfoOut[2] {}, menvOut = 0, vcaOut = 0, postOut = 0, portOut = 0;
@@ -217,6 +218,7 @@ private:
         Word dryEnvOut = 0;
         FilterC ofcF;
         EqMid oeq; // oeq.on: the output EqMid (later candidates)
+        Switch14 osw; // O16: the 1-4Switch (later candidates)
     };
     static constexpr int numOuts = maxPerVoiceVoices;
 
@@ -326,6 +328,10 @@ private:
     FilterA vfA;          // B4 FilterA
     LevAdd subAdd[2];     // C13: the LevAdd of each toggle (stateless)
     GainControl vcaGc;    // C5 as a GainControl (stateless)
+    EqShelving vsh[2];    // B5b voice shelving
+    Mixer3 cchMix;        // C14: the sum of the carrier chorus outputs (stateless)
+    GainControl ogc;      // O16 GainControl (stateless)
+    std::array<Word, maxPerVoiceVoices> carIn {}; // each section's carrier into the synthesis (dry.source carrier)
     Word carrierVca (Word s, const Voice& v) const noexcept;
     void applyMoreParams (const Patch& p, bool force) noexcept;
     void resetMore() noexcept;

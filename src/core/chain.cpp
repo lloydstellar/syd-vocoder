@@ -951,6 +951,9 @@ void Chain::reset (uint32_t seed) noexcept
         v.slvC[3].reset (phs);
         v.slvB[3].reset (phs);
     }
+    // Later candidates: the C14 carrier chorus phase per voice, appended.
+    for (auto& v : voice)
+        v.cch.reset ((next() >> 8) & 0xffffff);
     resetArchive();
     resetMore();
     setLfoKinds(); // slave LFOs: kind, then the start phase
@@ -1274,6 +1277,12 @@ Word Chain::voiceCarrier (int i) noexcept
         const Word un = cur.vuvNoiseDirect != 0 ? nz : uvMix.processSample (nz, nz, nz);
         s = cur.vuvSwap != 0 ? uvXf.processSample (un, s, uvCtl) : uvXf.processSample (s, un, uvCtl);
     }
+    if (cur.cchOn != 0)
+    {
+        // C14 carrier chorus (later candidates): its two outputs summed in a Mixer (3).
+        const auto y = v.cch.processSample (s);
+        s = cchMix.processSample (y.left, y.right, 0);
+    }
 
     const bool vca = cur.vcaOn != 0;
     if (vca && cur.vcaPosition == pv::vcaBeforeFilter)
@@ -1342,7 +1351,8 @@ StereoWord Chain::outputChain (OutBlocks& ob, const Voice& v, Word postOut, Word
         Word dry = cur.drySource == pv::dryProcessed ? processed
                    : cur.drySource == pv::dryFilterE
                        ? dryF[sec].processSample (nordL, noteSignal (static_cast<int> (sec)), 0, 0, 0)
-                       : nordL;
+                   : cur.drySource == pv::dryCarrier ? carIn[sec] // later candidates
+                                                     : nordL;
         for (int k = 0; k < std::min (cur.dryHpStages, 2); ++k)
             dry = ob.dryHp[k].processSample (dry).hp; // candidate: FilterC highpasses on the dry path
         dry = dryGainProc.process (dry);
@@ -1353,6 +1363,10 @@ StereoWord Chain::outputChain (OutBlocks& ob, const Voice& v, Word postOut, Word
         const Word a = cur.dryWetFirst != 0 ? x : dry, b = cur.dryWetFirst != 0 ? dry : x;
         x = cur.dryMode == pv::dryXFade ? dryXf.processSample (a, b, 0) : dryMix.processSample (a, b, 0);
     }
+    if (cur.oswOn != 0)
+        x = ob.osw.processSample (x); // O16 (later candidates): the 1-4Switch's selected output
+    if (cur.ogcOn != 0)
+        x = ogc.processSample (x, routeValue (Route { .src = cur.ogcCtl }, v)); // then the GainControl
     if (cur.shelfPosition == pv::shelfOutput)
         x = ob.shelf.processSample (x);
     if (cur.postOn != 0 && cur.postPosition == pv::postAfterShelf)
@@ -1444,6 +1458,9 @@ StereoWord Chain::processSample (Word inL, Word inR) noexcept
         m = eq.processSample (m);
     if (cur.vgPosition != 0)
         m = vgGain.process (m); // candidate: B3 after B5 (Vocoder02)
+    for (int k = 0; k < 2; ++k)
+        if (cur.vshOn[static_cast<std::size_t> (k)] != 0)
+            m = vsh[k].processSample (m); // B5b voice shelving (later candidates)
     if (cur.foldOn != 0)
         m = fold.processSample (m, m); // B6: WaveWrap with its mod input on its own input (Cylon)
     m = vgPost.process (m); // web archive candidates: gain after B5/B6 (unity by default)
@@ -1512,6 +1529,7 @@ StereoWord Chain::processSample (Word inL, Word inR) noexcept
         Word c = cur.polyMixOn != 0 ? polyMix.processSample (polyIn, polyIn, 0) : polyIn; // L = R
         if (extUsed)
             c = satAdd (c, ext);
+        carIn[0] = c;
         Word y = sharedSyn.processAudio (c, latch);
         if (monitor)
             y = m;
@@ -1533,6 +1551,7 @@ StereoWord Chain::processSample (Word inL, Word inR) noexcept
             Word c = synthOn ? carSynth.process (voiceCarrier (i)) : 0;
             if (extUsed)
                 c = satAdd (c, ext);
+            carIn[static_cast<std::size_t> (i)] = c;
             Word y = v.syn.processAudio (c, latch);
             if (monitor)
                 y = m;

@@ -304,3 +304,14 @@ vf.freqA
 sub.offsetA
 sub.offsetB
 vca.smooth
+vsh1.freq
+vsh1.gain
+vsh1.inLevel
+vsh2.freq
+vsh2.gain
+vsh2.inLevel
+cch.detune
+cch.amount
+cch.levelL
+cch.levelR
+osw.level

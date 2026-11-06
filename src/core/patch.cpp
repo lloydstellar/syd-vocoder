@@ -225,6 +225,14 @@ const Field fields[] = {
     FI ("sub.offsetA", p.subOffset[0]), FI ("sub.unipolarA", p.subUnipolar[0]), FI ("sub.levelA", p.subLevel[0]),
     FI ("sub.offsetB", p.subOffset[1]), FI ("sub.unipolarB", p.subUnipolar[1]), FI ("sub.levelB", p.subLevel[1]),
     FI ("vca.smooth", p.vcaSmooth), FI ("vca.shift", p.vcaShift),
+    FI ("vsh1.on", p.vshOn[0]), FI ("vsh1.freq", p.vshFreq[0]), FI ("vsh1.gain", p.vshGain[0]),
+    FI ("vsh1.mode", p.vshMode[0]), FI ("vsh1.inLevel", p.vshInLevel[0]),
+    FI ("vsh2.on", p.vshOn[1]), FI ("vsh2.freq", p.vshFreq[1]), FI ("vsh2.gain", p.vshGain[1]),
+    FI ("vsh2.mode", p.vshMode[1]), FI ("vsh2.inLevel", p.vshInLevel[1]),
+    FI ("cch.on", p.cchOn), FI ("cch.detune", p.cchDetune), FI ("cch.amount", p.cchAmount),
+    FI ("cch.levelL", p.cchLevelL), FI ("cch.levelR", p.cchLevelR),
+    FI ("osw.on", p.oswOn), FI ("osw.level", p.oswLevel), FI ("ogc.on", p.ogcOn), FI ("ogc.shift", p.ogcShift),
+    FI ("ogc.ctl", p.ogcCtl),
 };
 
 #undef FI

@@ -117,3 +117,21 @@ out out
 p offset 0
 p unipolar 0
 end
+case switch14_127 Switch14 6000
+in in
+out out
+p level 127
+p mute 0
+end
+case switch14_90 Switch14 6000
+in in
+out out
+p level 90
+p mute 0
+end
+case switch14_mute Switch14 6000
+in in
+out out
+p level 127
+p mute 1
+end

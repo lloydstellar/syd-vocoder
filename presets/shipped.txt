@@ -22,3 +22,4 @@ try-wierdaccent
 try-vocoderstarter
 try-vocodersuperb
 try-multivoc
+try-basicvocoder-peck

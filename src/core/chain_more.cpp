@@ -15,6 +15,8 @@ enum MoreSlot
 {
     mNshelfFreq, mNshelfGain, mNshelfIn, mOeqIn,
     mVfAFreq, mSubOffsetA, mSubOffsetB, mVcaSmooth,
+    mVsh1Freq, mVsh1Gain, mVsh1In, mVsh2Freq, mVsh2Gain, mVsh2In, mCchDetune, mCchAmount, mCchLevelL, mCchLevelR,
+    mOswLevel,
     numMoreSlots
 };
 
@@ -25,7 +27,10 @@ static_assert (numMoreSlots == Chain::moreRampSlots);
 const char* moreRampSlotName (int a) noexcept
 {
     static const char* names[numMoreSlots] = { "nshelf.freq", "nshelf.gain", "nshelf.inLevel", "oeq.inLevel",
-                                               "vf.freqA", "sub.offsetA", "sub.offsetB", "vca.smooth" };
+                                               "vf.freqA", "sub.offsetA", "sub.offsetB", "vca.smooth",
+                                               "vsh1.freq", "vsh1.gain", "vsh1.inLevel", "vsh2.freq", "vsh2.gain",
+                                               "vsh2.inLevel", "cch.detune", "cch.amount", "cch.levelL", "cch.levelR",
+                                               "osw.level" };
     return a >= 0 && a < numMoreSlots ? names[a] : "";
 }
 
@@ -58,6 +63,25 @@ void Chain::applyMoreParams (const Patch& p, bool force) noexcept
             subAdd[k].setParams (p.subOffset[u], p.subUnipolar[u]);
     }
     if (CH (vcaShift)) vcaGc.setShift (p.vcaShift);
+    for (int k = 0; k < 2; ++k)
+    {
+        const auto u = static_cast<std::size_t> (k);
+        if (CH (vshFreq[u])) vsh[k].setParam (EqShelving::freq, p.vshFreq[u]);
+        if (CH (vshGain[u])) vsh[k].setParam (EqShelving::gain, p.vshGain[u]);
+        if (CH (vshMode[u])) vsh[k].setParam (EqShelving::shelving, p.vshMode[u]);
+        if (CH (vshInLevel[u])) vsh[k].setParam (EqShelving::inputLevel, p.vshInLevel[u]);
+    }
+    for (auto& v : voice)
+    {
+        if (CH (cchDetune)) v.cch.setParam (StereoChorus::detune, p.cchDetune);
+        if (CH (cchAmount)) v.cch.setParam (StereoChorus::amount, p.cchAmount);
+    }
+    if (CH (cchLevelL)) cchMix.setParam (Mixer3::level1, p.cchLevelL);
+    if (CH (cchLevelR)) cchMix.setParam (Mixer3::level2, p.cchLevelR);
+    if (force) cchMix.setParam (Mixer3::level3, 0);
+    for (auto& ob : outs)
+        if (CH (oswLevel)) ob.osw.setLevel (p.oswLevel);
+    if (CH (ogcShift)) ogc.setShift (p.ogcShift);
     for (auto& v : voice)
         if (CH (vcaSmooth)) v.vcaSm.setTime (p.vcaSmooth);
     for (auto& v : voice)
@@ -80,6 +104,9 @@ void Chain::applyMoreParams (const Patch& p, bool force) noexcept
 void Chain::resetMore() noexcept
 {
     vfA.reset();
+    vsh[0].reset();
+    vsh[1].reset();
+    carIn.fill (0);
     for (auto& v : voice)
     {
         v.noiseShelf.reset();
@@ -105,6 +132,17 @@ int Chain::moreRampShift (int a) const noexcept
         case mSubOffsetA:
         case mSubOffsetB: return p.subOn != 0 ? 4 : 0;                    // LevAdd Offset 4
         case mVcaSmooth: return p.vcaOn != 0 && p.vcaModule == pv::envSmoothGate ? 5 : 0; // Smooth Time 5
+        case mVsh1Freq:
+        case mVsh1Gain:
+        case mVsh1In: return p.vshOn[0] != 0 ? 5 : 0; // EqShelving: Freq, Gain, Input Lvl 5
+        case mVsh2Freq:
+        case mVsh2Gain:
+        case mVsh2In: return p.vshOn[1] != 0 ? 5 : 0;
+        case mCchDetune:
+        case mCchAmount: return p.cchOn != 0 ? 4 : 0;  // StereoChorus: Detune, Amount 4
+        case mCchLevelL:
+        case mCchLevelR: return p.cchOn != 0 ? 5 : 0;  // Mixer (3) levels 5
+        case mOswLevel: return p.oswOn != 0 ? 4 : 0;   // 1-4Switch level 4
         default: return 0;
     }
 }
@@ -122,6 +160,17 @@ Word Chain::moreRampTarget (int a) const noexcept
         case mSubOffsetA:
         case mSubOffsetB: return subAdd[a - mSubOffsetA].word();
         case mVcaSmooth: return v.vcaSm.word();
+        case mVsh1Freq:
+        case mVsh1Gain:
+        case mVsh1In: return vsh[0].word (nshelfParam[a - mVsh1Freq]);
+        case mVsh2Freq:
+        case mVsh2Gain:
+        case mVsh2In: return vsh[1].word (nshelfParam[a - mVsh2Freq]);
+        case mCchDetune: return v.cch.word (StereoChorus::detune);
+        case mCchAmount: return v.cch.word (StereoChorus::amount);
+        case mCchLevelL: return cchMix.word (Mixer3::level1);
+        case mCchLevelR: return cchMix.word (Mixer3::level2);
+        case mOswLevel: return outs[0].osw.word();
         default: return 0;
     }
 }
@@ -146,6 +195,23 @@ void Chain::moreRampWrite (int a, Word w) noexcept
         case mVcaSmooth:
             for (auto& v : voice)
                 v.vcaSm.setWord (w);
+            break;
+        case mVsh1Freq:
+        case mVsh1Gain:
+        case mVsh1In: vsh[0].setWord (nshelfParam[a - mVsh1Freq], w); break;
+        case mVsh2Freq:
+        case mVsh2Gain:
+        case mVsh2In: vsh[1].setWord (nshelfParam[a - mVsh2Freq], w); break;
+        case mCchDetune:
+        case mCchAmount:
+            for (auto& v : voice)
+                v.cch.setWord (a == mCchDetune ? StereoChorus::detune : StereoChorus::amount, w);
+            break;
+        case mCchLevelL: cchMix.setWord (Mixer3::level1, w); break;
+        case mCchLevelR: cchMix.setWord (Mixer3::level2, w); break;
+        case mOswLevel:
+            for (auto& ob : outs)
+                ob.osw.setWord (w);
             break;
         default: break;
     }

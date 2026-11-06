@@ -114,8 +114,9 @@ enum { envAdsr = 0, envModEnv = 1, envSmoothGate = 2 };
 enum { portOff = 0, portA = 1, portB = 2 };
 // dry.mode
 enum { dryOff = 0, dryXFade = 1, dryMixer3 = 2 };
-// dry.source (dryFilterE: the raw voice through a FilterE, web archive candidates)
-enum { dryRaw = 0, dryProcessed = 1, dryFilterE = 2 };
+// dry.source (dryFilterE: the raw voice through a FilterE, web archive candidates; dryCarrier:
+// the section's carrier as it enters the vocoder synthesis, more candidate presets)
+enum { dryRaw = 0, dryProcessed = 1, dryFilterE = 2, dryCarrier = 3 };
 // slvN.master (slaveNoMaster: Mst unpatched, reads the default master word 0x01C20C, web archive presets)
 enum { slaveOsc1 = 0, slaveOsc2 = 1, slaveNoMaster = 2 };
 // vef.tap: after B3 (0) or after vg.postGain (1, web archive candidates)
@@ -499,6 +500,15 @@ struct Patch
     int subOn = 0, subTrig = pv::csrcSlv1;
     std::array<int, 2> subOffset { 64, 64 }, subUnipolar { 0, 0 }, subLevel { 127, 127 };
     int vcaSmooth = 64, vcaShift = 0;
+    // BasicVocoder (David Peck): B5b voice shelving, two EqShelving (type 104) in series on the
+    // voice after B5 (and B3 at vg.position 1), before B6. C14 carrier chorus, per voice: a
+    // StereoChorus (94) on the carrier after the mixer (and C12, C8), before C5 and C4, its two
+    // outputs summed in a Mixer (3) at cchLevelL and cchLevelR. dry.source = pv::dryCarrier. O16,
+    // per output section after O2: a 1-4Switch (88) whose selected output carries the signal at
+    // oswLevel, then a GainControl (44, Lvl Shift ogcShift) whose control is route source ogcCtl.
+    std::array<int, 2> vshOn { 0, 0 }, vshFreq { 60, 60 }, vshGain { 64, 64 }, vshMode { 0, 0 }, vshInLevel { 127, 127 };
+    int cchOn = 0, cchDetune = 64, cchAmount = 64, cchLevelL = 127, cchLevelR = 127;
+    int oswOn = 0, oswLevel = 127, ogcOn = 0, ogcShift = 0, ogcCtl = pv::srcNone;
 
     bool operator== (const Patch&) const = default;
 };

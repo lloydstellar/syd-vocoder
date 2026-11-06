@@ -175,6 +175,62 @@ inline Patch multiVoc()
     return p;
 }
 
+// BasicVocoder.pch by David Peck (3.0, all in the poly area): Input L and R in a Mixer3 (in2 113,
+// in3 113); EqShelving 48 (low, in 127; its gain 64 is moved to 50 by morph group 2 at its
+// stored 63, range -28) and EqShelving 83 (high, gain 64, in 110) on the voice; an EnvFollower
+// (0/38) on the mix. MasterOsc (KBT on) with three OscSlvC (52/58, 64/64, 71/70) in a Mixer3
+// 127 / 120 / 110, a StereoChorus 99 / 127 summed back in a Mixer3 (127, 127), an EqShelving 83
+// (high, gain 64, in 115). Vocoder bands down one, Level 77, emphasis on. X-Fade 124 of the
+// carrier (in1) and the vocoder (in2), a 1-4Switch (output 1, level 127), a GainControl (Lvl
+// Shift off) on the voice envelope, 2Output 110. Morph group 1 (both high shelf gains) is
+// applied by the preset, not part of this base patch. Bend 2.
+inline Patch basicVocoderPeck()
+{
+    Patch p;
+    p.ioVoiceInput = pv::voiceStereo;
+    p.modMix = pv::modMixer3;
+    p.modMixerSrc = { pv::modSrcOff, pv::modSrcVoiceL, pv::modSrcVoiceR };
+    p.modMixerLevel = { 127, 113, 113 };
+    p.vefAttack = 0;
+    p.vefRelease = 38;
+    p.midiBendRange = 2;
+    p.vshOn = { 1, 1 };
+    p.vshFreq = { 48, 83 };
+    p.vshGain = { 50, 64 };
+    p.vshMode = { 0, 1 };
+    p.vshInLevel = { 127, 110 };
+    p.osc1 = OscParams { .type = pv::oscMaster, .coarse = 64, .fine = 64, .kbt = 1 };
+    p.slv[0] = SlaveParams { .type = pv::slvSaw, .master = 0, .detune = 52, .fine = 58, .level = 127 };
+    p.slv[1] = SlaveParams { .type = pv::slvSaw, .master = 0, .detune = 64, .fine = 64, .level = 120 };
+    p.slv[2] = SlaveParams { .type = pv::slvSaw, .master = 0, .detune = 71, .fine = 70, .level = 110 };
+    p.cmixType = pv::cmixMixer3;
+    p.cmixSrc = { pv::csrcSlv1, pv::csrcSlv2, pv::csrcSlv3 };
+    p.vcaOn = 0;
+    p.cchOn = 1;
+    p.cchDetune = 99;
+    p.cchAmount = 127;
+    p.cchLevelL = 127;
+    p.cchLevelR = 127;
+    p.shelfPosition = pv::shelfCarrier;
+    p.shelfFreq = 83;
+    p.shelfGain = 64;
+    p.shelfMode = 1;
+    p.shelfInLevel = 115;
+    p.vocBands = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+    p.vocLevel = 77;
+    p.vocEmphasis = 1;
+    p.dryMode = pv::dryXFade;
+    p.drySource = pv::dryCarrier;
+    p.dryXFade = 124;
+    p.oswOn = 1;
+    p.oswLevel = 127;
+    p.ogcOn = 1;
+    p.ogcShift = 0;
+    p.ogcCtl = pv::srcVoiceEnv;
+    p.outLevel = 110;
+    return p;
+}
+
 using MoreFixtureFn = Patch (*)();
 
 inline MoreFixtureFn moreFixtureForPreset (std::string_view id)
@@ -183,6 +239,7 @@ inline MoreFixtureFn moreFixtureForPreset (std::string_view id)
     if (id == "try-vocoderstarter") return vocoderStarter;
     if (id == "try-vocodersuperb") return vocoderSuperb;
     if (id == "try-multivoc") return multiVoc;
+    if (id == "try-basicvocoder-peck") return basicVocoderPeck;
     return nullptr;
 }
 
@@ -192,6 +249,7 @@ inline MoreFixtureFn moreFixtureForCase (std::string_view caseName)
     if (caseName == "preset_try_vocoderstarter") return vocoderStarter;
     if (caseName == "preset_try_vocodersuperb") return vocoderSuperb;
     if (caseName == "preset_try_multivoc") return multiVoc;
+    if (caseName == "preset_try_basicvocoder_peck") return basicVocoderPeck;
     return nullptr;
 }
 } // namespace syd::fixtures
