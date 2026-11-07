@@ -94,7 +94,12 @@ if [ "$OS" = macos ]; then
     mkdir -p "$PKGTMP/root/Library/Audio/Plug-Ins/VST3" "$PKGTMP/packages" "$PKGTMP/resources"
     mv "$STAGE/$TOP/Syd Vocoder.vst3" "$PKGTMP/root/Library/Audio/Plug-Ins/VST3/"
     pkgbuild --analyze --root "$PKGTMP/root" "$PKGTMP/component.plist"
-    /usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" "$PKGTMP/component.plist"
+    # pkgbuild may not list a .vst3 as a bundle at all; then nothing can be relocated.
+    n=0
+    while /usr/libexec/PlistBuddy -c "Print :$n" "$PKGTMP/component.plist" >/dev/null 2>&1; do
+        /usr/libexec/PlistBuddy -c "Set :$n:BundleIsRelocatable false" "$PKGTMP/component.plist"
+        n=$((n + 1))
+    done
     pkgbuild --root "$PKGTMP/root" --component-plist "$PKGTMP/component.plist" \
         --identifier com.lloydstellar.sydvocoder.vst3 --version "$VERSION" --install-location / \
         --scripts packaging/macos/scripts "$PKGTMP/packages/SydVocoder-vst3.pkg"
