@@ -1,28 +1,56 @@
-Syd Vocoder for macOS (VST3, Apple silicon and Intel)
-=====================================================
+Syd Vocoder for macOS (VST3, Apple silicon and Intel, macOS 11 or newer)
+=======================================================================
 
 Install
 -------
 
-1. Close your DAW.
-2. Copy the folder "Syd Vocoder.vst3" to one of these folders:
+1. Close your DAW (Ableton Live, for example).
 
-       ~/Library/Audio/Plug-Ins/VST3/     (only for your user account)
-       /Library/Audio/Plug-Ins/VST3/      (for all users, needs an administrator password)
+2. Double-click "Install Syd Vocoder.pkg".
 
-   In the Finder, press Cmd+Shift+G and type the path to open it.
-3. The plugin is not notarized by Apple (it is ad-hoc signed), so macOS blocks a copy that
-   came from the internet. Remove the quarantine flag once in Terminal:
+   The installer is not registered with Apple, so the first time macOS stops it with a
+   message like "Install Syd Vocoder.pkg Not Opened" or "cannot be opened because Apple
+   cannot check it". That is expected. Click Done (or OK), then:
 
-       xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/"Syd Vocoder.vst3"
+   macOS 15 (Sequoia) or newer:
+     a. Open the Apple menu > System Settings > Privacy & Security.
+     b. Scroll down to "Security". It says that "Install Syd Vocoder.pkg" was blocked.
+     c. Click "Open Anyway" and enter your Mac password (or use Touch ID).
+     d. Click "Open Anyway" once more. The installer starts.
 
-   (use /Library/Audio/Plug-Ins/VST3/"Syd Vocoder.vst3" and put sudo in front if you
-   installed it for all users). Right-click > Open does not work for plugins.
-   If the DAW still refuses to load it, open System Settings > Privacy & Security; when
-   macOS reports that "Syd Vocoder" was blocked, click "Allow Anyway" and start the DAW again.
-4. Start the DAW and rescan plugins if it does not find Syd Vocoder by itself.
+   macOS 14 (Sonoma) or older:
+     Hold Control and click "Install Syd Vocoder.pkg" (or right-click it), choose Open, and
+     click Open in the message. The installer starts.
 
-To uninstall, delete "Syd Vocoder.vst3" from the folder you copied it to.
+3. In the installer, click Continue and then Install. Enter your Mac password: the one you
+   use to log in. When it says the installation was successful, click Close. If it asks
+   whether to move the installer to the Bin, either answer is fine.
+
+   The plugin is now in /Library/Audio/Plug-Ins/VST3/. You do not have to open that folder.
+
+4. Start your DAW. Ableton Live finds Syd Vocoder by itself if "Use VST3 Plug-In System
+   Folders" is on. If it does not show up: Live > Settings > Plug-Ins, switch on
+   "Use VST3 Plug-In System Folders" and click Rescan. Syd Vocoder is in the browser under
+   Plug-Ins > VST3 > Lloyd Stellar.
+
+The manual (Syd Vocoder Manual.pdf) shows step by step how to set up the voice track and
+the MIDI track in Ableton Live.
+
+Updating
+--------
+
+Close your DAW and run the installer of the new version. It replaces the old one.
+
+If you installed a test version earlier by copying "Syd Vocoder.vst3" yourself, delete that
+copy first, or your DAW may see two. In the Finder, choose Go > Go to Folder, type
+~/Library/Audio/Plug-Ins/VST3 and press Return. If "Syd Vocoder.vst3" is there, drag it to
+the Bin.
+
+Uninstall
+---------
+
+In the Finder, choose Go > Go to Folder, type /Library/Audio/Plug-Ins/VST3 and press Return.
+Drag "Syd Vocoder.vst3" to the Bin and enter your password.
 
 Using it
 --------

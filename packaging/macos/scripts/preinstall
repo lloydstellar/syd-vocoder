@@ -1,0 +1,5 @@
+#!/bin/sh
+# Removes an earlier Syd Vocoder from the system VST3 folder, so no stale files stay inside
+# the bundle after an update.
+rm -rf "/Library/Audio/Plug-Ins/VST3/Syd Vocoder.vst3"
+exit 0

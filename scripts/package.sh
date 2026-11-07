@@ -8,8 +8,9 @@
 # docs/manual.md goes in as Manual/manual.md with the images it links to.
 #
 # Linux: dist/SydVocoder-VERSION-linux-x64.tar.gz
-# macOS: dist/SydVocoder-VERSION-macos-universal.zip (the bundle is ad-hoc signed first;
-#        a build with only one architecture is named after that architecture)
+# macOS: dist/SydVocoder-VERSION-macos-universal.zip with "Install Syd Vocoder.pkg", an
+#        installer for /Library/Audio/Plug-Ins/VST3 (the bundle is ad-hoc signed first; a
+#        build with only one architecture is named after that architecture)
 #
 # The version is read from the project() line in CMakeLists.txt.
 set -eu
@@ -84,6 +85,27 @@ if [ "$OS" = macos ]; then
     xattr -cr "$STAGE/$TOP/Syd Vocoder.vst3" 2>/dev/null || true
     codesign --force --deep -s - "$STAGE/$TOP/Syd Vocoder.vst3"
     codesign --verify --deep --strict "$STAGE/$TOP/Syd Vocoder.vst3"
+
+    # The installer: a component package that puts the bundle in /Library/Audio/Plug-Ins/VST3
+    # (not relocatable, so Installer never moves it next to another copy it finds), wrapped
+    # in a product archive with a welcome and a closing page. Files that Installer writes
+    # carry no quarantine flag, so the plugin loads without a Terminal command.
+    PKGTMP=$(mktemp -d)
+    mkdir -p "$PKGTMP/root/Library/Audio/Plug-Ins/VST3" "$PKGTMP/packages" "$PKGTMP/resources"
+    mv "$STAGE/$TOP/Syd Vocoder.vst3" "$PKGTMP/root/Library/Audio/Plug-Ins/VST3/"
+    pkgbuild --analyze --root "$PKGTMP/root" "$PKGTMP/component.plist"
+    /usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" "$PKGTMP/component.plist"
+    pkgbuild --root "$PKGTMP/root" --component-plist "$PKGTMP/component.plist" \
+        --identifier com.lloydstellar.sydvocoder.vst3 --version "$VERSION" --install-location / \
+        --scripts packaging/macos/scripts "$PKGTMP/packages/SydVocoder-vst3.pkg"
+    for f in packaging/macos/resources/*; do
+        sed "s/@VERSION@/$VERSION/g" "$f" > "$PKGTMP/resources/$(basename "$f")"
+    done
+    sed "s/@VERSION@/$VERSION/g" packaging/macos/distribution.xml > "$PKGTMP/distribution.xml"
+    productbuild --distribution "$PKGTMP/distribution.xml" --resources "$PKGTMP/resources" \
+        --package-path "$PKGTMP/packages" "$STAGE/$TOP/Install Syd Vocoder.pkg"
+    rm -rf "$PKGTMP"
+
     OUT="dist/SydVocoder-$VERSION-$OS-$ARCH.zip"
     rm -f "$OUT"
     (cd "$STAGE" && ditto -c -k --sequesterRsrc --keepParent "$TOP" "../$(basename "$OUT")")

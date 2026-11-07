@@ -22,7 +22,7 @@ Syd Vocoder rebuilds the sound of the Nord Modular vocoder as closely as it can:
 
 ## Download
 
-Ready-made builds for Windows (x64), macOS (Apple Silicon and Intel) and Linux (x64) are on the [releases page](../../releases). Each archive holds the plugin, the manual and an INSTALL.txt for that system. The macOS build is not notarized; INSTALL.txt explains how to allow it.
+Ready-made builds for Windows (x64), macOS (Apple Silicon and Intel) and Linux (x64) are on the [releases page](../../releases). Each archive holds the plugin, the manual and an INSTALL.txt for that system. On macOS the plugin comes with an installer; it is not notarized by Apple, and INSTALL.txt shows how to open it the first time.
 
 ## Manual
 

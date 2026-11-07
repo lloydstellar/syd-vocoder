@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Installer for Syd Vocoder on macOS, built by scripts/package.sh with productbuild.
+     @VERSION@ is replaced by the version from CMakeLists.txt. -->
+<installer-gui-script minSpecVersion="2">
+    <title>Syd Vocoder @VERSION@</title>
+    <organization>com.lloydstellar</organization>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <!-- Native on Apple silicon and Intel: without hostArchitectures, an Apple silicon Mac
+         asks to install Rosetta first. -->
+    <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+    <allowed-os-versions>
+        <os-version min="11.0"/>
+    </allowed-os-versions>
+    <choices-outline>
+        <line choice="default">
+            <line choice="com.lloydstellar.sydvocoder.vst3"/>
+        </line>
+    </choices-outline>
+    <choice id="default"/>
+    <choice id="com.lloydstellar.sydvocoder.vst3" visible="false">
+        <pkg-ref id="com.lloydstellar.sydvocoder.vst3"/>
+    </choice>
+    <pkg-ref id="com.lloydstellar.sydvocoder.vst3" version="@VERSION@" onConclusion="none">SydVocoder-vst3.pkg</pkg-ref>
+</installer-gui-script>

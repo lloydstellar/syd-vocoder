@@ -132,7 +132,7 @@ The DIAG button opens the diagnostics: sample rate, block size, MIDI events, per
 `scripts/package.sh BUILD_DIR` (Linux and macOS) and `.\scripts\package.ps1 -BuildDir BUILD_DIR` (Windows) pack a Release build into `dist/`:
 
 - `SydVocoder-VERSION-linux-x64.tar.gz`
-- `SydVocoder-VERSION-macos-universal.zip` (the bundle is signed ad hoc with `codesign --force --deep -s -` first)
+- `SydVocoder-VERSION-macos-universal.zip` with the installer `Install Syd Vocoder.pkg` (the bundle is signed ad hoc with `codesign --force --deep -s -` first; macOS only, it needs `pkgbuild` and `productbuild` from Xcode)
 - `SydVocoder-VERSION-windows-x64.zip`
 
 The version comes from the `project()` line in `CMakeLists.txt`. Each package holds one folder `SydVocoder-VERSION/` with `Syd Vocoder.vst3`, `INSTALL.txt` (from `packaging/`), `LICENSE.txt`, `FONTS-OFL.txt` and the manual. With `--manual-pdf FILE` (`-ManualPdf FILE` on Windows, or the environment variable `MANUAL_PDF`) the manual goes in as a PDF; without it as `Manual/manual.md` with its images.
@@ -155,7 +155,7 @@ To make a release:
 
 3. The workflow creates a GitHub release for the tag with the three packages attached.
 
-The macOS package is signed ad hoc, not with a Developer ID, and not notarized. Users have to remove the quarantine flag once (see `packaging/INSTALL-macos.txt`).
+The macOS package holds an installer, `Install Syd Vocoder.pkg` (`packaging/macos/`, built by `scripts/package.sh` with `pkgbuild` and `productbuild`), that puts the plugin in `/Library/Audio/Plug-Ins/VST3`. The bundle is signed ad hoc, the installer is not signed, and neither is notarized: users open the installer once through System Settings, Privacy & Security (see `packaging/INSTALL-macos.txt`). Files written by Installer carry no quarantine flag, so the plugin then loads without further steps. `scripts/check-macos-pkg.sh` checks the package in CI and, with passwordless sudo, installs it.
 
 `.github/workflows/ci.yml` builds and tests on Linux for pull requests.
 

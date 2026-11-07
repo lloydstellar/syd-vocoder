@@ -37,48 +37,35 @@ Syd Vocoder recreates the Nord Modular vocoder as closely as possible. In practi
 
 ## 2. Installing
 
-Syd Vocoder is a VST3 plugin for Windows, macOS and Linux. The plugin is a folder called `Syd Vocoder.vst3` (on macOS it looks like a single file). Copy the whole folder to the VST3 folder of your system, then start your host and let it scan for plugins. Syd Vocoder shows up as an instrument from the maker Lloyd Stellar.
+Syd Vocoder is a VST3 plugin for Windows, macOS and Linux. On macOS it comes with an installer. On Windows and Linux the plugin is a folder called `Syd Vocoder.vst3` that you copy to the VST3 folder of your system. Then start your host and let it scan for plugins. Syd Vocoder shows up as an instrument from the maker Lloyd Stellar.
 
-To update, close the host, replace the folder and start the host again. Some hosts, Ableton Live among them, only pick up a new version after a restart.
+Close the host before you install or update. Some hosts, Ableton Live among them, only pick up a new version after a restart.
+
+### macOS
+
+The download holds `Install Syd Vocoder.pkg`, this manual and `INSTALL.txt`. The plugin runs natively on Apple silicon and Intel Macs with macOS 11 or newer.
+
+1. Close your DAW.
+2. Double-click `Install Syd Vocoder.pkg`. The installer is not registered with Apple (Syd Vocoder is a free project without an Apple developer account), so the first time macOS stops it with a message that it was "Not Opened" or "cannot be opened". That is expected. Click Done.
+3. Allow the installer once. On macOS 15 (Sequoia) or newer: open the Apple menu, System Settings, Privacy & Security, and scroll down to Security. It says that "Install Syd Vocoder.pkg" was blocked. Click Open Anyway, enter your Mac password (or use Touch ID) and click Open Anyway once more. On macOS 14 (Sonoma) or older: hold Control and click the installer (or right-click it), choose Open, and click Open in the message.
+4. The installer starts. Click Continue and Install, and enter the password you use to log in to your Mac. Click Close when it is done.
+5. Start your DAW. Live finds the plugin by itself when "Use VST3 Plug-In System Folders" is on (see [section 3](#3-setting-it-up-in-ableton-live)).
+
+The installer puts the plugin in `/Library/Audio/Plug-Ins/VST3/`, for all users of the Mac. To update, close the DAW and run the installer of the new version; it replaces the old one. If you once copied a test version into your own Library folder by hand, delete that copy, or the DAW may list Syd Vocoder twice: in the Finder choose Go, Go to Folder, type `~/Library/Audio/Plug-Ins/VST3` and drag `Syd Vocoder.vst3` to the Bin.
+
+To uninstall, choose Go, Go to Folder in the Finder, type `/Library/Audio/Plug-Ins/VST3` and drag `Syd Vocoder.vst3` to the Bin.
+
+Tested on a recent MacBook with Ableton Live 12.4.
 
 ### Windows
 
-Copy `Syd Vocoder.vst3` to:
+Copy the folder `Syd Vocoder.vst3` to:
 
 ```
 C:\Program Files\Common Files\VST3\
 ```
 
-You need administrator rights to copy into that folder.
-
-### macOS
-
-Copy `Syd Vocoder.vst3` to one of these folders:
-
-| Folder | For |
-|---|---|
-| `/Library/Audio/Plug-Ins/VST3/` | all users of the Mac (needs an administrator password) |
-| `~/Library/Audio/Plug-Ins/VST3/` | only you (`~` is your home folder; in Finder, hold Option and open the Go menu to see Library) |
-
-The plugin is not notarised by Apple. macOS marks everything you download as "quarantined" and will refuse to load an unnotarised plugin that carries this mark: the host then skips it or shows a message that the plugin cannot be opened. The right-click "Open" trick does not work for plugins, because a plugin is not an app you start yourself. Use one of these two ways instead.
-
-**Remove the quarantine mark in Terminal.** Open Terminal (in Applications, Utilities) and type the command for the folder you used:
-
-```
-xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Syd\ Vocoder.vst3
-```
-
-or
-
-```
-sudo xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3/Syd\ Vocoder.vst3
-```
-
-`sudo` asks for your password; nothing is shown while you type it. Then start the host again and rescan.
-
-**Allow it in System Settings.** Start the host and let it try to load Syd Vocoder. When macOS has blocked it, open System Settings, Privacy & Security, and scroll down to the Security section. If it lists Syd Vocoder as blocked, click Open Anyway and confirm with your password. Then restart the host and rescan. Whether this button appears depends on the macOS version and the host; if it does not, use the Terminal command above.
-
-Syd Vocoder has not been tested on macOS yet. If it does not load, please report it (see [section 12](#12-credits-licence-and-source-code)).
+You need administrator rights to copy into that folder. Copy the whole folder, not only the file inside it.
 
 ### Linux
 
@@ -86,16 +73,20 @@ Copy `Syd Vocoder.vst3` to `~/.vst3/` (create the folder if it does not exist). 
 
 ## 3. Setting it up in Ableton Live
 
-Syd Vocoder is an instrument. It goes on a MIDI track, and your voice comes in through its sidechain input. The steps below were tested in Ableton Live 12.4 on Windows. Live on macOS works the same way as far as we know, but it has not been tested.
+Syd Vocoder is an instrument. It goes on a MIDI track, and your voice comes in through its sidechain input. So you need two tracks: an audio track for the microphone and a MIDI track with Syd Vocoder. The steps below were tested in Ableton Live 12.4 on Windows and on macOS.
 
-If Live does not list the plugin, open Settings, Plug-Ins, turn on "Use VST3 Plug-In System Folders" and click Rescan. On Windows Settings is in the Options menu, on macOS in the Live menu.
+### Before you start
+
+- **Audio interface.** Check that Live uses your audio interface: on macOS open Live, Settings, Audio; on Windows Options, Settings, Audio. Choose your interface as Audio Input Device and Audio Output Device. Sing into the microphone: the interface's own level meter should move.
+- **MIDI keyboard.** In Settings, Link, Tempo & MIDI, switch on Track for your keyboard under Input Ports (on older Live versions this page is called Link/MIDI).
+- **Plugins.** In Settings, Plug-Ins, switch on "Use VST3 Plug-In System Folders" and click Rescan. Syd Vocoder then appears in the browser under Plug-Ins, VST3, Lloyd Stellar.
 
 ### Step by step
 
-1. **Voice track.** Create an audio track. Set its Audio From to your audio interface and to the input your microphone is on. Set Monitor to In, so the microphone signal runs through the track even when you are not recording.
-2. **Instrument track.** Create a MIDI track and drag Syd Vocoder onto it from the browser (Plug-Ins, VST3). Arm the track, or set its Monitor to In, so that it plays from your MIDI keyboard.
-3. **Sidechain.** In the Syd Vocoder device, show the sidechain section with the sidechain toggle in the device's title bar and switch Sidechain on. Set its Audio From to the voice track. Choose Post FX if you put a compressor or EQ on the voice track, so the vocoder hears the processed voice.
-4. **Play.** Hold a note or a chord and sing. You hear the vocoder.
+1. **Voice track.** Create an audio track (Create menu, Insert Audio Track). In its In/Out section, set Audio From to Ext. In, and below it the input your microphone is plugged into: "1" for input 1, "2" for input 2. Choose the single number, not the pair "1/2". Set Monitor to In, so the microphone signal runs through the track even when you are not recording. If you do not see Audio From and Monitor, show the In/Out section: press Cmd+Option+I on macOS or Ctrl+Alt+I on Windows.
+2. **Instrument track.** Create a MIDI track (Create menu, Insert MIDI Track) and drag Syd Vocoder onto it from the browser. Arm the track (the record button on the track) or set its Monitor to In, so that it plays from your MIDI keyboard. Its MIDI From should say All Ins.
+3. **Sidechain.** At the bottom of the screen you see the Syd Vocoder device. In its title bar, click the small sidechain toggle to show the sidechain section and switch Sidechain on. Set its Audio From to the voice track (it is listed by its track name, for example "1-Audio"). Choose Post FX if you put a compressor or EQ on the voice track, so the vocoder hears the processed voice.
+4. **Play.** Hold a note or a chord on the keyboard and sing. You hear the vocoder.
 5. **Check.** If you hear nothing, click DIAG on the panel. "Voice read from" should say "Main input", the "Main input" line should show a level while you sing, and the MIDI event count should go up when you play. See [Troubleshooting](#10-troubleshooting).
 
 Live hands the sidechain signal to the plugin on its main input. That is expected: Syd Vocoder reads the voice from whichever input carries it (see [section 4](#4-other-hosts)).
@@ -126,7 +117,7 @@ The vocoder itself adds a little delay on top, as the Nord did, and this part is
 
 ## 4. Other hosts
 
-Only Ableton Live 12.4 on Windows has been tested. The notes below describe how it should work elsewhere. If you try another host, please report what worked (see [section 12](#12-credits-licence-and-source-code)).
+Only Ableton Live 12.4 has been tested, on Windows and on macOS. The notes below describe how it should work elsewhere. If you try another host, please report what worked (see [section 12](#12-credits-licence-and-source-code)).
 
 Syd Vocoder has a stereo main input and a stereo sidechain input. When the host has switched the sidechain input on, the voice is read from the sidechain. Otherwise it is read from the main input. The choice depends only on which input the host has enabled, never on the signal, so it cannot switch in the middle of a phrase.
 
@@ -141,7 +132,7 @@ In every host, the instrument track must also receive MIDI from your keyboard.
 
 | Host | Status | How it should work |
 |---|---|---|
-| Ableton Live 12 | tested (12.4, Windows) | [Section 3](#3-setting-it-up-in-ableton-live). |
+| Ableton Live 12 | tested (12.4, Windows and macOS) | [Section 3](#3-setting-it-up-in-ableton-live). |
 | Reaper | untested | Put Syd Vocoder on a track that receives MIDI. Send the voice track to it: to channels 1/2 for the main input, or to 3/4 and use the plugin's sidechain pins. |
 | Bitwig Studio | untested | Put Syd Vocoder on an instrument track and pick the voice track as the sidechain source in the device. |
 | Cubase | untested | Put Syd Vocoder on an instrument track, activate its side-chain input in the plugin window and add the voice track as the side-chain source. |

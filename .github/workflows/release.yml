@@ -109,6 +109,8 @@ jobs:
         run: scripts/package.sh build --manual-pdf manual/manual.pdf
       - name: Check that the package is universal
         run: ls dist/SydVocoder-*-macos-universal.zip
+      - name: Check the installer
+        run: scripts/check-macos-pkg.sh dist/SydVocoder-*-macos-universal.zip
       - uses: actions/upload-artifact@v4
         with:
           name: SydVocoder-macos-universal

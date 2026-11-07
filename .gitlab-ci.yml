@@ -107,6 +107,7 @@ macos:
     - scripts/package.sh build --manual-pdf dist/manual.pdf
     # Fails when the binary is not universal (package.sh then names it after the architecture).
     - ls dist/SydVocoder-*-macos-universal.zip
+    - scripts/check-macos-pkg.sh dist/SydVocoder-*-macos-universal.zip
   artifacts:
     paths:
       - dist/SydVocoder-*-macos-universal.zip
