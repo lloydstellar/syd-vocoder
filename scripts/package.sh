@@ -94,10 +94,11 @@ if [ "$OS" = macos ]; then
     mkdir -p "$PKGTMP/root/Library/Audio/Plug-Ins/VST3" "$PKGTMP/packages" "$PKGTMP/resources"
     mv "$STAGE/$TOP/Syd Vocoder.vst3" "$PKGTMP/root/Library/Audio/Plug-Ins/VST3/"
     pkgbuild --analyze --root "$PKGTMP/root" "$PKGTMP/component.plist"
-    # pkgbuild may not list a .vst3 as a bundle at all; then nothing can be relocated.
+    # Every bundle pkgbuild lists gets BundleIsRelocatable false (the key may be missing).
     n=0
     while /usr/libexec/PlistBuddy -c "Print :$n" "$PKGTMP/component.plist" >/dev/null 2>&1; do
-        /usr/libexec/PlistBuddy -c "Set :$n:BundleIsRelocatable false" "$PKGTMP/component.plist"
+        /usr/libexec/PlistBuddy -c "Delete :$n:BundleIsRelocatable" "$PKGTMP/component.plist" 2>/dev/null || true
+        /usr/libexec/PlistBuddy -c "Add :$n:BundleIsRelocatable bool false" "$PKGTMP/component.plist"
         n=$((n + 1))
     done
     pkgbuild --root "$PKGTMP/root" --component-plist "$PKGTMP/component.plist" \
