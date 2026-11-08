@@ -321,6 +321,50 @@ int main (int argc, char** argv)
                 "no Try submenu without Try presets");
     }
 
+    // VOICES: drag on the display, the mouse wheel and a double-click.
+    {
+        auto ed = std::unique_ptr<juce::AudioProcessorEditor> (proc->createEditor());
+        auto& panel = static_cast<syd::SydVocoderEditor&> (*ed).panelComponent();
+        syd::ui::LedDisplay* led = nullptr;
+        for (auto* c : panel.getChildren())
+            if (auto* l = dynamic_cast<syd::ui::LedDisplay*> (c))
+                led = l;
+        expect (led != nullptr, "the VOICES display is a child of the panel");
+        auto* voices = proc->parameters.getParameter ("voices");
+        auto count = [&] { return juce::roundToInt (voices->convertFrom0to1 (voices->getValue())); };
+        if (led != nullptr)
+        {
+            voices->setValueNotifyingHost (voices->convertTo0to1 (4.0f));
+            const auto src = juce::Desktop::getInstance().getMainMouseSource();
+            const juce::Point<float> start (30.0f, 30.0f);
+            auto event = [&] (float dy, int clicks) {
+                return juce::MouseEvent (src, start.translated (0.0f, dy), {}, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, led, led,
+                                         juce::Time::getCurrentTime(), start, juce::Time::getCurrentTime(), clicks, dy != 0.0f);
+            };
+            led->mouseDown (event (0.0f, 1));
+            led->mouseDrag (event (-10.0f * syd::ui::LedDisplay::pixelsPerStep, 1));
+            expect (count() == 14, "dragging up 10 steps adds 10 voices");
+            led->mouseDrag (event (-100.0f * syd::ui::LedDisplay::pixelsPerStep, 1));
+            expect (count() == 32, "dragging stops at 32");
+            led->mouseDrag (event (2.0f * syd::ui::LedDisplay::pixelsPerStep, 1));
+            expect (count() == 1, "dragging back down stops at 1");
+            led->mouseUp (event (2.0f * syd::ui::LedDisplay::pixelsPerStep, 1));
+
+            juce::MouseWheelDetails w {};
+            w.deltaY = 0.23f * 3.0f;
+            led->mouseWheelMove (event (0.0f, 0), w);
+            expect (count() == 4, "three wheel notches up add three voices");
+
+            led->mouseDown (event (0.0f, 1));
+            led->mouseUp (event (0.0f, 1));
+            voices->setValueNotifyingHost (voices->convertTo0to1 (9.0f));
+            led->mouseDown (event (0.0f, 2));
+            led->mouseDoubleClick (event (0.0f, 2));
+            led->mouseUp (event (0.0f, 2));
+            expect (count() == 4, "a double-click resets VOICES to 4");
+        }
+    }
+
     if (failures == 0)
         std::printf ("editor tests passed\n");
     return failures == 0 ? 0 : 1;

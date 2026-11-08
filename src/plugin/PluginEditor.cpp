@@ -2,6 +2,7 @@
 #include "plugin/ui/Widgets.h"
 
 #include <array>
+#include <utility>
 
 namespace syd
 {
@@ -238,6 +239,18 @@ public:
         nextButton.onClick = [this] { stepPreset (1); };
         voicesUp.onClick = [this] { stepVoices (1); };
         voicesDown.onClick = [this] { stepVoices (-1); };
+        // Held down, the buttons repeat: after 400 ms, then every 80 ms.
+        voicesUp.setRepeatSpeed (400, 80);
+        voicesDown.setRepeatSpeed (400, 80);
+        // Drag or wheel on the display; a drag is one gesture for the host.
+        voicesDisplay.onDragStart = [this] { voicesDragging = true; };
+        voicesDisplay.onDragEnd = [this] {
+            voicesDragging = false;
+            if (std::exchange (voicesGesture, false))
+                voicesParameter().endChangeGesture();
+        };
+        voicesDisplay.onStep = [this] (int d) { stepVoices (d); };
+        voicesDisplay.onReset = [this] { setVoices (voicesParameter().getNormalisableRange().convertFrom0to1 (voicesParameter().getDefaultValue())); };
         for (auto* b : { &menuButton, &prevButton, &nextButton, &voicesUp, &voicesDown })
             addAndMakeVisible (*b);
         addAndMakeVisible (voicesDisplay);
@@ -387,17 +400,30 @@ private:
         selectPreset (((processor.getCurrentProgram() + delta) % n + n) % n);
     }
 
+    juce::RangedAudioParameter& voicesParameter() { return *processor.parameters.getParameter ("voices"); }
+
     void stepVoices (int delta)
     {
-        auto* p = processor.parameters.getParameter ("voices");
-        const auto& range = p->getNormalisableRange();
-        const float now = range.convertFrom0to1 (p->getValue());
-        const float next = juce::jlimit (range.start, range.end, now + static_cast<float> (delta));
+        const auto& p = voicesParameter();
+        setVoices (p.getNormalisableRange().convertFrom0to1 (p.getValue()) + static_cast<float> (delta));
+    }
+
+    // Outside a drag every change is its own gesture; in a drag the first change opens one.
+    void setVoices (float v)
+    {
+        auto& p = voicesParameter();
+        const auto& range = p.getNormalisableRange();
+        const float now = range.convertFrom0to1 (p.getValue());
+        const float next = juce::jlimit (range.start, range.end, v);
         if (juce::approximatelyEqual (next, now))
             return;
-        p->beginChangeGesture();
-        p->setValueNotifyingHost (range.convertTo0to1 (next));
-        p->endChangeGesture();
+        if (! voicesGesture)
+            p.beginChangeGesture();
+        p.setValueNotifyingHost (range.convertTo0to1 (next));
+        if (voicesDragging)
+            voicesGesture = true;
+        else
+            p.endChangeGesture();
     }
 
     void showPreset (int index)
@@ -475,7 +501,7 @@ private:
             return source = &outputKnob, "Output: " + signedDb (outputKnob.getValue());
         if (hardwareButton.isMouseOver())
             return source = &hardwareButton, juce::String ("Hardware: ") + (hardwareButton.getToggleState() ? "Micro" : "Off");
-        if (voicesUp.isMouseOver() || voicesDown.isMouseOver())
+        if (voicesUp.isMouseOver() || voicesDown.isMouseOver() || voicesDisplay.isMouseOverOrDragging())
             return source = &voicesUp, voicesText();
         if (prevButton.isMouseOver())
             return source = &prevButton, juce::String ("Previous preset");
@@ -577,6 +603,7 @@ private:
         nextButton { {}, "right", layout::buttonMargin }, voicesUp { {}, "up", layout::buttonMargin },
         voicesDown { {}, "down", layout::buttonMargin };
     ui::LedDisplay voicesDisplay;
+    bool voicesDragging = false, voicesGesture = false;
     ui::PanelText voicesCaption { "VOICES" };
 
     std::array<std::unique_ptr<ui::Knob>, Preset::numKnobs + 1> knobs { std::make_unique<ui::Knob>(), std::make_unique<ui::Knob>(),

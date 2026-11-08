@@ -1,5 +1,7 @@
 #include "plugin/ui/Widgets.h"
 
+#include <cmath>
+
 namespace syd::ui
 {
 // ---- Knob ------------------------------------------------------------------------------
@@ -114,6 +116,51 @@ void PresetDisplay::mouseDown (const juce::MouseEvent&)
 }
 
 // ---- LedDisplay ------------------------------------------------------------------------
+
+LedDisplay::LedDisplay() { setMouseCursor (juce::MouseCursor::UpDownResizeCursor); }
+
+void LedDisplay::mouseDown (const juce::MouseEvent&)
+{
+    dragSteps = 0;
+    if (onDragStart)
+        onDragStart();
+}
+
+void LedDisplay::mouseDrag (const juce::MouseEvent& e)
+{
+    // Up is more. The steps follow the distance from where the drag started.
+    const int target = -e.getDistanceFromDragStartY() / pixelsPerStep;
+    while (dragSteps != target && onStep)
+    {
+        const int d = target > dragSteps ? 1 : -1;
+        onStep (d);
+        dragSteps += d;
+    }
+}
+
+void LedDisplay::mouseUp (const juce::MouseEvent&)
+{
+    if (onDragEnd)
+        onDragEnd();
+}
+
+void LedDisplay::mouseDoubleClick (const juce::MouseEvent&)
+{
+    if (onReset)
+        onReset();
+}
+
+void LedDisplay::mouseWheelMove (const juce::MouseEvent&, const juce::MouseWheelDetails& w)
+{
+    // One notch of a mouse wheel is about 0.23 in JUCE; trackpads send many small deltas.
+    wheelSum += (w.isReversed ? -w.deltaY : w.deltaY) / 0.23f;
+    while (std::abs (wheelSum) >= 1.0f && onStep)
+    {
+        const int d = wheelSum > 0.0f ? 1 : -1;
+        onStep (d);
+        wheelSum -= static_cast<float> (d);
+    }
+}
 
 void LedDisplay::setValue (int v)
 {

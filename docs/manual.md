@@ -174,7 +174,7 @@ The presets are also offered to the host as programs, so a host's own program li
 
 ### VOICES
 
-The red display shows how many voices the synth plays, from 1 to 32. Use the up and down buttons next to it. A new instance starts with 4 voices, enough for chords. Set 1 to play single lines, as most patches did on a Micro Modular.
+The red display shows how many voices the synth plays, from 1 to 32. Click the up and down buttons next to it, or hold one down to keep counting. To go faster, drag up or down on the display, or turn the mouse wheel over it. Double-click the display to go back to 4. A new instance starts with 4 voices, enough for chords. Set 1 to play single lines, as most patches did on a Micro Modular.
 
 VOICES is a playing setting, not part of a preset: it stays where you set it when you change the preset. Most presets run a complete vocoder for each voice and play at most 16 voices; above 16, the display adds "this preset plays 16". Noise Choir and VC_WanVocoder2 share one vocoder between all voices and play up to 32.
 
