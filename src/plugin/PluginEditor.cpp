@@ -584,16 +584,7 @@ private:
             t << names[b] << " (bus " << (int) b << "): " << (d.inputEnabled[b].load() ? "enabled" : "DISABLED") << ", "
               << d.inputChannels[b].load() << " ch, " << db (peakHold[b]) << "\n";
         }
-        t << "Output: " << d.outputChannels.load() << " ch   Bus layouts set by host: " << d.layoutChanges.load() << "\n";
-        const int midiBus = d.midiBusState.load();
-        t << "MIDI input bus: " << (midiBus == 1 ? "on" : midiBus == 0 ? "OFF" : "not set by host")
-          << " (set " << d.midiBusCalls.load() << " times)   Track: ";
-        if (processor.trackUpdates == 0)
-            t << "not reported by host\n";
-        else
-            t << "\"" << processor.trackName << "\""
-              << (processor.trackColour ? ", colour #" + juce::String::toHexString ((int) (*processor.trackColour & 0xffffffu)).paddedLeft ('0', 6) : juce::String())
-              << " (" << processor.trackUpdates << " updates)\n";
+        t << "Output: " << d.outputChannels.load() << " ch\n";
         const int src = d.voiceSource.load();
         t << "Voice read from: " << (src == 1 ? "Sidechain" : src == 0 ? "Main input" : "nothing (no input bus enabled)") << "\n";
         t << "Vocoder output: " << db (d.outputPeak.exchange (0.0f)) << "   Hardware: " << (d.micro.load() ? "Micro" : "Off")

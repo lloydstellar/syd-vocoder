@@ -26,7 +26,6 @@ Fixed identifiers, never change them: product name "Syd Vocoder", company "Lloyd
 - Validation: pluginval at strictness 10 for every format, the Steinberg VST3 validator in extensive mode and auval for the Audio Unit must pass (`scripts/validate-linux.sh`, `docs/validation.md`).
 - Release archives: `scripts/package.sh` and `scripts/package.ps1`, run by `.github/workflows/release.yml` on a `v*` tag or by hand.
 - Every change must keep `ctest` green on all three systems.
-- JUCE gets one small patch at configure time (`cmake/juce_patch.cmake`): the VST3 wrapper reports when the host switches the MIDI input bus on or off. When updating JUCE, check that the patch still applies (configuring stops with an error if it does not).
 
 ## Reference data
 

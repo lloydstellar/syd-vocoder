@@ -509,16 +509,6 @@ void SydVocoderProcessor::processBlockBypassed (juce::AudioBuffer<float>& buffer
     buffer.clear();
 }
 
-// Message thread (JUCE's VST3 wrapper posts it there).
-void SydVocoderProcessor::updateTrackProperties (const TrackProperties& t)
-{
-    trackName = t.name.value_or (juce::String());
-    trackColour = t.colourARGB;
-    ++trackUpdates;
-}
-
-void SydVocoderProcessor::processorLayoutsChanged() { ++diagnostics.layoutChanges; }
-
 juce::AudioProcessorEditor* SydVocoderProcessor::createEditor()
 {
     return new SydVocoderEditor (*this);

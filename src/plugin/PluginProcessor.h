@@ -8,7 +8,6 @@
 #include <array>
 #include <atomic>
 #include <mutex>
-#include <optional>
 #include <memory>
 #include <vector>
 
@@ -62,11 +61,6 @@ public:
 
     void getStateInformation (juce::MemoryBlock&) override;
     void setStateInformation (const void*, int) override;
-
-    // What the host tells about the track and the buses (shown in DIAG).
-    void updateTrackProperties (const TrackProperties&) override;
-    void processorLayoutsChanged() override;
-    juce::VST3ClientExtensions* getVST3ClientExtensions() override { return &vst3Extensions; }
 
     // Host-visible parameters:
     //   knob1..knob7, morph  per-preset knobs, raw Nord positions 0..127 (labels per preset)
@@ -127,16 +121,8 @@ public:
         std::atomic<bool> micro { false };              // hardware character in use
         std::atomic<bool> rateSupported { false };
         std::atomic<float> outputPeak { 0.0f };         // max |out| since last read by the editor
-        std::atomic<int> midiBusState { -1 };           // VST3 MIDI input bus as the host last set it: -1 never set, 0 off, 1 on
-        std::atomic<int> midiBusCalls { 0 };            // how often the host set it
-        std::atomic<int> layoutChanges { 0 };           // bus layouts the host set
     };
     Diagnostics diagnostics;
-
-    // The track as the host describes it (updateTrackProperties). Message thread only.
-    juce::String trackName;
-    std::optional<juce::uint32> trackColour;
-    int trackUpdates = 0;
 
     static constexpr const char* knobIds[Preset::numKnobs] = { "knob1", "knob2", "knob3", "knob4",
                                                                "knob5", "knob6", "knob7" };
@@ -162,20 +148,6 @@ private:
     Engine::Hardware readHardware() const noexcept;
     void applyControls (const Controls& c) noexcept;
     void timerCallback() override { updateLatency(); }
-
-    // VST3 only: the host switching the MIDI input bus on or off. Needs the JUCE patch in
-    // cmake/juce_patch.cmake; any thread.
-    struct Vst3Extensions final : juce::VST3ClientExtensions
-    {
-        explicit Vst3Extensions (Diagnostics& d) : diag (d) {}
-        void midiInputBusActivated (bool on) override
-        {
-            diag.midiBusState = on ? 1 : 0;
-            ++diag.midiBusCalls;
-        }
-        Diagnostics& diag;
-    };
-    Vst3Extensions vst3Extensions { diagnostics };
 
     Engine engine; // all buffers sized in prepareToPlay; processBlock does not allocate
 
