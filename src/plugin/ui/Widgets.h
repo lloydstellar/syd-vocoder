@@ -64,8 +64,29 @@ private:
     juce::String text;
 };
 
+// Turns a vertical drag and the mouse wheel into steps of +1 or -1 (up is +1), for the
+// displays that step through values. The steps follow the distance from where the drag
+// started, so dragging back undoes them.
+class StepGesture
+{
+public:
+    explicit StepGesture (int pixelsPerStep) : pixels (pixelsPerStep) {}
+    void begin() noexcept { steps = 0; stepped = false; }
+    void drag (const juce::MouseEvent&, const std::function<void (int)>& onStep);
+    void wheel (const juce::MouseWheelDetails&, const std::function<void (int)>& onStep);
+    bool hasStepped() const noexcept { return stepped; } // since begin()
+
+private:
+    int pixels;
+    int steps = 0;         // steps taken in the current drag
+    bool stepped = false;
+    float wheelSum = 0.0f; // wheel movement not yet turned into a step
+};
+
 // The two-line preset display (LCD): line 1 number and name, line 2 the author or the
-// value of the control under the mouse. A click opens the preset menu.
+// value of the control under the mouse. A click opens the preset menu; dragging up or
+// down, or the mouse wheel, steps through the presets. The owner does the stepping
+// through the callbacks.
 class PresetDisplay final : public juce::Component
 {
 public:
@@ -73,15 +94,21 @@ public:
     void setLines (const juce::String& first, const juce::String& second);
     void paint (juce::Graphics&) override;
     void mouseDown (const juce::MouseEvent&) override;
+    void mouseDrag (const juce::MouseEvent&) override;
+    void mouseUp (const juce::MouseEvent&) override;
+    void mouseWheelMove (const juce::MouseEvent&, const juce::MouseWheelDetails&) override;
+
     std::function<void()> onClick;
+    std::function<void (int)> onStep; // +1 (next) or -1 (previous) per step
 
     static constexpr int margin = 8; // around the face, for the shadow
+    static constexpr int pixelsPerStep = 12;
 
 private:
     juce::String line1, line2;
+    StepGesture gesture { pixelsPerStep };
 };
 
-// The two-digit red LED display (VOICES).
 // The two-digit display of VOICES. Dragging up or down, or the mouse wheel, steps the value;
 // a double-click resets it. The owner does the stepping through the callbacks.
 class LedDisplay final : public juce::Component
@@ -104,8 +131,7 @@ public:
 
 private:
     int value = -1;
-    int dragSteps = 0;     // steps taken in the current drag
-    float wheelSum = 0.0f; // wheel movement not yet turned into a step
+    StepGesture gesture { pixelsPerStep };
 };
 
 // A modal panel over the whole editor: a dark veil, a panel in the middle and a Close

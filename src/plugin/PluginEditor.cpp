@@ -233,10 +233,20 @@ public:
 
         // ---- top stripe ----
         presetDisplay.onClick = [this] { showMenu(); };
+        // Drag or wheel on the display: up is the next preset, stopping at the first and last.
+        presetDisplay.onStep = [this] (int d) {
+            const int now = processor.getCurrentProgram();
+            const int next = juce::jlimit (0, processor.numPresets() - 1, now + d);
+            if (next != now)
+                selectPreset (next);
+        };
         addAndMakeVisible (presetDisplay);
         menuButton.onClick = [this] { showMenu(); };
         prevButton.onClick = [this] { stepPreset (-1); };
         nextButton.onClick = [this] { stepPreset (1); };
+        // Held down, previous and next repeat: after 400 ms, then every 150 ms.
+        prevButton.setRepeatSpeed (400, 150);
+        nextButton.setRepeatSpeed (400, 150);
         voicesUp.onClick = [this] { stepVoices (1); };
         voicesDown.onClick = [this] { stepVoices (-1); };
         // Held down, the buttons repeat: after 400 ms, then every 80 ms.

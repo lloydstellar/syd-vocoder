@@ -94,7 +94,8 @@ In editor v1 nothing was drawn between y 88 and y 386; editor v2 uses the red ba
 ### Behaviour
 
 - Line 1 of the display: program number and preset name. Line 2: "by" author; while the mouse is over a control or drags it, that control's value instead: the Nord parameter value of a per-preset knob ("Level: 96", the Nord's knob law), Morph with its label and MIDI source ("Morph Vibrato: 92 (CC 1)"), INPUT and OUTPUT in dB, HARDWARE, VOICES ("Voices: 20 (this preset plays 16)" for per-voice presets), and a short description of the buttons.
-- A click on the display or the menu button opens the preset menu. Presets whose name starts with "Try:" go into a submenu "Try" (shown without the prefix).
+- A click on the display or the menu button opens the preset menu (the display opens it on release, and not after a drag). Presets whose name starts with "Try:" go into a submenu "Try" (shown without the prefix).
+- Dragging up or down on the display (12 px per step) or the mouse wheel steps through the presets, up is the next one; each step loads the preset. Drag and wheel stop at the first and last preset; previous and next wrap around and repeat while held (after 400 ms, then every 150 ms).
 - Knobs: vertical or horizontal drag (200 px for the full range), mouse wheel, double-click returns to the preset's stored value (INPUT and OUTPUT to 0 dB). Values stay integers 0..127. A knob the preset does not use is dimmed, disabled and has an empty label box.
 - Morph has a thin track printed around it; an amber arc on the track shows Morph as played (knob, aftertouch or CC; the processor's `morphShown`), so aftertouch is visible although the knob does not move. (Editor v1 had a full amber ring with a brighter arc.)
 - CLIP lights for half a second after the input reached full scale. HARDWARE toggles Micro/Off; the green LEDs show the state.

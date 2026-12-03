@@ -166,7 +166,9 @@ The first line shows the preset number and name, the second line the author. Whi
 
 ### Preset menu, previous and next
 
-Click the display or the menu button (three lines) to open the list of presets. The current preset has a tick. The arrow buttons step to the previous and next preset, and wrap around at the ends.
+Click the display or the menu button (three lines) to open the list of presets. The current preset has a tick. The arrow buttons step to the previous and next preset, and wrap around at the ends. Hold one down to keep stepping.
+
+To move through the presets faster, drag up or down on the display, or turn the mouse wheel over it. Up goes to the next preset, down to the previous one. Each preset loads as soon as it shows, so you hear it while you drag. Dragging stops at the first and the last preset.
 
 <p align="center"><img src="manual/menu.jpg" width="510" alt="The preset menu"></p>
 

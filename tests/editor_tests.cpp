@@ -365,6 +365,51 @@ int main (int argc, char** argv)
         }
     }
 
+    // Preset display: drag and the mouse wheel step through the presets, a click opens the menu.
+    {
+        auto ed = std::unique_ptr<juce::AudioProcessorEditor> (proc->createEditor());
+        auto* lcd = findLcd (static_cast<syd::SydVocoderEditor&> (*ed).panelComponent());
+        expect (lcd != nullptr, "the preset display is a child of the panel");
+        const int last = proc->numPresets() - 1;
+        if (lcd != nullptr && last >= 5)
+        {
+            int clicks = 0;
+            lcd->onClick = [&] { ++clicks; }; // instead of the real menu
+            proc->setCurrentProgram (0);
+            const auto src = juce::Desktop::getInstance().getMainMouseSource();
+            const juce::Point<float> start (100.0f, 30.0f);
+            auto event = [&] (float dy) {
+                return juce::MouseEvent (src, start.translated (0.0f, dy), {}, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, lcd, lcd,
+                                         juce::Time::getCurrentTime(), start, juce::Time::getCurrentTime(), 1, dy != 0.0f);
+            };
+            const float step = syd::ui::PresetDisplay::pixelsPerStep;
+            lcd->mouseDown (event (0.0f));
+            lcd->mouseDrag (event (-5.0f * step));
+            expect (proc->getCurrentProgram() == 5, "dragging up 5 steps goes 5 presets on");
+            lcd->mouseDrag (event (-1000.0f * step));
+            expect (proc->getCurrentProgram() == last, "dragging stops at the last preset");
+            lcd->mouseDrag (event (2.0f * step));
+            expect (proc->getCurrentProgram() == 0, "dragging back down stops at the first preset");
+            lcd->mouseUp (event (2.0f * step));
+            expect (clicks == 0, "a drag does not open the menu");
+            lcd->mouseDown (event (0.0f));
+            lcd->mouseDrag (event (-step));
+            lcd->mouseDrag (event (0.0f));
+            lcd->mouseUp (event (0.0f));
+            expect (clicks == 0 && proc->getCurrentProgram() == 0, "a drag that ends where it started steps back and opens no menu");
+
+            juce::MouseWheelDetails w {};
+            w.deltaY = 0.23f * 3.0f;
+            lcd->mouseWheelMove (event (0.0f), w);
+            expect (proc->getCurrentProgram() == 3, "three wheel notches up go three presets on");
+
+            lcd->mouseDown (event (0.0f));
+            lcd->mouseUp (event (0.0f));
+            expect (clicks == 1 && proc->getCurrentProgram() == 3, "a click opens the menu and keeps the preset");
+            proc->setCurrentProgram (0);
+        }
+    }
+
     if (failures == 0)
         std::printf ("editor tests passed\n");
     return failures == 0 ? 0 : 1;

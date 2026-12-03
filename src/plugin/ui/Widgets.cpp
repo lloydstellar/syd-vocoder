@@ -78,6 +78,32 @@ void PanelText::paint (juce::Graphics& g)
     g.drawText (text, getLocalBounds(), juce::Justification::centredLeft, false);
 }
 
+// ---- StepGesture -----------------------------------------------------------------------
+
+void StepGesture::drag (const juce::MouseEvent& e, const std::function<void (int)>& onStep)
+{
+    const int target = -e.getDistanceFromDragStartY() / pixels;
+    while (steps != target && onStep)
+    {
+        const int d = target > steps ? 1 : -1;
+        onStep (d);
+        steps += d;
+        stepped = true;
+    }
+}
+
+void StepGesture::wheel (const juce::MouseWheelDetails& w, const std::function<void (int)>& onStep)
+{
+    // One notch of a mouse wheel is about 0.23 in JUCE; trackpads send many small deltas.
+    wheelSum += (w.isReversed ? -w.deltaY : w.deltaY) / 0.23f;
+    while (std::abs (wheelSum) >= 1.0f && onStep)
+    {
+        const int d = wheelSum > 0.0f ? 1 : -1;
+        onStep (d);
+        wheelSum -= static_cast<float> (d);
+    }
+}
+
 // ---- PresetDisplay ---------------------------------------------------------------------
 
 PresetDisplay::PresetDisplay()
@@ -109,10 +135,21 @@ void PresetDisplay::paint (juce::Graphics& g)
     g.drawFittedText (line2, text.toNearestInt(), juce::Justification::centredLeft, 1, 0.85f);
 }
 
-void PresetDisplay::mouseDown (const juce::MouseEvent&)
+void PresetDisplay::mouseDown (const juce::MouseEvent&) { gesture.begin(); }
+
+void PresetDisplay::mouseDrag (const juce::MouseEvent& e) { gesture.drag (e, onStep); }
+
+// The menu opens on release, and only when the press did not step: a drag that comes
+// back to where it started still counts as a drag.
+void PresetDisplay::mouseUp (const juce::MouseEvent&)
 {
-    if (onClick)
+    if (! gesture.hasStepped() && onClick)
         onClick();
+}
+
+void PresetDisplay::mouseWheelMove (const juce::MouseEvent&, const juce::MouseWheelDetails& w)
+{
+    gesture.wheel (w, onStep);
 }
 
 // ---- LedDisplay ------------------------------------------------------------------------
@@ -121,22 +158,12 @@ LedDisplay::LedDisplay() { setMouseCursor (juce::MouseCursor::UpDownResizeCursor
 
 void LedDisplay::mouseDown (const juce::MouseEvent&)
 {
-    dragSteps = 0;
+    gesture.begin();
     if (onDragStart)
         onDragStart();
 }
 
-void LedDisplay::mouseDrag (const juce::MouseEvent& e)
-{
-    // Up is more. The steps follow the distance from where the drag started.
-    const int target = -e.getDistanceFromDragStartY() / pixelsPerStep;
-    while (dragSteps != target && onStep)
-    {
-        const int d = target > dragSteps ? 1 : -1;
-        onStep (d);
-        dragSteps += d;
-    }
-}
+void LedDisplay::mouseDrag (const juce::MouseEvent& e) { gesture.drag (e, onStep); }
 
 void LedDisplay::mouseUp (const juce::MouseEvent&)
 {
@@ -152,14 +179,7 @@ void LedDisplay::mouseDoubleClick (const juce::MouseEvent&)
 
 void LedDisplay::mouseWheelMove (const juce::MouseEvent&, const juce::MouseWheelDetails& w)
 {
-    // One notch of a mouse wheel is about 0.23 in JUCE; trackpads send many small deltas.
-    wheelSum += (w.isReversed ? -w.deltaY : w.deltaY) / 0.23f;
-    while (std::abs (wheelSum) >= 1.0f && onStep)
-    {
-        const int d = wheelSum > 0.0f ? 1 : -1;
-        onStep (d);
-        wheelSum -= static_cast<float> (d);
-    }
+    gesture.wheel (w, onStep);
 }
 
 void LedDisplay::setValue (int v)
