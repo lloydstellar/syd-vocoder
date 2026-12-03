@@ -24,7 +24,7 @@ Fixed identifiers, never change them: product name "Syd Vocoder", company "Lloyd
 - Linux: `scripts/build-linux.sh` builds the plugin and runs all tests. `scripts/test-sanitize.sh` runs the core tests in a Debug build with ASan and UBSan, without JUCE. `cmake -DSYD_BUILD_PLUGIN=OFF` builds only the core and its tests (no JUCE download).
 - Windows: `scripts/build-windows.ps1` (`-Install`, `-Validate`). macOS and the details for all systems: `docs/building.md`.
 - Validation: pluginval at strictness 10 and the Steinberg VST3 validator in extensive mode, both must pass (`scripts/validate-linux.sh`, `docs/validation.md`).
-- Release archives: `scripts/package.sh` and `scripts/package.ps1`, run by `.github/workflows/release.yml` (GitHub) or `.gitlab-ci.yml` (GitLab) on a `v*` tag or by hand.
+- Release archives: `scripts/package.sh` and `scripts/package.ps1`, run by `.github/workflows/release.yml` on a `v*` tag or by hand.
 - Every change must keep `ctest` green on all three systems.
 
 ## Reference data

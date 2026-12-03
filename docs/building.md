@@ -158,7 +158,3 @@ To make a release:
 The macOS package holds an installer, `Install Syd Vocoder.pkg` (`packaging/macos/`, built by `scripts/package.sh` with `pkgbuild` and `productbuild`), that puts the plugin in `/Library/Audio/Plug-Ins/VST3`. The bundle is signed ad hoc, the installer is not signed, and neither is notarized: users open the installer once through System Settings, Privacy & Security (see `packaging/INSTALL-macos.txt`). Files written by Installer carry no quarantine flag, so the plugin then loads without further steps. `scripts/check-macos-pkg.sh` checks the package in CI and, with passwordless sudo, installs it.
 
 `.github/workflows/ci.yml` builds and tests on Linux for pull requests.
-
-### GitLab
-
-`.gitlab-ci.yml` runs the same builds on GitLab.com, for a private copy of the repository. A merge request or Build > Pipelines > Run pipeline builds and tests on Linux; the Windows build is a manual job (play button). A tag `v*` creates a GitLab release with the packages, stored in the project's package registry. In a tag pipeline the Windows job only runs when the CI/CD variable `WINDOWS_BUILDS` is `true`, and the macOS job only when `MACOS_BUILDS` is `true` (GitLab's hosted macOS runners are not available on every plan). Set them under Settings > CI/CD > Variables.
