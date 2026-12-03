@@ -214,6 +214,66 @@ private:
     juce::AudioProcessorValueTreeState::SliderAttachment volumeAttachment;
     juce::Rectangle<int> hardwareTitle;
 };
+
+// Shown over the panel while no voice comes in (no input bus enabled), which in Ableton Live
+// means the sidechain is not set up. It explains where the plugin belongs and how to route
+// the voice, with the steps for Live when the host is Live.
+class NoVoiceOverlay final : public ui::Overlay
+{
+public:
+    NoVoiceOverlay() { setPanel(); }
+
+    void setForLive (bool live)
+    {
+        if (std::exchange (forLive, live) == live)
+            return;
+        setPanel();
+        resized();
+        repaint();
+    }
+
+    void paint (juce::Graphics& g) override
+    {
+        Overlay::paint (g);
+        auto r = content();
+        g.setColour (ui::colours::labelText);
+        g.setFont (ui::font (ui::FontRole::label, 22.0f));
+        g.drawText ("No voice input", r.removeFromTop (32), juce::Justification::centredLeft);
+        r.removeFromTop (8);
+
+        juce::StringArray paragraphs;
+        if (forLive)
+            paragraphs = { "Syd Vocoder is an instrument. It belongs on a MIDI track, not on your vocal track. "
+                           "The MIDI track plays the synth, and your voice reaches Syd Vocoder through its sidechain.",
+                           "To connect your voice:",
+                           "1.  In the title bar of the Syd Vocoder device, click the sidechain toggle and switch Sidechain on.",
+                           "2.  Set Audio From to the audio track with your dry vocal.",
+                           "3.  On that audio track, set Monitor to In.",
+                           "This message closes by itself as soon as your voice comes in." };
+        else
+            paragraphs = { "Syd Vocoder is an instrument. Put it on an instrument (MIDI) track, not on your vocal track, "
+                           "and send your dry vocal to its sidechain input.",
+                           "The manual shows how to do this in your host (section 4, Other hosts).",
+                           "This message closes by itself as soon as your voice comes in." };
+
+        for (const auto& p : paragraphs)
+        {
+            juce::AttributedString s;
+            s.append (p, ui::font (ui::FontRole::lcdLine, 14.0f), ui::colours::labelText);
+            s.setLineSpacing (2.0f);
+            juce::TextLayout tl;
+            tl.createLayout (s, static_cast<float> (r.getWidth()));
+            tl.draw (g, r.removeFromTop (static_cast<int> (std::ceil (tl.getHeight()))).toFloat());
+            r.removeFromTop (p.startsWith ("To connect") || p.startsWith ("1.") || p.startsWith ("2.") ? 4 : 12);
+        }
+    }
+
+private:
+    // The Live text has the routing steps and needs a taller panel.
+    void setPanel() { panel = centred (600, forLive ? 330 : 240, SydVocoderEditor::baseWidth / 2, SydVocoderEditor::baseHeight / 2); }
+
+    bool forLive = false;
+};
 } // namespace
 
 // ---- The panel ----------------------------------------------------------------------------
@@ -296,8 +356,14 @@ public:
 
         about.onClose = [this] { about.setVisible (false); };
         diag.onClose = [this] { diag.setVisible (false); };
+        noVoice.onClose = [this] {
+            noVoice.setVisible (false);
+            noVoiceClosed = true;
+        };
+        noVoice.setForLive (juce::PluginHostType().isAbletonLive());
         addChildComponent (about);
         addChildComponent (diag);
+        addChildComponent (noVoice);
 
         setSize (SydVocoderEditor::baseWidth, SydVocoderEditor::baseHeight);
         showPreset (processor.getCurrentProgram());
@@ -357,6 +423,7 @@ public:
 
         about.setBounds (getLocalBounds());
         diag.setBounds (getLocalBounds());
+        noVoice.setBounds (getLocalBounds());
     }
 
     void refresh() { timerCallback(); }
@@ -366,6 +433,9 @@ public:
         about.setVisible (false);
         diag.setVisible (false);
     }
+
+    bool isNoVoiceShown() const { return noVoice.isVisible(); }
+    void setNoVoiceForLive (bool live) { noVoice.setForLive (live); }
 
     void openOverlay (bool showAbout)
     {
@@ -561,6 +631,24 @@ private:
 
         if (diag.isVisible() && (++diagTick & 1) == 0)
             updateDiagnostics();
+
+        updateNoVoice();
+    }
+
+    // The "No voice input" message: shown after two seconds in which the host runs the
+    // plugin without any input bus enabled, closed as soon as an input carries the voice.
+    // Closed by hand, it stays closed until a voice input has come and gone again. ABOUT
+    // and DIAG take precedence, so DIAG can be used to check the routing.
+    void updateNoVoice()
+    {
+        const auto& d = processor.diagnostics;
+        const bool missing = d.blocks.load() > 0 && d.voiceSource.load() < 0;
+        noVoiceTicks = missing ? noVoiceTicks + 1 : 0;
+        if (! missing)
+            noVoiceClosed = false;
+        const bool show = noVoiceTicks >= noVoiceDelayTicks && ! noVoiceClosed && ! about.isVisible() && ! diag.isVisible();
+        if (show != noVoice.isVisible())
+            noVoice.setVisible (show);
     }
 
     void updateDiagnostics()
@@ -635,6 +723,10 @@ private:
 
     AboutOverlay about;
     DiagOverlay diag { processor };
+    NoVoiceOverlay noVoice;
+    static constexpr int noVoiceDelayTicks = 60; // 2 s of the 30 Hz timer
+    int noVoiceTicks = 0;
+    bool noVoiceClosed = false;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Panel)
 };
@@ -696,4 +788,8 @@ void SydVocoderEditor::openOverlay (bool about) { panel->openOverlay (about); }
 void SydVocoderEditor::refresh() { panel->refresh(); }
 
 void SydVocoderEditor::closeOverlays() { panel->closeOverlays(); }
+
+bool SydVocoderEditor::isNoVoiceShown() const { return panel->isNoVoiceShown(); }
+
+void SydVocoderEditor::setNoVoiceForLive (bool live) { panel->setNoVoiceForLive (live); }
 } // namespace syd

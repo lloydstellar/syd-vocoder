@@ -4,6 +4,8 @@
 // With --snapshot <dir> it also writes screenshots of the editor:
 //   screenshot@1x.png (100 %), screenshot@2x.png (100 % at a display scale of 2),
 //   screenshot@075.png (75 %), screenshot@200.png (200 %), about.png, diag.png,
+//   no-voice.png and no-voice-live.png (the "No voice input" message, other hosts and Live,
+//   at a display scale of 2),
 //   preset-NN.png for every preset and morph-played.png (a preset with Morph, played at 70 %),
 //   and in manual/ the screenshots of the user manual (writeManualSnapshots below).
 #include "plugin/PluginEditor.h"
@@ -408,6 +410,54 @@ int main (int argc, char** argv)
             expect (clicks == 1 && proc->getCurrentProgram() == 3, "a click opens the menu and keeps the preset");
             proc->setCurrentProgram (0);
         }
+    }
+
+    // "No voice input": shown after 2 s without an enabled input bus, gone once one carries the voice.
+    {
+        auto p = std::make_unique<syd::SydVocoderProcessor>();
+        p->prepareToPlay (48000.0, 256);
+        auto run = [&p] {
+            juce::AudioBuffer<float> buf (std::max (p->getTotalNumInputChannels(), p->getTotalNumOutputChannels()), 256);
+            buf.clear();
+            juce::MidiBuffer midi;
+            p->processBlock (buf, midi);
+        };
+        auto ed = std::unique_ptr<juce::AudioProcessorEditor> (p->createEditor());
+        auto& editor = static_cast<syd::SydVocoderEditor&> (*ed);
+        auto ticks = [&editor] (int n) {
+            for (int i = 0; i < n; ++i)
+                editor.refresh();
+        };
+        ticks (90);
+        expect (! editor.isNoVoiceShown(), "no message before the host has run the plugin");
+        run();
+        ticks (90);
+        expect (! editor.isNoVoiceShown(), "no message while the main input is enabled");
+
+        p->getBus (true, 0)->enable (false); // as Ableton Live without a sidechain
+        run();
+        ticks (30);
+        expect (! editor.isNoVoiceShown(), "no message within the first 2 s");
+        ticks (31);
+        expect (editor.isNoVoiceShown(), "the message shows after 2 s without a voice input");
+        if (snapshotDir != juce::File())
+        {
+            writePng (snapshot (editor, 2.0f), snapshotDir.getChildFile ("no-voice.png"));
+            editor.setNoVoiceForLive (true);
+            writePng (snapshot (editor, 2.0f), snapshotDir.getChildFile ("no-voice-live.png"));
+            editor.setNoVoiceForLive (false);
+        }
+        editor.openOverlay (false);
+        ticks (1);
+        expect (! editor.isNoVoiceShown(), "DIAG takes precedence over the message");
+        editor.closeOverlays();
+        ticks (1);
+        expect (editor.isNoVoiceShown(), "the message returns when DIAG closes");
+
+        p->getBus (true, 0)->enable (true); // the sidechain is set up
+        run();
+        ticks (1);
+        expect (! editor.isNoVoiceShown(), "the message closes as soon as an input carries the voice");
     }
 
     if (failures == 0)

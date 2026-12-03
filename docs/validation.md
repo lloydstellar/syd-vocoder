@@ -52,5 +52,7 @@ vst3-validator -e "build/SydVocoder_artefacts/Release/VST3/Syd Vocoder.vst3"
 | 1.0.0 | Linux x64 (GCC 16) | passed | 537 of 537 passed |
 | 1.1.0 | Linux x64 (GCC 16), VST3 | passed | 537 of 537 passed |
 | 1.1.0 | Linux x64 (GCC 16), LV2 | passed | not applicable |
+| 1.1.1 | Linux x64 (GCC 16), VST3 | passed | 537 of 537 passed |
+| 1.1.1 | Linux x64 (GCC 16), LV2 | passed | not applicable |
 
 The Audio Unit is validated by auval and pluginval in the release workflow on macOS.

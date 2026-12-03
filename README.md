@@ -1,6 +1,6 @@
 # Syd Vocoder
 
-By Lloyd Stellar. Version 1.1.0.
+By Lloyd Stellar. Version 1.1.1.
 
 A free, open-source vocoder plugin (VST3, Audio Unit and LV2) inspired by the classic vocoder of the Clavia Nord Modular G1 and Nord Micro Modular.
 
@@ -20,6 +20,7 @@ Syd Vocoder rebuilds the sound of the Nord Modular vocoder as closely as it can:
 - Micro hardware mode: a model of the Micro Modular's 16-bit input converter (filter, clipping, noise) and 18-bit output converter. INPUT sets how hard you drive it.
 - Resizable window, 75 to 200 %.
 - Drag or scroll on the preset display to step through the presets quickly.
+- A message on the panel explains the routing when no voice comes in, with the steps for Ableton Live.
 
 ## Download
 

@@ -67,7 +67,7 @@ The snapshot tool now also writes `screenshot@200.png` (window at 200 %) and `mo
 - `src/plugin/PluginEditor.cpp`: the panel and all positions, in `namespace layout` at the top (base logical px). Change positions there.
 - `src/plugin/ui/Skin.*`: colours, the embedded fonts, the images, the vector drawing of every control (`ui::draw`) and the LookAndFeel.
 - `src/plugin/ui/Widgets.*`: knob, panel button, label box, LED, preset display (LCD), LED display, overlay.
-- `tests/editor_tests.cpp` (ctest `editor_tests`): base size, resize limits and aspect ratio, the window size saved in the state, the preset menu. `build/syd_editor_tests --snapshot <dir>` writes screenshots: 100 %, 100 % at display scale 2, 75 %, the About and DIAG overlays, and every preset.
+- `tests/editor_tests.cpp` (ctest `editor_tests`): base size, resize limits and aspect ratio, the window size saved in the state, the preset menu. `build/syd_editor_tests --snapshot <dir>` writes screenshots: 100 %, 100 % at display scale 2, 75 %, the About, DIAG and "No voice input" overlays, and every preset.
 
 ### Measured clearances (background@2x.jpg, divided by 2)
 
@@ -100,6 +100,7 @@ In editor v1 nothing was drawn between y 88 and y 386; editor v2 uses the red ba
 - Morph has a thin track printed around it; an amber arc on the track shows Morph as played (knob, aftertouch or CC; the processor's `morphShown`), so aftertouch is visible although the knob does not move. (Editor v1 had a full amber ring with a brighter arc.)
 - CLIP lights for half a second after the input reached full scale. HARDWARE toggles Micro/Off; the green LEDs show the state.
 - ABOUT opens an overlay with the credits (Nord Modular inspiration, the Clavia trademark line, the AGPLv3 note, the version, JUCE and the fonts). DIAG opens the diagnostics with the hardware settings (Micro hardware, ADC noise, DAC droop, Micro volume). A click outside the panel or on CLOSE closes them.
+- "No voice input": an overlay shown after 2 s in which the host runs the plugin with no input bus enabled (`voiceSource` -1, which is Ableton Live without a sidechain). In Live it gives the routing steps, elsewhere a short pointer to the manual. It closes as soon as an input carries the voice; closed by hand, it stays closed until a voice input has come and gone again. ABOUT and DIAG take precedence.
 - Window: 75 to 200 % of 900 x 672, aspect ratio locked, with a quiet corner grip. The size is saved in the plugin state (`editorScale`). The whole panel is laid out once at the base size and scaled with a transform, so text and vectors stay sharp.
 - The editor timer runs at 30 Hz and only reads the processor's atomics and parameters.
 

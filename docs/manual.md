@@ -1,4 +1,4 @@
-# Syd Vocoder 1.1.0 user manual
+# Syd Vocoder 1.1.1 user manual
 
 Syd Vocoder is a free vocoder plugin (VST3, Audio Unit and LV2 instrument) by Lloyd Stellar ([lloydstellar.nl](https://lloydstellar.nl)). It is inspired by the classic vocoder of the Clavia Nord Modular and recreates its sound as closely as possible.
 
@@ -90,6 +90,14 @@ Syd Vocoder is an instrument. It goes on a MIDI track, and your voice comes in t
 5. **Check.** If you hear nothing, click DIAG on the panel. "Voice read from" should say "Main input", the "Main input" line should show a level while you sing, and the MIDI event count should go up when you play. See [Troubleshooting](#10-troubleshooting).
 
 Live hands the sidechain signal to the plugin on its main input. That is expected: Syd Vocoder reads the voice from whichever input carries it (see [section 4](#4-other-hosts)).
+
+### The "No voice input" message
+
+When no voice reaches Syd Vocoder for two seconds, a message covers the panel. In Live this means that the sidechain is not set up yet. The message sums up steps 1 and 3 above, and it closes by itself as soon as the voice comes in. To close it yourself, click CLOSE or anywhere outside the box; it then stays away until the voice has come in once and gone again. After closing it you can open DIAG to check the routing.
+
+<p align="center"><img src="manual/no-voice.png" width="610" alt="The No voice input message in Ableton Live"></p>
+
+In other hosts the message is shorter and points to [section 4](#4-other-hosts). Most other hosts keep the main input switched on, so they never show it.
 
 ### Monitoring
 

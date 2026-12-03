@@ -39,6 +39,8 @@ public:
     void openOverlay (bool about);
     void closeOverlays();
     void refresh(); // one editor timer tick
+    bool isNoVoiceShown() const;
+    void setNoVoiceForLive (bool); // the Ableton Live text, normally chosen by the host
 
     class Panel;
 
