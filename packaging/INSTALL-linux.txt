@@ -1,18 +1,22 @@
-Syd Vocoder for Linux (x86-64 VST3)
-===================================
+Syd Vocoder for Linux (x86-64, VST3 and LV2)
+============================================
 
 Install
 -------
 
 1. Close your DAW.
-2. Copy the folder "Syd Vocoder.vst3" to one of these folders:
+2. Copy the folder "Syd Vocoder.vst3", "Syd Vocoder.lv2" or both, depending on which plugin
+   format your DAW uses:
 
-       ~/.vst3/            (only for your user account)
-       /usr/lib/vst3/      (for all users, needs root; some distributions use /usr/local/lib/vst3/)
+       ~/.vst3/            VST3, only for your user account
+       /usr/lib/vst3/      VST3, for all users (needs root; some distributions use /usr/local/lib/vst3/)
+       ~/.lv2/             LV2, only for your user account
+       /usr/lib/lv2/       LV2, for all users (needs root; some distributions use /usr/local/lib/lv2/)
 
    For example:
 
        mkdir -p ~/.vst3 && cp -r "Syd Vocoder.vst3" ~/.vst3/
+       mkdir -p ~/.lv2 && cp -r "Syd Vocoder.lv2" ~/.lv2/
 
 3. Start the DAW and rescan plugins if it does not find Syd Vocoder by itself.
 
@@ -20,14 +24,16 @@ Requirements: an x86-64 distribution with glibc 2.35 or newer (Ubuntu 22.04, Deb
 Fedora 36 or later), the GCC C++ runtime (libstdc++.so.6), ALSA (libasound.so.2), FreeType
 (libfreetype.so.6) and Fontconfig (libfontconfig.so.1). The window needs X11 or XWayland.
 
-To uninstall, delete the folder "Syd Vocoder.vst3" again.
+To uninstall, delete the folders "Syd Vocoder.vst3" and "Syd Vocoder.lv2" again.
 
 Using it
 --------
 
 Syd Vocoder is an instrument: load it on a MIDI track, play the carrier with MIDI and send
-your voice to its sidechain input. The manual explains the routing for Ableton Live (on
-Windows and macOS) and other hosts, every control and the presets.
+your voice to its sidechain input. The LV2 version has no separate sidechain: route your
+voice to its two audio inputs. The manual explains the routing for Ableton Live (on Windows
+and macOS) and other hosts, every control and the presets. Syd Vocoder has not been tested
+in a Linux host yet.
 
 Licence: GNU Affero General Public License v3.0 (LICENSE.txt). The embedded fonts are under the
 SIL Open Font License 1.1 (FONTS-OFL.txt).

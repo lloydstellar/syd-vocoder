@@ -8,9 +8,11 @@ Syd Vocoder is a CMake project. You need:
 
 JUCE 9.0.5 is downloaded by CMake (FetchContent) during the first configure, so the first configure needs internet access and takes a few minutes. JUCE is used under its AGPLv3 licence option.
 
-The build makes the VST3 plugin and the tests. The plugin ends up in
+The build makes the plugin and the tests: the VST3 on every system, plus the Audio Unit on macOS and the LV2 on Linux. The plugins end up in
 
     BUILD_DIR/SydVocoder_artefacts/Release/VST3/Syd Vocoder.vst3
+    BUILD_DIR/SydVocoder_artefacts/Release/AU/Syd Vocoder.component     (macOS)
+    BUILD_DIR/SydVocoder_artefacts/Release/LV2/Syd Vocoder.lv2          (Linux)
 
 CMake options:
 
@@ -42,7 +44,10 @@ This configures into `build/`, builds the plugin and runs all tests. To install 
 
 ```sh
 mkdir -p ~/.vst3 && cp -r "build/SydVocoder_artefacts/Release/VST3/Syd Vocoder.vst3" ~/.vst3/
+mkdir -p ~/.lv2 && cp -r "build/SydVocoder_artefacts/Release/LV2/Syd Vocoder.lv2" ~/.lv2/
 ```
+
+The LV2 version has one stereo input and no sidechain bus. JUCE's LV2 wrapper switches every bus on and gives each channel a fixed port, so the processor could not tell a used sidechain from an unused one (`SydVocoderProcessor::busesFor`).
 
 `scripts/test-sanitize.sh` builds the DSP core and its tests in `build-sanitize/` with the sanitizers and runs them.
 
@@ -59,7 +64,7 @@ ctest --test-dir build --output-on-failure
 
 Leave out `CMAKE_OSX_ARCHITECTURES` for a build for your own machine only. macOS 11 is the oldest system the release supports (JUCE 9 itself goes down to 10.11).
 
-Install by copying `Syd Vocoder.vst3` to `~/Library/Audio/Plug-Ins/VST3/`. A local build is signed ad hoc by the linker and loads without further steps on the machine that built it.
+Install by copying `Syd Vocoder.vst3` to `~/Library/Audio/Plug-Ins/VST3/` and `Syd Vocoder.component` to `~/Library/Audio/Plug-Ins/Components/`. A local build is signed ad hoc by the linker and loads without further steps on the machine that built it. After copying a new Audio Unit, `killall -9 AudioComponentRegistrar` makes macOS scan it again.
 
 ## Windows
 
@@ -131,17 +136,17 @@ The DIAG button opens the diagnostics: sample rate, block size, MIDI events, per
 
 `scripts/package.sh BUILD_DIR` (Linux and macOS) and `.\scripts\package.ps1 -BuildDir BUILD_DIR` (Windows) pack a Release build into `dist/`:
 
-- `SydVocoder-VERSION-linux-x64.tar.gz`
-- `SydVocoder-VERSION-macos-universal.zip` with the installer `Install Syd Vocoder.pkg` (the bundle is signed ad hoc with `codesign --force --deep -s -` first; macOS only, it needs `pkgbuild` and `productbuild` from Xcode)
+- `SydVocoder-VERSION-linux-x64.tar.gz` with `Syd Vocoder.vst3` and `Syd Vocoder.lv2`
+- `SydVocoder-VERSION-macos-universal.zip` with the installer `Install Syd Vocoder.pkg` for the VST3 and the Audio Unit (the bundles are signed ad hoc with `codesign --force --deep -s -` first; macOS only, it needs `pkgbuild` and `productbuild` from Xcode)
 - `SydVocoder-VERSION-windows-x64.zip`
 
-The version comes from the `project()` line in `CMakeLists.txt`. Each package holds one folder `SydVocoder-VERSION/` with `Syd Vocoder.vst3`, `INSTALL.txt` (from `packaging/`), `LICENSE.txt`, `FONTS-OFL.txt` and the manual. With `--manual-pdf FILE` (`-ManualPdf FILE` on Windows, or the environment variable `MANUAL_PDF`) the manual goes in as a PDF; without it as `Manual/manual.md` with its images.
+The version comes from the `project()` line in `CMakeLists.txt`. Each package holds one folder `SydVocoder-VERSION/` with the plugin (or the installer), `INSTALL.txt` (from `packaging/`), `LICENSE.txt`, `FONTS-OFL.txt` and the manual. With `--manual-pdf FILE` (`-ManualPdf FILE` on Windows, or the environment variable `MANUAL_PDF`) the manual goes in as a PDF; without it as `Manual/manual.md` with its images.
 
 `scripts/build-manual.sh [OUT.pdf]` makes the PDF: `scripts/md2html.py` (Python standard library) turns `docs/manual.md` into an HTML page, and headless Chrome or Chromium prints it to A4.
 
 ## Releases
 
-The workflow `.github/workflows/release.yml` builds, tests and packages Syd Vocoder on Windows, macOS (universal) and Linux, and builds the PDF manual. It runs when a tag `v*` is pushed, or by hand from the Actions tab (then it only uploads the packages as workflow artifacts).
+The workflow `.github/workflows/release.yml` builds, tests and packages Syd Vocoder on Windows, macOS (universal) and Linux, and builds the PDF manual. On Linux it runs pluginval on the VST3 and the LV2; on macOS it installs the package and runs auval and pluginval on the installed Audio Unit and VST3. It runs when a tag `v*` is pushed, or by hand from the Actions tab (then it only uploads the packages as workflow artifacts).
 
 To make a release:
 
@@ -149,12 +154,12 @@ To make a release:
 2. Tag and push:
 
    ```sh
-   git tag v1.0.0
-   git push origin v1.0.0
+   git tag v1.1.0
+   git push origin v1.1.0
    ```
 
 3. The workflow creates a GitHub release for the tag with the three packages attached.
 
-The macOS package holds an installer, `Install Syd Vocoder.pkg` (`packaging/macos/`, built by `scripts/package.sh` with `pkgbuild` and `productbuild`), that puts the plugin in `/Library/Audio/Plug-Ins/VST3`. The bundle is signed ad hoc, the installer is not signed, and neither is notarized: users open the installer once through System Settings, Privacy & Security (see `packaging/INSTALL-macos.txt`). Files written by Installer carry no quarantine flag, so the plugin then loads without further steps. `scripts/check-macos-pkg.sh` checks the package in CI and, with passwordless sudo, installs it.
+The macOS package holds an installer, `Install Syd Vocoder.pkg` (`packaging/macos/`, built by `scripts/package.sh` with `pkgbuild` and `productbuild`), with one component package per format: `SydVocoder-vst3.pkg` puts the VST3 in `/Library/Audio/Plug-Ins/VST3`, `SydVocoder-au.pkg` the Audio Unit in `/Library/Audio/Plug-Ins/Components` (its postinstall script restarts `AudioComponentRegistrar`, so hosts see the new version). The bundles are signed ad hoc, the installer is not signed, and neither is notarized: users open the installer once through System Settings, Privacy & Security (see `packaging/INSTALL-macos.txt`). Files written by Installer carry no quarantine flag, so the plugin then loads without further steps. `scripts/check-macos-pkg.sh` checks the package in CI and, with passwordless sudo, installs it and runs auval.
 
 `.github/workflows/ci.yml` builds and tests on Linux for pull requests.

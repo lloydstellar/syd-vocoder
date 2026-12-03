@@ -1,10 +1,10 @@
-Syd Vocoder for macOS (VST3, Apple silicon and Intel, macOS 11 or newer)
-=======================================================================
+Syd Vocoder for macOS (VST3 and Audio Unit, Apple silicon and Intel, macOS 11 or newer)
+======================================================================================
 
 Install
 -------
 
-1. Close your DAW (Ableton Live, for example).
+1. Close your DAW (Ableton Live or Logic Pro, for example).
 
 2. Double-click "Install Syd Vocoder.pkg".
 
@@ -26,12 +26,14 @@ Install
    use to log in. When it says the installation was successful, click Close. If it asks
    whether to move the installer to the Bin, either answer is fine.
 
-   The plugin is now in /Library/Audio/Plug-Ins/VST3/. You do not have to open that folder.
+   The plugin is now in /Library/Audio/Plug-Ins/VST3/ (VST3) and
+   /Library/Audio/Plug-Ins/Components/ (Audio Unit). You do not have to open those folders.
 
 4. Start your DAW. Ableton Live finds Syd Vocoder by itself if "Use VST3 Plug-In System
    Folders" is on. If it does not show up: Live > Settings > Plug-Ins, switch on
    "Use VST3 Plug-In System Folders" and click Rescan. Syd Vocoder is in the browser under
-   Plug-Ins > VST3 > Lloyd Stellar.
+   Plug-Ins > VST3 > Lloyd Stellar. In Logic Pro, Syd Vocoder is under
+   AU Instruments > Lloyd Stellar.
 
 The manual (Syd Vocoder Manual.pdf) shows step by step how to set up the voice track and
 the MIDI track in Ableton Live.
@@ -50,15 +52,16 @@ Uninstall
 ---------
 
 In the Finder, choose Go > Go to Folder, type /Library/Audio/Plug-Ins/VST3 and press Return.
-Drag "Syd Vocoder.vst3" to the Bin and enter your password.
+Drag "Syd Vocoder.vst3" to the Bin and enter your password. Do the same for
+"Syd Vocoder.component" in /Library/Audio/Plug-Ins/Components.
 
 Using it
 --------
 
 Syd Vocoder is an instrument: load it on a MIDI track, play the carrier with MIDI and send
 your voice to its sidechain input. The manual explains the routing for Ableton Live and
-other hosts, every control and the presets. Logic Pro needs an Audio Unit, which Syd Vocoder
-does not have.
+other hosts, every control and the presets. The Audio Unit passes Apple's validation
+(auval) but has not been tested in Logic Pro yet.
 
 Licence: GNU Affero General Public License v3.0 (LICENSE.txt). The embedded fonts are under the
 SIL Open Font License 1.1 (FONTS-OFL.txt).

@@ -1,6 +1,6 @@
 #!/bin/sh
-# Validates the built plugin with pluginval (strictness 10) and Steinberg's VST3
-# validator (extensive mode). Both must be on PATH: pluginval from
+# Validates the built VST3 and LV2 with pluginval (strictness 10), and the VST3 with
+# Steinberg's VST3 validator (extensive mode). Both must be on PATH: pluginval from
 # github.com/Tracktion/pluginval releases, vst3-validator built from the VST3 SDK
 # (see docs/validation.md).
 #
@@ -11,5 +11,6 @@ cd "$(dirname "$0")/.."
 CONFIG=${1:-Release}
 PLUGIN="build/SydVocoder_artefacts/$CONFIG/VST3/Syd Vocoder.vst3"
 pluginval --strictness-level 10 --timeout-ms 120000 "$PLUGIN"
+pluginval --strictness-level 10 --timeout-ms 120000 "build/SydVocoder_artefacts/$CONFIG/LV2/Syd Vocoder.lv2"
 vst3-validator -e "$PLUGIN"
 echo "Validation passed."

@@ -1,6 +1,6 @@
-# Syd Vocoder 1.0.0 user manual
+# Syd Vocoder 1.1.0 user manual
 
-Syd Vocoder is a free vocoder plugin (VST3 instrument) by Lloyd Stellar ([lloydstellar.nl](https://lloydstellar.nl)). It is inspired by the classic vocoder of the Clavia Nord Modular and recreates its sound as closely as possible.
+Syd Vocoder is a free vocoder plugin (VST3, Audio Unit and LV2 instrument) by Lloyd Stellar ([lloydstellar.nl](https://lloydstellar.nl)). It is inspired by the classic vocoder of the Clavia Nord Modular and recreates its sound as closely as possible.
 
 <p align="center"><img src="manual/panel.jpg" width="900" alt="Syd Vocoder with the start preset, Deep Vocoder"></p>
 
@@ -37,7 +37,7 @@ Syd Vocoder recreates the Nord Modular vocoder as closely as possible. In practi
 
 ## 2. Installing
 
-Syd Vocoder is a VST3 plugin for Windows, macOS and Linux. On macOS it comes with an installer. On Windows and Linux the plugin is a folder called `Syd Vocoder.vst3` that you copy to the VST3 folder of your system. Then start your host and let it scan for plugins. Syd Vocoder shows up as an instrument from the maker Lloyd Stellar.
+Syd Vocoder is a VST3 plugin for Windows, macOS and Linux. On macOS there is also an Audio Unit, for Logic Pro and other hosts that use Audio Units, and on Linux an LV2 version. On macOS it comes with an installer that puts both the VST3 and the Audio Unit in place. On Windows and Linux the plugin is a folder (`Syd Vocoder.vst3`, and on Linux also `Syd Vocoder.lv2`) that you copy to the plugin folder of your system. Then start your host and let it scan for plugins. Syd Vocoder shows up as an instrument from the maker Lloyd Stellar.
 
 Close the host before you install or update. Some hosts, Ableton Live among them, only pick up a new version after a restart.
 
@@ -51,11 +51,11 @@ The download holds `Install Syd Vocoder.pkg`, this manual and `INSTALL.txt`. The
 4. The installer starts. Click Continue and Install, and enter the password you use to log in to your Mac. Click Close when it is done.
 5. Start your DAW. Live finds the plugin by itself when "Use VST3 Plug-In System Folders" is on (see [section 3](#3-setting-it-up-in-ableton-live)).
 
-The installer puts the plugin in `/Library/Audio/Plug-Ins/VST3/`, for all users of the Mac. To update, close the DAW and run the installer of the new version; it replaces the old one. If you once copied a test version into your own Library folder by hand, delete that copy, or the DAW may list Syd Vocoder twice: in the Finder choose Go, Go to Folder, type `~/Library/Audio/Plug-Ins/VST3` and drag `Syd Vocoder.vst3` to the Bin.
+The installer puts the VST3 in `/Library/Audio/Plug-Ins/VST3/` and the Audio Unit in `/Library/Audio/Plug-Ins/Components/`, for all users of the Mac. In Logic Pro, Syd Vocoder is under AU Instruments, Lloyd Stellar. To update, close the DAW and run the installer of the new version; it replaces the old one. If you once copied a test version into your own Library folder by hand, delete that copy, or the DAW may list Syd Vocoder twice: in the Finder choose Go, Go to Folder, type `~/Library/Audio/Plug-Ins/VST3` and drag `Syd Vocoder.vst3` to the Bin.
 
-To uninstall, choose Go, Go to Folder in the Finder, type `/Library/Audio/Plug-Ins/VST3` and drag `Syd Vocoder.vst3` to the Bin.
+To uninstall, choose Go, Go to Folder in the Finder, type `/Library/Audio/Plug-Ins/VST3` and drag `Syd Vocoder.vst3` to the Bin. Do the same with `Syd Vocoder.component` in `/Library/Audio/Plug-Ins/Components`.
 
-Tested on a recent MacBook with Ableton Live 12.4.
+The VST3 was tested on a recent MacBook with Ableton Live 12.4. The Audio Unit passes Apple's validation (auval) but has not been tested in Logic Pro yet.
 
 ### Windows
 
@@ -69,7 +69,7 @@ You need administrator rights to copy into that folder. Copy the whole folder, n
 
 ### Linux
 
-Copy `Syd Vocoder.vst3` to `~/.vst3/` (create the folder if it does not exist). Syd Vocoder has not been tested in a Linux host yet.
+Copy `Syd Vocoder.vst3` to `~/.vst3/` for hosts that use VST3, and `Syd Vocoder.lv2` to `~/.lv2/` for hosts that use LV2 (create the folders if they do not exist). Syd Vocoder has not been tested in a Linux host yet.
 
 ## 3. Setting it up in Ableton Live
 
@@ -117,11 +117,13 @@ The vocoder itself adds a little delay on top, as the Nord did, and this part is
 
 ## 4. Other hosts
 
-Only Ableton Live 12.4 has been tested, on Windows and on macOS. The notes below describe how it should work elsewhere. If you try another host, please report what worked (see [section 12](#12-credits-licence-and-source-code)).
+Only Ableton Live 12.4 has been tested, on Windows and on macOS, with the VST3. The notes below describe how it should work elsewhere. If you try another host, please report what worked (see [section 12](#12-credits-licence-and-source-code)).
 
 Syd Vocoder has a stereo main input and a stereo sidechain input. When the host has switched the sidechain input on, the voice is read from the sidechain. Otherwise it is read from the main input. The choice depends only on which input the host has enabled, never on the signal, so it cannot switch in the middle of a phrase.
 
 The left channel carries the voice. Two presets (cylon vocoder and Vocoder 2) mix the left and right channels; a mono voice sent to both channels, which is what a mono track does in most hosts, is right for every preset.
+
+The LV2 version (Linux) has only the stereo input, no separate sidechain: route the voice to its two audio inputs. LV2 has no way for a host to switch an input on or off, so with two inputs the plugin could not tell which one carries the voice.
 
 So in any host you have two options:
 
@@ -133,7 +135,9 @@ In every host, the instrument track must also receive MIDI from your keyboard.
 | Host | Status | How it should work |
 |---|---|---|
 | Ableton Live 12 | tested (12.4, Windows and macOS) | [Section 3](#3-setting-it-up-in-ableton-live). |
-| Reaper | untested | Put Syd Vocoder on a track that receives MIDI. Send the voice track to it: to channels 1/2 for the main input, or to 3/4 and use the plugin's sidechain pins. |
+| Logic Pro (Audio Unit) | untested | Create a software instrument track with Syd Vocoder (AU Instruments, Lloyd Stellar). In the header of the plugin window, choose the voice track or input in the Side Chain menu. |
+| Reaper | untested | Put Syd Vocoder on a track that receives MIDI. Send the voice track to it: to channels 1/2 for the main input, or to 3/4 and use the plugin's sidechain pins (VST3; the LV2 version only has channels 1/2). |
+| Ardour (LV2 or VST3) | untested | Put Syd Vocoder on a MIDI track. In the plugin's Pin Connections, add a sidechain input, feed it from the voice track and connect it to the plugin's audio inputs. |
 | Bitwig Studio | untested | Put Syd Vocoder on an instrument track and pick the voice track as the sidechain source in the device. |
 | Cubase | untested | Put Syd Vocoder on an instrument track, activate its side-chain input in the plugin window and add the voice track as the side-chain source. |
 | FL Studio | untested | Load Syd Vocoder as a generator. Route the mixer track with the microphone to Syd Vocoder's mixer track as a sidechain, then select that sidechain as the plugin's input in the wrapper. |

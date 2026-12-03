@@ -1,0 +1,5 @@
+#!/bin/sh
+# Removes an earlier Syd Vocoder from the system Components folder, so no stale files stay
+# inside the bundle after an update.
+rm -rf "/Library/Audio/Plug-Ins/Components/Syd Vocoder.component"
+exit 0

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(SydVocoder VERSION 1.0.0 LANGUAGES C CXX)
+project(SydVocoder VERSION 1.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -117,19 +117,28 @@ FetchContent_Declare(
     GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(JUCE)
 
+# VST3 everywhere, plus the Audio Unit on macOS and LV2 on Linux.
+set(SYD_FORMATS VST3)
+if(APPLE)
+    list(APPEND SYD_FORMATS AU)
+elseif(UNIX)
+    list(APPEND SYD_FORMATS LV2)
+endif()
+
 juce_add_plugin(SydVocoder
     PRODUCT_NAME "Syd Vocoder"
     COMPANY_NAME "Lloyd Stellar"
     PLUGIN_MANUFACTURER_CODE Lyst
     PLUGIN_CODE Syd1
     BUNDLE_ID com.lloydstellar.sydvocoder
-    FORMATS VST3
+    FORMATS ${SYD_FORMATS}
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS FALSE
     VST3_CATEGORIES Instrument Synth
+    LV2URI https://lloydstellar.nl/plugins/syd-vocoder
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
 target_sources(SydVocoder PRIVATE

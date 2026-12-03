@@ -19,7 +19,8 @@ namespace syd
 // always the internal synth: the plugin forces C1 to it,
 // also for presets whose patch used the sidechain as carrier. Ableton Live routes a
 // VST3 instrument's sidechain to the main input bus, so the voice is read from the aux
-// "Sidechain" bus only when a host enables it, otherwise from the main input.
+// "Sidechain" bus only when a host enables it, otherwise from the main input. The LV2
+// version has no sidechain bus (busesFor).
 // The DSP is syd::Engine (src/core/engine.h): rate conversion to the 96 kHz island
 // and the fixed Nord chain (syd::Chain), stereo out.
 //
@@ -127,6 +128,7 @@ public:
                                                                "knob5", "knob6", "knob7" };
 
 private:
+    static BusesProperties busesFor (WrapperType);
     void loadPresets();
     void selectPreset (int index, bool resetControls);
     void selectPresetLocked (int index, bool resetControls); // writerLock and a ControlWrite held

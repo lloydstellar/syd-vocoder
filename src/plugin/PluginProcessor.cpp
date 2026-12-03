@@ -29,11 +29,20 @@ float gainOf (float controlDb, double trimDb) noexcept
 }
 } // namespace
 
+// The main input and an optional sidechain; the voice comes in on either (processBlock).
+// LV2 has no buses that a host enables: JUCE enables them all and gives every channel a
+// fixed port, so the sidechain would always win over the main input. The LV2 version
+// therefore has only the main input, and the host routes the voice to its two ports.
+juce::AudioProcessor::BusesProperties SydVocoderProcessor::busesFor (WrapperType type)
+{
+    auto buses = BusesProperties().withInput ("Input", juce::AudioChannelSet::stereo(), true);
+    if (type != wrapperType_LV2)
+        buses = buses.withInput ("Sidechain", juce::AudioChannelSet::stereo(), false);
+    return buses.withOutput ("Output", juce::AudioChannelSet::stereo(), true);
+}
+
 SydVocoderProcessor::SydVocoderProcessor()
-    : AudioProcessor (BusesProperties()
-                          .withInput ("Input", juce::AudioChannelSet::stereo(), true)
-                          .withInput ("Sidechain", juce::AudioChannelSet::stereo(), false)
-                          .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
+    : AudioProcessor (busesFor (juce::PluginHostType::getPluginLoadedAs())),
       parameters (*this, nullptr, "SydVocoder", createParameterLayout())
 {
     for (int k = 0; k < Preset::numKnobs; ++k)

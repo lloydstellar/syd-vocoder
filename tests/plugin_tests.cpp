@@ -311,5 +311,34 @@ int main()
         expect (hw != nullptr && ! hw->isAutomatable(), "the Hardware switch is not automatable");
     }
 
+    // LV2: one stereo input and no sidechain bus, because the LV2 wrapper enables every bus.
+    // With all buses on, the voice on the first two ports must still be played.
+    {
+        juce::PluginHostType::jucePlugInClientCurrentWrapperType = juce::AudioProcessor::wrapperType_LV2;
+        auto p = std::make_unique<syd::SydVocoderProcessor>();
+        juce::PluginHostType::jucePlugInClientCurrentWrapperType = juce::AudioProcessor::wrapperType_Undefined;
+        expect (p->getBusCount (true) == 1 && p->getBus (true, 0)->isEnabled()
+                    && p->getTotalNumInputChannels() == 2 && p->getTotalNumOutputChannels() == 2,
+                "the LV2 version has one stereo input and one stereo output");
+        p->enableAllBuses();
+        p->prepareToPlay (48000.0, 256);
+        double sum = 0.0;
+        for (int n = 0; n < 40; ++n)
+        {
+            juce::AudioBuffer<float> buf (2, 256);
+            buf.clear();
+            for (int i = 0; i < 256; ++i)
+                buf.setSample (0, i, 0.3f * std::sin (0.05f * static_cast<float> (n * 256 + i)));
+            juce::MidiBuffer events;
+            if (n == 0)
+                events.addEvent (juce::MidiMessage::noteOn (1, 60, (juce::uint8) 100), 0);
+            p->processBlock (buf, events);
+            if (n >= 20)
+                for (int i = 0; i < 256; ++i)
+                    sum += static_cast<double> (buf.getSample (0, i)) * buf.getSample (0, i);
+        }
+        expect (std::sqrt (sum / (20.0 * 256.0)) > 1e-4, "the LV2 version plays the voice on its input");
+    }
+
     return failures == 0 ? 0 : 1;
 }

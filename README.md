@@ -1,8 +1,8 @@
 # Syd Vocoder
 
-By Lloyd Stellar. Version 1.0.0.
+By Lloyd Stellar. Version 1.1.0.
 
-A free, open-source vocoder plugin (VST3) inspired by the classic vocoder of the Clavia Nord Modular G1 and Nord Micro Modular.
+A free, open-source vocoder plugin (VST3, Audio Unit and LV2) inspired by the classic vocoder of the Clavia Nord Modular G1 and Nord Micro Modular.
 
 "Nord" is Swedish for north. "Syd" is south.
 
@@ -12,17 +12,18 @@ Syd Vocoder rebuilds the sound of the Nord Modular vocoder as closely as it can:
 
 ## Features
 
-- VST3 instrument for Windows, macOS and Linux. MIDI plays the internal carrier synth; the voice comes in through the sidechain or the main input.
+- VST3 instrument for Windows, macOS and Linux, plus an Audio Unit on macOS and LV2 on Linux. MIDI plays the internal carrier synth; the voice comes in through the sidechain or the main input.
 - The vocoder, carrier oscillators, envelopes and effects in 24-bit fixed point, each block checked by tests against reference vectors with 0 bits of difference.
 - 21 presets based on Nord Modular vocoder patches of the late 1990s and a few of our own, each crediting its author. Levels are calibrated: at the default output, a loud and dynamic voice makes every preset peak between -6 and -3 dBTP.
 - Seven knobs and a Morph knob per preset, with the Nord's knob and morph behaviour and its parameter glide. Morph follows aftertouch or the mod wheel where the patch says so.
 - Up to 32 voices (16 in presets that run a vocoder per voice), with Nord-style voice allocation, drones and sustain pedal.
 - Micro hardware mode: a model of the Micro Modular's 16-bit input converter (filter, clipping, noise) and 18-bit output converter. INPUT sets how hard you drive it.
 - Resizable window, 75 to 200 %.
+- Drag or scroll on the preset display to step through the presets quickly.
 
 ## Download
 
-Ready-made builds for Windows (x64), macOS (Apple Silicon and Intel) and Linux (x64) are on the [releases page](../../releases). Each archive holds the plugin, the manual and an INSTALL.txt for that system. On macOS the plugin comes with an installer; it is not notarized by Apple, and INSTALL.txt shows how to open it the first time.
+Ready-made builds for Windows (x64), macOS (Apple Silicon and Intel) and Linux (x64) are on the [releases page](../../releases). Each archive holds the plugin, the manual and an INSTALL.txt for that system. On macOS the plugin comes with an installer for the VST3 and the Audio Unit; it is not notarized by Apple, and INSTALL.txt shows how to open it the first time.
 
 ## Manual
 
@@ -30,7 +31,7 @@ The [manual](docs/manual.md) covers installing, routing the voice in Ableton Liv
 
 ## Building
 
-You need CMake 3.25 or newer and a C++20 compiler. JUCE 9.0.5 is downloaded during the first configure. On Linux, `scripts/build-linux.sh` builds the plugin and runs the tests. Windows, macOS and Linux are covered in [docs/building.md](docs/building.md), validation with pluginval and the Steinberg VST3 validator in [docs/validation.md](docs/validation.md). The preset file format is in [docs/presets.md](docs/presets.md), the interface design in [docs/ui/](docs/ui/).
+You need CMake 3.25 or newer and a C++20 compiler. JUCE 9.0.5 is downloaded during the first configure. On Linux, `scripts/build-linux.sh` builds the plugin and runs the tests. Windows, macOS and Linux are covered in [docs/building.md](docs/building.md), validation with pluginval, auval and the Steinberg VST3 validator in [docs/validation.md](docs/validation.md). The preset file format is in [docs/presets.md](docs/presets.md), the interface design in [docs/ui/](docs/ui/).
 
 ## Credits
 

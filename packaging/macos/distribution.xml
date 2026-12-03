@@ -16,11 +16,16 @@
     <choices-outline>
         <line choice="default">
             <line choice="com.lloydstellar.sydvocoder.vst3"/>
+            <line choice="com.lloydstellar.sydvocoder.au"/>
         </line>
     </choices-outline>
     <choice id="default"/>
     <choice id="com.lloydstellar.sydvocoder.vst3" visible="false">
         <pkg-ref id="com.lloydstellar.sydvocoder.vst3"/>
     </choice>
+    <choice id="com.lloydstellar.sydvocoder.au" visible="false">
+        <pkg-ref id="com.lloydstellar.sydvocoder.au"/>
+    </choice>
     <pkg-ref id="com.lloydstellar.sydvocoder.vst3" version="@VERSION@" onConclusion="none">SydVocoder-vst3.pkg</pkg-ref>
+    <pkg-ref id="com.lloydstellar.sydvocoder.au" version="@VERSION@" onConclusion="none">SydVocoder-au.pkg</pkg-ref>
 </installer-gui-script>
