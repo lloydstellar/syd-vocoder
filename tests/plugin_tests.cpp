@@ -311,6 +311,20 @@ int main()
         expect (hw != nullptr && ! hw->isAutomatable(), "the Hardware switch is not automatable");
     }
 
+    // VST3: the host switching the MIDI input bus reaches the diagnostics (JUCE patch).
+    {
+        auto p = std::make_unique<syd::SydVocoderProcessor>();
+        auto* ext = p->getVST3ClientExtensions();
+        expect (ext != nullptr && p->diagnostics.midiBusState.load() == -1, "the MIDI input bus starts as not set by the host");
+        if (ext != nullptr)
+        {
+            ext->midiInputBusActivated (false);
+            expect (p->diagnostics.midiBusState.load() == 0 && p->diagnostics.midiBusCalls.load() == 1, "a host switching the MIDI input off is seen");
+            ext->midiInputBusActivated (true);
+            expect (p->diagnostics.midiBusState.load() == 1 && p->diagnostics.midiBusCalls.load() == 2, "a host switching the MIDI input on is seen");
+        }
+    }
+
     // LV2: one stereo input and no sidechain bus, because the LV2 wrapper enables every bus.
     // With all buses on, the voice on the first two ports must still be played.
     {

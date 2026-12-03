@@ -116,6 +116,7 @@ FetchContent_Declare(
     GIT_TAG 9.0.5
     GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(JUCE)
+include(cmake/juce_patch.cmake)
 
 # VST3 everywhere, plus the Audio Unit on macOS and LV2 on Linux.
 set(SYD_FORMATS VST3)

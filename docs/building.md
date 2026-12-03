@@ -8,6 +8,8 @@ Syd Vocoder is a CMake project. You need:
 
 JUCE 9.0.5 is downloaded by CMake (FetchContent) during the first configure, so the first configure needs internet access and takes a few minutes. JUCE is used under its AGPLv3 licence option.
 
+Configuring applies one small patch to JUCE (`cmake/juce_patch.cmake`): the VST3 wrapper calls `VST3ClientExtensions::midiInputBusActivated` when the host switches the plugin's MIDI input on or off, a state JUCE otherwise keeps to itself. The patch is a text replacement on two lines, works with a JUCE folder given through `FETCHCONTENT_SOURCE_DIR_JUCE` too, and applying it twice changes nothing. After a JUCE update, configuring stops with an error if the lines have moved.
+
 The build makes the plugin and the tests: the VST3 on every system, plus the Audio Unit on macOS and the LV2 on Linux. The plugins end up in
 
     BUILD_DIR/SydVocoder_artefacts/Release/VST3/Syd Vocoder.vst3
