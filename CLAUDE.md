@@ -19,6 +19,10 @@ Fixed identifiers, never change them: product name "Syd Vocoder", company "Lloyd
 - Interface: a preset browser with name and author, seven per-preset knobs plus Morph, fixed controls for INPUT (with clip LED), OUTPUT and VOICES, the hardware settings in the DIAG panel. See `docs/ui/layout.md`.
 - The About screen, README and manual credit the Nord Modular openly and state that the project is not affiliated with Clavia DMI AB and that Nord and Nord Modular are trademarks of Clavia DMI AB. No Clavia logos.
 
+## Repository
+
+The only remote is GitHub: `https://github.com/lloydstellar/syd-vocoder.git` (branch `main`). A temporary copy on GitLab existed in November 2026 and has been deleted; a clone whose `origin` still points to gitlab.com needs `git remote set-url origin https://github.com/lloydstellar/syd-vocoder.git`.
+
 ## Building and testing
 
 - Linux: `scripts/build-linux.sh` builds the plugin and runs all tests. `scripts/test-sanitize.sh` runs the core tests in a Debug build with ASan and UBSan, without JUCE. `cmake -DSYD_BUILD_PLUGIN=OFF` builds only the core and its tests (no JUCE download).
