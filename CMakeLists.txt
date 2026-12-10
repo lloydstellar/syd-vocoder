@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(SydVocoder VERSION 1.1.1 LANGUAGES C CXX)
+project(SydVocoder VERSION 1.1.2 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -117,6 +117,14 @@ FetchContent_Declare(
     GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(JUCE)
 
+# The update check shared by the Lloyd Stellar plugins (MIT, github.com/lloydstellar/update-check).
+FetchContent_Declare(
+    lloydstellar_update_check
+    GIT_REPOSITORY https://github.com/lloydstellar/update-check.git
+    GIT_TAG v1.0.0
+    GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(lloydstellar_update_check)
+
 # VST3 everywhere, plus the Audio Unit on macOS and LV2 on Linux.
 set(SYD_FORMATS VST3)
 if(APPLE)
@@ -139,6 +147,7 @@ juce_add_plugin(SydVocoder
     EDITOR_WANTS_KEYBOARD_FOCUS FALSE
     VST3_CATEGORIES Instrument Synth
     LV2URI https://lloydstellar.nl/plugins/syd-vocoder
+    NEEDS_CURL TRUE # https on Linux, for the update check
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
 target_sources(SydVocoder PRIVATE
@@ -146,6 +155,9 @@ target_sources(SydVocoder PRIVATE
     src/plugin/PluginEditor.cpp
     src/plugin/ui/Skin.cpp
     src/plugin/ui/Widgets.cpp)
+
+# Loads libcurl only when the check runs, so the plugin does not depend on it.
+lloydstellar_add_update_check(SydVocoder)
 
 # Interface assets (docs/ui/layout.md): the background in 2x and 3x, the embedded fonts
 # (SIL Open Font License, assets/fonts/OFL.txt) and the rendered controls in
@@ -179,7 +191,6 @@ set_target_properties(SydVocoderPresets PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 target_compile_definitions(SydVocoder PUBLIC
     JUCE_WEB_BROWSER=0
-    JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
 )
 

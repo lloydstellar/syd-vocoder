@@ -12,7 +12,8 @@ namespace syd
 // The designed interface on the background design (docs/ui/layout.md):
 //   top stripe  preset display (number and name; author or the value of the control under
 //               the mouse), preset menu, previous / next, VOICES on a two-digit LED display
-//   red band    below the stripe on the right: HARDWARE (Micro / Off), ABOUT, DIAG
+//   red band    below the stripe on the right: HARDWARE (Micro / Off), ABOUT, DIAG; on the
+//               left the notice of a newer version on lloydstellar.nl, when there is one
 //   row 1       seven per-preset knobs plus Morph, labelled per preset
 //   row 2       INPUT with CLIP LED, OUTPUT
 // Everything is laid out at the base size of 900 x 672 logical px on one panel component;
@@ -41,6 +42,8 @@ public:
     void refresh(); // one editor timer tick
     bool isNoVoiceShown() const;
     void setNoVoiceForLive (bool); // the Ableton Live text, normally chosen by the host
+    bool isUpdateShown() const;
+    void showUpdate (const juce::String& version); // as if lloydstellar.nl had this version
 
     class Panel;
 

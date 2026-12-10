@@ -128,10 +128,20 @@ if [ "$OS" = macos ]; then
         --package-path "$PKGTMP/packages" "$STAGE/$TOP/Install Syd Vocoder.pkg"
     rm -rf "$PKGTMP"
 
+    # The update check connects to lloydstellar.nl: Logic runs Audio Units in a sandbox
+    # on Apple Silicon, so the Audio Unit must declare network.client (JUCE adds it).
+    /usr/libexec/PlistBuddy -c "Print :AudioComponents:0:resourceUsage:network.client" \
+        "$ARTEFACTS/AU/Syd Vocoder.component/Contents/Info.plist" | grep -q true ||
+        { echo "the Audio Unit does not declare network.client" >&2; exit 1; }
+
     OUT="dist/SydVocoder-$VERSION-$OS-$ARCH.zip"
     rm -f "$OUT"
     (cd "$STAGE" && ditto -c -k --sequesterRsrc --keepParent "$TOP" "../$(basename "$OUT")")
 else
+    # The update check loads libcurl only when it runs: the plugin must not need it to load.
+    if find "$STAGE/$TOP" -name "*.so" -exec readelf -d {} + | grep -q "NEEDED.*libcurl"; then
+        echo "a plugin binary links libcurl" >&2; exit 1
+    fi
     OUT="dist/SydVocoder-$VERSION-$OS-$ARCH.tar.gz"
     rm -f "$OUT"
     tar -C "$STAGE" --owner=0 --group=0 -czf "$OUT" "$TOP"

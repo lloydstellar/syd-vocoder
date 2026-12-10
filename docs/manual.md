@@ -1,4 +1,4 @@
-# Syd Vocoder 1.1.1 user manual
+# Syd Vocoder 1.1.2 user manual
 
 Syd Vocoder is a free vocoder plugin (VST3, Audio Unit and LV2 instrument) by Lloyd Stellar ([lloydstellar.nl](https://lloydstellar.nl)). It is inspired by the classic vocoder of the Clavia Nord Modular and recreates its sound as closely as possible.
 
@@ -157,7 +157,7 @@ In every host, the instrument track must also receive MIDI from your keyboard.
 The panel has four parts:
 
 - the display strip at the top, with the preset display, the preset buttons and VOICES;
-- the HARDWARE, ABOUT and DIAG buttons on the red band below the right end of the strip;
+- the HARDWARE, ABOUT and DIAG buttons on the red band below the right end of the strip, and on the left of that band the update notice when a newer version is out;
 - the row of seven preset knobs plus Morph;
 - the bottom row with INPUT, CLIP and OUTPUT.
 
@@ -238,7 +238,19 @@ The vocoder and the synth are the same in both modes. Micro has a little more la
 
 Shows the version, the credits, the licence and the trademark notice. Click lloydstellar.nl to open Lloyd Stellar's website in your browser. Click CLOSE, or anywhere outside the box, to close it.
 
-<p align="center"><img src="manual/about.png" width="590" alt="The About box"></p>
+Below the text are the "Check for updates" switch and, when a newer version is out, a link to download it (see [Updates](#updates)).
+
+<p align="center"><img src="manual/about.png" width="590" alt="The About box, with a newer version available"></p>
+
+### Updates
+
+When you open the plugin window, Syd Vocoder asks lloydstellar.nl whether there is a newer version. If there is, an UPDATE AVAILABLE notice appears on the left of the red band. Click it to open the Syd Vocoder page on lloydstellar.nl, where you can download the new version. Updates are free.
+
+<p align="center"><img src="manual/update.png" width="314" alt="The update notice"></p>
+
+Syd Vocoder asks at most once a day, together with the other Lloyd Stellar plugins: they share the answer. The request is for one file and carries no ID, no settings and nothing about your music, and the website does not log it. Syd Vocoder never downloads or installs anything by itself. Without an internet connection nothing happens.
+
+To turn the check off, click ABOUT and untick "Check for updates". The setting counts for all Lloyd Stellar plugins. The code and the details are at [github.com/lloydstellar/update-check](https://github.com/lloydstellar/update-check).
 
 ### DIAG
 

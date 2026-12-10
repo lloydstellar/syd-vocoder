@@ -23,5 +23,17 @@ Syd Vocoder is an instrument: load it on a MIDI track, play the carrier with MID
 your voice to its sidechain input. The manual explains the routing for Ableton Live and
 other hosts, every control and the presets.
 
+Updates
+-------
+
+When you open the plugin window, Syd Vocoder asks lloydstellar.nl at most once a day
+whether there is a newer version. If there is, an UPDATE AVAILABLE notice appears on the
+panel; click it to go to the download page. Nothing is downloaded or installed by itself,
+the request carries no information about you or your music, and the website does not log
+it. Details: https://github.com/lloydstellar/update-check
+
+To turn it off, click ABOUT and untick "Check for updates". That setting counts for all
+Lloyd Stellar plugins.
+
 Licence: GNU Affero General Public License v3.0 (LICENSE.txt). The embedded fonts are under the
 SIL Open Font License 1.1 (FONTS-OFL.txt).

@@ -134,6 +134,26 @@ private:
     StepGesture gesture { pixelsPerStep };
 };
 
+// The notice that lloydstellar.nl has a newer version: a dark plate with an amber LED,
+// "UPDATE AVAILABLE" and the version. Hidden while there is no newer version. A click
+// calls onClick (the owner opens the download page).
+class UpdateNotice final : public juce::Component
+{
+public:
+    UpdateNotice();
+    void setVersion (const juce::String& v); // empty: no newer version, hidden
+    const juce::String& getVersion() const noexcept { return version; }
+    void paint (juce::Graphics&) override;
+    void mouseEnter (const juce::MouseEvent&) override { repaint(); }
+    void mouseExit (const juce::MouseEvent&) override { repaint(); }
+    void mouseUp (const juce::MouseEvent&) override;
+
+    std::function<void()> onClick;
+
+private:
+    juce::String version;
+};
+
 // A modal panel over the whole editor: a dark veil, a panel in the middle and a Close
 // button. A click outside the panel closes it as well.
 class Overlay : public juce::Component

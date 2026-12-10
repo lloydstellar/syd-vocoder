@@ -37,6 +37,8 @@ if ($Install) {
 }
 
 if ($Validate) {
+    # no update check from test runs (github.com/lloydstellar/update-check)
+    $env:LLOYDSTELLAR_NO_UPDATE_CHECK = "1"
     if (Get-Command pluginval.exe -ErrorAction SilentlyContinue) {
         pluginval.exe --strictness-level 10 --timeout-ms 120000 $Plugin
         if ($LASTEXITCODE -ne 0) { throw "pluginval failed" }

@@ -8,6 +8,8 @@
 # validator, which expects the bundle directory and reports "Invalid Module".
 set -e
 cd "$(dirname "$0")/.."
+# no update check from test runs (github.com/lloydstellar/update-check)
+export LLOYDSTELLAR_NO_UPDATE_CHECK=1
 CONFIG=${1:-Release}
 PLUGIN="build/SydVocoder_artefacts/$CONFIG/VST3/Syd Vocoder.vst3"
 pluginval --strictness-level 10 --timeout-ms 120000 "$PLUGIN"

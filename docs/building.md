@@ -27,12 +27,12 @@ Packages on Debian and Ubuntu:
 
 ```sh
 sudo apt install build-essential cmake git ninja-build pkg-config \
-    libasound2-dev libfreetype-dev libfontconfig1-dev \
+    libasound2-dev libcurl4-openssl-dev libfreetype-dev libfontconfig1-dev \
     libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev \
     libxrandr-dev libxrender-dev libxi-dev
 ```
 
-Other distributions need the same libraries (ALSA, FreeType, Fontconfig and the X11 development headers). The plugin does not use JUCE's web browser, CURL, JACK or OpenGL support, so their packages are not needed. JUCE's full list is in `docs/Linux Dependencies.md` of the JUCE source.
+Other distributions need the same libraries (ALSA, libcurl, FreeType, Fontconfig and the X11 development headers). The libcurl headers are for the update check: the plugin loads libcurl only when the check runs and does not link against it, so it still loads on a system without libcurl (`scripts/package.sh` checks this). The plugin does not use JUCE's web browser, JACK or OpenGL support, so their packages are not needed. JUCE's full list is in `docs/Linux Dependencies.md` of the JUCE source.
 
 Build and test:
 
@@ -154,11 +154,12 @@ To make a release:
 2. Tag and push:
 
    ```sh
-   git tag v1.1.1
-   git push origin v1.1.1
+   git tag v1.1.2
+   git push origin v1.1.2
    ```
 
 3. The workflow creates a GitHub release for the tag with the three packages attached.
+4. Put the packages on lloydstellar.nl, then raise `"syd-vocoder"` in `updates.json` on the website (the update-check repository, `docs/server.md`). Users see the update notice within a day.
 
 The macOS package holds an installer, `Install Syd Vocoder.pkg` (`packaging/macos/`, built by `scripts/package.sh` with `pkgbuild` and `productbuild`), with one component package per format: `SydVocoder-vst3.pkg` puts the VST3 in `/Library/Audio/Plug-Ins/VST3`, `SydVocoder-au.pkg` the Audio Unit in `/Library/Audio/Plug-Ins/Components` (its postinstall script restarts `AudioComponentRegistrar`, so hosts see the new version). The bundles are signed ad hoc, the installer is not signed, and neither is notarized: users open the installer once through System Settings, Privacy & Security (see `packaging/INSTALL-macos.txt`). Files written by Installer carry no quarantine flag, so the plugin then loads without further steps. `scripts/check-macos-pkg.sh` checks the package in CI and, with passwordless sudo, installs it and runs auval.
 

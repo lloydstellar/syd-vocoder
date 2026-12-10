@@ -204,6 +204,49 @@ void LedDisplay::paint (juce::Graphics& g)
     draw::sevenSegment (g, digits.removeFromLeft (w), value < 0 ? -1 : v % 10);
 }
 
+// ---- UpdateNotice ----------------------------------------------------------------------
+
+UpdateNotice::UpdateNotice()
+{
+    setMouseCursor (juce::MouseCursor::PointingHandCursor);
+    setVisible (false);
+}
+
+void UpdateNotice::setVersion (const juce::String& v)
+{
+    if (v == version)
+        return;
+    version = v;
+    setVisible (version.isNotEmpty());
+    repaint();
+}
+
+void UpdateNotice::paint (juce::Graphics& g)
+{
+    const auto box = getLocalBounds().toFloat().reduced (0.5f);
+    const bool hot = isMouseOver();
+    g.setColour (colours::labelBox);
+    g.fillRoundedRectangle (box, 3.0f);
+    g.setColour (colours::morphArc.withAlpha (hot ? 0.9f : 0.45f));
+    g.drawRoundedRectangle (box, 3.0f, 1.0f);
+
+    auto r = getLocalBounds().reduced (12, 7);
+    draw::led (g, juce::Rectangle<float> (10.0f, 10.0f).withCentre ({ r.getX() + 5.0f, r.getY() + 10.0f }), colours::morphArc, true);
+    r.removeFromLeft (20);
+    g.setColour (hot ? colours::morphArc.brighter (0.35f) : colours::morphArc);
+    g.setFont (font (FontRole::label, 13.0f));
+    g.drawText ("UPDATE AVAILABLE", r.removeFromTop (20), juce::Justification::centredLeft, false);
+    g.setColour (colours::labelText);
+    g.setFont (font (FontRole::lcdLine, 13.0f));
+    g.drawFittedText ("Version " + version + ": click to download", r, juce::Justification::centredLeft, 1, 0.85f);
+}
+
+void UpdateNotice::mouseUp (const juce::MouseEvent& e)
+{
+    if (getLocalBounds().contains (e.getPosition()) && ! e.mouseWasDraggedSinceMouseDown() && onClick)
+        onClick();
+}
+
 // ---- Overlay ---------------------------------------------------------------------------
 
 Overlay::Overlay()

@@ -5,7 +5,8 @@
 //   screenshot@1x.png (100 %), screenshot@2x.png (100 % at a display scale of 2),
 //   screenshot@075.png (75 %), screenshot@200.png (200 %), about.png, diag.png,
 //   no-voice.png and no-voice-live.png (the "No voice input" message, other hosts and Live,
-//   at a display scale of 2),
+//   at a display scale of 2), update.png and update-about.png (the notice of a newer version
+//   and ABOUT with its download link, at a display scale of 2),
 //   preset-NN.png for every preset and morph-played.png (a preset with Morph, played at 70 %),
 //   and in manual/ the screenshots of the user manual (writeManualSnapshots below).
 #include "plugin/PluginEditor.h"
@@ -458,6 +459,25 @@ int main (int argc, char** argv)
         run();
         ticks (1);
         expect (! editor.isNoVoiceShown(), "the message closes as soon as an input carries the voice");
+    }
+
+    // The update notice: never started without a host, shown for a version from lloydstellar.nl.
+    {
+        auto p = std::make_unique<syd::SydVocoderProcessor>();
+        auto ed = std::unique_ptr<juce::AudioProcessorEditor> (p->createEditor());
+        auto& editor = static_cast<syd::SydVocoderEditor&> (*ed);
+        expect (! editor.isUpdateShown(), "no update notice without a host");
+        editor.showUpdate ("1.2.0");
+        expect (editor.isUpdateShown(), "the notice shows a newer version");
+        if (snapshotDir != juce::File())
+        {
+            writePng (snapshot (editor, 2.0f), snapshotDir.getChildFile ("update.png"));
+            editor.openOverlay (true);
+            writePng (snapshot (editor, 2.0f), snapshotDir.getChildFile ("update-about.png"));
+            editor.closeOverlays();
+        }
+        editor.showUpdate ({});
+        expect (! editor.isUpdateShown(), "the notice goes when there is no newer version");
     }
 
     if (failures == 0)

@@ -1,6 +1,8 @@
 #include "plugin/PluginEditor.h"
 #include "plugin/ui/Widgets.h"
 
+#include <lloydstellar/UpdateCheck.h>
+
 #include <array>
 #include <utility>
 
@@ -43,6 +45,9 @@ constexpr int voicesButtonWidth = 24, voicesButtonHeight = 22, voicesUpX = 798, 
 constexpr int bandBoxY = 116, bandBoxHeight = 22, bandControlY = 164;
 constexpr int hardwareColumn = 5, aboutColumn = 6, diagColumn = 7;
 constexpr int smallButtonWidth = 34, smallButtonHeight = 24;
+// The update notice, left in the band over columns 0..2, level with the band's label boxes
+// and buttons. Only shown when lloydstellar.nl has a newer version.
+const juce::Rectangle<int> updateNotice { gridLeft, bandBoxY, 2 * pitch + boxWidth, 60 };
 
 // Row 2 details.
 constexpr int clipLedDiameter = 11;
@@ -83,19 +88,45 @@ public:
 class AboutOverlay final : public ui::Overlay
 {
 public:
-    AboutOverlay()
+    explicit AboutOverlay (const juce::URL& downloadPage) : download ({}, downloadPage)
     {
         panel = centred (580, 310, SydVocoderEditor::baseWidth / 2, SydVocoderEditor::baseHeight / 2);
         addAndMakeVisible (website);
+        addChildComponent (download);
+        checkUpdates.onClick = [this] {
+            if (onCheckUpdates)
+                onCheckUpdates (checkUpdates.getToggleState());
+        };
+        addAndMakeVisible (checkUpdates);
     }
+
+    // The setting as it is now (shared by all Lloyd Stellar plugins, so read on opening).
+    void showSetting (bool on) { checkUpdates.setToggleState (on, juce::dontSendNotification); }
+
+    // A newer version on lloydstellar.nl, or empty.
+    void setUpdate (const juce::String& version)
+    {
+        download.setButtonText ("Download version " + version);
+        download.setVisible (version.isNotEmpty());
+        resized();
+    }
+
+    std::function<void (bool)> onCheckUpdates;
 
     void layout() override
     {
         // The website follows "by Lloyd Stellar," on the version line.
         auto line = content().withTrimmedTop (34).withHeight (22);
-        const int x = juce::GlyphArrangement::getStringWidthInt (ui::font (ui::FontRole::lcdLine, 14.0f), versionLine() + " ");
-        const int w = juce::GlyphArrangement::getStringWidthInt (ui::font (ui::FontRole::lcdLine, 14.0f), website.getButtonText()) + 2;
+        const auto f = LinkButton::linkFont();
+        const int x = juce::GlyphArrangement::getStringWidthInt (f, versionLine() + " ");
+        const int w = juce::GlyphArrangement::getStringWidthInt (f, website.getButtonText()) + 2;
         website.setBounds (line.getX() + x, line.getY(), w, line.getHeight());
+
+        // The setting left of CLOSE, the download link right of it.
+        const int rowY = panel.getBottom() - 30;
+        checkUpdates.setBounds (content().getX() - 4, rowY - 12, 190, 24);
+        const int dw = juce::GlyphArrangement::getStringWidthInt (f, download.getButtonText()) + 2;
+        download.setBounds (content().getRight() - dw, rowY - 11, dw, 22);
     }
 
     void paint (juce::Graphics& g) override
@@ -136,6 +167,8 @@ private:
     static juce::String versionLine() { return "Version " + juce::String (JucePlugin_VersionString) + ", by Lloyd Stellar,"; }
 
     LinkButton website { "lloydstellar.nl", juce::URL ("https://lloydstellar.nl") };
+    LinkButton download;
+    juce::ToggleButton checkUpdates { "Check for updates" };
 };
 
 class DiagOverlay final : public ui::Overlay
@@ -354,6 +387,13 @@ public:
         aboutButton.onClick = [this] { openOverlay (true); };
         diagButton.onClick = [this] { openOverlay (false); };
 
+        updateNotice.onClick = [] { downloadPage().launchInDefaultBrowser(); };
+        addChildComponent (updateNotice);
+        about.onCheckUpdates = [this] (bool on) {
+            lloydstellar::UpdateCheck::setEnabled (on);
+            startUpdateCheck();
+        };
+
         about.onClose = [this] { about.setVisible (false); };
         diag.onClose = [this] { diag.setVisible (false); };
         noVoice.onClose = [this] {
@@ -417,6 +457,7 @@ public:
         aboutButton.setBounds (centred (smallButtonWidth, smallButtonHeight, colCentre (aboutColumn), bandControlY).expanded (buttonMargin));
         diagLabel.setBounds (bandBox (diagColumn));
         diagButton.setBounds (centred (smallButtonWidth, smallButtonHeight, colCentre (diagColumn), bandControlY).expanded (buttonMargin));
+        updateNotice.setBounds (layout::updateNotice);
 
         outputLabel.setBounds (box2 (7));
         outputKnob.setBounds (centred (knobBounds, knobBounds, colCentre (7), row2KnobY));
@@ -435,10 +476,20 @@ public:
     }
 
     bool isNoVoiceShown() const { return noVoice.isVisible(); }
+    bool isUpdateShown() const { return updateNotice.isVisible(); }
+
+    // Shows (or with an empty version, hides) the notice and the link in ABOUT.
+    void showUpdate (const juce::String& version)
+    {
+        updateNotice.setVersion (version);
+        about.setUpdate (version);
+    }
     void setNoVoiceForLive (bool live) { noVoice.setForLive (live); }
 
     void openOverlay (bool showAbout)
     {
+        if (showAbout)
+            about.showSetting (lloydstellar::UpdateCheck::isEnabled());
         (showAbout ? static_cast<juce::Component&> (about) : diag).setVisible (true);
         (showAbout ? static_cast<juce::Component&> (diag) : about).setVisible (false);
         updateDiagnostics();
@@ -446,6 +497,18 @@ public:
 
 private:
     using SliderAttachment = juce::AudioProcessorValueTreeState::SliderAttachment;
+
+    // The update check (github.com/lloydstellar/update-check): at most one request a day
+    // for all Lloyd Stellar plugins together, nothing sent but the request. Started when the
+    // window is first on screen (JUCE's LV2 build step creates an editor that never is),
+    // and again when the setting changes. Never without a host, as in the tests.
+    void startUpdateCheck()
+    {
+        showUpdate ({});
+        updates = std::make_unique<lloydstellar::UpdateCheck> (updateId, JucePlugin_VersionString);
+        if (processor.wrapperType != juce::AudioProcessor::wrapperType_Undefined)
+            updates->start ([this] (const juce::String& v) { showUpdate (v); });
+    }
     using ButtonAttachment = juce::AudioProcessorValueTreeState::ButtonAttachment;
     using PresetDisplay = ui::PresetDisplay;
 
@@ -593,6 +656,8 @@ private:
             return source = &aboutButton, juce::String ("About Syd Vocoder");
         if (diagButton.isMouseOver())
             return source = &diagButton, juce::String ("Diagnostics and hardware settings");
+        if (updateNotice.isMouseOver())
+            return source = &updateNotice, "Download version " + updateNotice.getVersion() + " from lloydstellar.nl";
         source = nullptr;
         return {};
     }
@@ -603,6 +668,9 @@ private:
     {
         if (processor.getCurrentProgram() != shownPreset)
             showPreset (processor.getCurrentProgram());
+
+        if (updates == nullptr && isShowing())
+            startUpdateCheck();
 
         // Line 2: the author, or the value of the control under the mouse.
         const juce::Component* src = nullptr;
@@ -721,12 +789,20 @@ private:
     SliderAttachment inputAttachment, outputAttachment;
     ButtonAttachment hardwareAttachment;
 
-    AboutOverlay about;
+    ui::UpdateNotice updateNotice;
+
+    // The key in lloydstellar.nl/updates.json and the page name, lloydstellar.nl/syd-vocoder.html.
+    static constexpr const char* updateId = "syd-vocoder";
+    static juce::URL downloadPage() { return lloydstellar::UpdateCheck (updateId, {}).downloadPage(); }
+    AboutOverlay about { downloadPage() };
     DiagOverlay diag { processor };
     NoVoiceOverlay noVoice;
     static constexpr int noVoiceDelayTicks = 60; // 2 s of the 30 Hz timer
     int noVoiceTicks = 0;
     bool noVoiceClosed = false;
+
+    // Last, so it is destroyed first: its callback uses the notice and ABOUT.
+    std::unique_ptr<lloydstellar::UpdateCheck> updates;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Panel)
 };
@@ -792,4 +868,8 @@ void SydVocoderEditor::closeOverlays() { panel->closeOverlays(); }
 bool SydVocoderEditor::isNoVoiceShown() const { return panel->isNoVoiceShown(); }
 
 void SydVocoderEditor::setNoVoiceForLive (bool live) { panel->setNoVoiceForLive (live); }
+
+bool SydVocoderEditor::isUpdateShown() const { return panel->isUpdateShown(); }
+
+void SydVocoderEditor::showUpdate (const juce::String& version) { panel->showUpdate (version); }
 } // namespace syd

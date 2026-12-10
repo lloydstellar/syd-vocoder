@@ -2,6 +2,8 @@
 
 Every release build must pass pluginval at strictness 10 for each format it ships, the Steinberg VST3 validator for the VST3 and auval for the Audio Unit. The release workflow runs pluginval and auval (docs/building.md, "Releases"); the VST3 validator runs by hand.
 
+Set `LLOYDSTELLAR_NO_UPDATE_CHECK=1` for every validation and test run, so that they do not ask lloydstellar.nl for updates. `scripts/validate-linux.sh`, `scripts/build-windows.ps1 -Validate` and the workflows do this.
+
 ## pluginval
 
 Download the release for your platform from https://github.com/Tracktion/pluginval/releases (tested: v1.0.4) and put the binary on PATH (`pluginval` on Linux and macOS, `pluginval.exe` on Windows). Run at strictness 10 on the VST3, the LV2 (Linux) and the Audio Unit (macOS). pluginval loads an Audio Unit only when it is installed in a Components folder.
@@ -54,5 +56,7 @@ vst3-validator -e "build/SydVocoder_artefacts/Release/VST3/Syd Vocoder.vst3"
 | 1.1.0 | Linux x64 (GCC 16), LV2 | passed | not applicable |
 | 1.1.1 | Linux x64 (GCC 16), VST3 | passed | 537 of 537 passed |
 | 1.1.1 | Linux x64 (GCC 16), LV2 | passed | not applicable |
+| 1.1.2 | Linux x64 (GCC 16), VST3 | passed | 537 of 537 passed |
+| 1.1.2 | Linux x64 (GCC 16), LV2 | passed | not applicable |
 
 The Audio Unit is validated by auval and pluginval in the release workflow on macOS.

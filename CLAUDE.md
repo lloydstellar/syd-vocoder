@@ -19,6 +19,10 @@ Fixed identifiers, never change them: product name "Syd Vocoder", company "Lloyd
 - Interface: a preset browser with name and author, seven per-preset knobs plus Morph, fixed controls for INPUT (with clip LED), OUTPUT and VOICES, the hardware settings in the DIAG panel. See `docs/ui/layout.md`.
 - The About screen, README and manual credit the Nord Modular openly and state that the project is not affiliated with Clavia DMI AB and that Nord and Nord Modular are trademarks of Clavia DMI AB. No Clavia logos.
 
+## Update check
+
+The shared module `lloydstellar/update-check` (MIT, its own repository, fetched by CMake at a fixed tag; read its `CLAUDE.md` and `README.md`). The id is `syd-vocoder`. The notice is on the left of the red band; ABOUT has the "Check for updates" switch. It starts only when the editor is on screen and never without a host (JUCE's LV2 build step creates an editor). Linux needs `NEEDS_CURL TRUE` and the libcurl headers; libcurl is loaded lazily and `scripts/package.sh` checks that no binary links it. The tests never start it; pluginval and the workflows set `LLOYDSTELLAR_NO_UPDATE_CHECK=1`. To build against a working copy: `-DFETCHCONTENT_SOURCE_DIR_LLOYDSTELLAR_UPDATE_CHECK=<path>`. After a release is on lloydstellar.nl, raise the version in `updates.json` on the website.
+
 ## Repository
 
 The only remote is GitHub: `https://github.com/lloydstellar/syd-vocoder.git` (branch `main`). A temporary copy on GitLab existed in November 2026 and has been deleted; a clone whose `origin` still points to gitlab.com needs `git remote set-url origin https://github.com/lloydstellar/syd-vocoder.git`.

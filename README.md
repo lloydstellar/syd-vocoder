@@ -1,6 +1,6 @@
 # Syd Vocoder
 
-By Lloyd Stellar. Version 1.1.1.
+By Lloyd Stellar. Version 1.1.2.
 
 A free, open-source vocoder plugin (VST3, Audio Unit and LV2) inspired by the classic vocoder of the Clavia Nord Modular G1 and Nord Micro Modular.
 
@@ -21,6 +21,7 @@ Syd Vocoder rebuilds the sound of the Nord Modular vocoder as closely as it can:
 - Resizable window, 75 to 200 %.
 - Drag or scroll on the preset display to step through the presets quickly.
 - A message on the panel explains the routing when no voice comes in, with the steps for Ableton Live.
+- A notice on the panel when lloydstellar.nl has a newer version. It asks at most once a day, sends nothing about you and can be switched off in ABOUT ([details](https://github.com/lloydstellar/update-check)).
 
 ## Download
 
@@ -32,7 +33,7 @@ The [manual](docs/manual.md) covers installing, routing the voice in Ableton Liv
 
 ## Building
 
-You need CMake 3.25 or newer and a C++20 compiler. JUCE 9.0.5 is downloaded during the first configure. On Linux, `scripts/build-linux.sh` builds the plugin and runs the tests. Windows, macOS and Linux are covered in [docs/building.md](docs/building.md), validation with pluginval, auval and the Steinberg VST3 validator in [docs/validation.md](docs/validation.md). The preset file format is in [docs/presets.md](docs/presets.md), the interface design in [docs/ui/](docs/ui/).
+You need CMake 3.25 or newer and a C++20 compiler. JUCE 9.0.5 and the [update check](https://github.com/lloydstellar/update-check) are downloaded during the first configure. On Linux, `scripts/build-linux.sh` builds the plugin and runs the tests. Windows, macOS and Linux are covered in [docs/building.md](docs/building.md), validation with pluginval, auval and the Steinberg VST3 validator in [docs/validation.md](docs/validation.md). The preset file format is in [docs/presets.md](docs/presets.md), the interface design in [docs/ui/](docs/ui/).
 
 ## Credits
 

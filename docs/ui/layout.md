@@ -67,7 +67,7 @@ The snapshot tool now also writes `screenshot@200.png` (window at 200 %) and `mo
 - `src/plugin/PluginEditor.cpp`: the panel and all positions, in `namespace layout` at the top (base logical px). Change positions there.
 - `src/plugin/ui/Skin.*`: colours, the embedded fonts, the images, the vector drawing of every control (`ui::draw`) and the LookAndFeel.
 - `src/plugin/ui/Widgets.*`: knob, panel button, label box, LED, preset display (LCD), LED display, overlay.
-- `tests/editor_tests.cpp` (ctest `editor_tests`): base size, resize limits and aspect ratio, the window size saved in the state, the preset menu. `build/syd_editor_tests --snapshot <dir>` writes screenshots: 100 %, 100 % at display scale 2, 75 %, the About, DIAG and "No voice input" overlays, and every preset.
+- `tests/editor_tests.cpp` (ctest `editor_tests`): base size, resize limits and aspect ratio, the window size saved in the state, the preset menu. `build/syd_editor_tests --snapshot <dir>` writes screenshots: 100 %, 100 % at display scale 2, 75 %, the About, DIAG and "No voice input" overlays, the update notice, and every preset.
 
 ### Measured clearances (background@2x.jpg, divided by 2)
 
@@ -88,7 +88,7 @@ In editor v1 nothing was drawn between y 88 and y 386; editor v2 uses the red ba
 - Grid: eight columns, label boxes 92 wide, 101 apart, from x 50 to 849 (centred in the window).
 - Top stripe, centre line y 55: preset display (LCD face x 50 to 538, y 30 to 80), menu button, previous, next (faces 40 x 34 at x 552, 604, 650), VOICES LED display (face x 718 to 784, y 32 to 78), VOICES caption and up/down buttons (24 x 22 at x 798 and 826).
 - Row 1: label boxes y 386 to 416 (two lines possible), knob centres y 458.
-- Red band (editor v2): label boxes y 116 to 138, controls centred on y 164: HARDWARE button with MICRO and OFF LEDs (column 5), ABOUT (6), DIAG (7).
+- Red band (editor v2): label boxes y 116 to 138, controls centred on y 164: HARDWARE button with MICRO and OFF LEDs (column 5), ABOUT (6), DIAG (7). On the left, over columns 0 to 2 (x 50 to 344, y 116 to 176), the update notice: only there when lloydstellar.nl has a newer version.
 - Row 2: label boxes y 522 to 544, controls centred on y 586: INPUT (column 0), CLIP LED (1), OUTPUT (7). Columns 2 to 6 are free (an input level meter could go there). In editor v1 HARDWARE, ABOUT and DIAG were in columns 2, 4 and 5 of this row.
 
 ### Behaviour
@@ -100,6 +100,7 @@ In editor v1 nothing was drawn between y 88 and y 386; editor v2 uses the red ba
 - Morph has a thin track printed around it; an amber arc on the track shows Morph as played (knob, aftertouch or CC; the processor's `morphShown`), so aftertouch is visible although the knob does not move. (Editor v1 had a full amber ring with a brighter arc.)
 - CLIP lights for half a second after the input reached full scale. HARDWARE toggles Micro/Off; the green LEDs show the state.
 - ABOUT opens an overlay with the credits (Nord Modular inspiration, the Clavia trademark line, the AGPLv3 note, the version, JUCE and the fonts). DIAG opens the diagnostics with the hardware settings (Micro hardware, ADC noise, DAC droop, Micro volume). A click outside the panel or on CLOSE closes them.
+- Update notice: a dark plate with an amber outline and LED, "UPDATE AVAILABLE" and "Version x.y.z: click to download". A click opens lloydstellar.nl/syd-vocoder.html; the display's second line says so under the mouse. ABOUT has the "Check for updates" switch left of CLOSE and, when there is a newer version, a "Download version x.y.z" link right of it. The check is the shared module github.com/lloydstellar/update-check; it starts when the window is first on screen.
 - "No voice input": an overlay shown after 2 s in which the host runs the plugin with no input bus enabled (`voiceSource` -1, which is Ableton Live without a sidechain). In Live it gives the routing steps, elsewhere a short pointer to the manual. It closes as soon as an input carries the voice; closed by hand, it stays closed until a voice input has come and gone again. ABOUT and DIAG take precedence.
 - Window: 75 to 200 % of 900 x 672, aspect ratio locked, with a quiet corner grip. The size is saved in the plugin state (`editorScale`). The whole panel is laid out once at the base size and scaled with a transform, so text and vectors stay sharp.
 - The editor timer runs at 30 Hz and only reads the processor's atomics and parameters.
