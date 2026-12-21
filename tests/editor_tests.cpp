@@ -444,9 +444,11 @@ int main (int argc, char** argv)
         if (snapshotDir != juce::File())
         {
             writePng (snapshot (editor, 2.0f), snapshotDir.getChildFile ("no-voice.png"));
-            editor.setNoVoiceForLive (true);
+            editor.setNoVoiceHelp (syd::SydVocoderEditor::VoiceHelp::live);
             writePng (snapshot (editor, 2.0f), snapshotDir.getChildFile ("no-voice-live.png"));
-            editor.setNoVoiceForLive (false);
+            editor.setNoVoiceHelp (syd::SydVocoderEditor::VoiceHelp::logic);
+            writePng (snapshot (editor, 2.0f), snapshotDir.getChildFile ("no-voice-logic.png"));
+            editor.setNoVoiceHelp (syd::SydVocoderEditor::VoiceHelp::generic);
         }
         editor.openOverlay (false);
         ticks (1);
@@ -459,6 +461,46 @@ int main (int argc, char** argv)
         run();
         ticks (1);
         expect (! editor.isNoVoiceShown(), "the message closes as soon as an input carries the voice");
+    }
+
+    // "No voice input" in the Audio Unit, where both buses are always enabled: shown after 2 s
+    // of MIDI without any input signal, gone for good once a voice has come in.
+    {
+        juce::PluginHostType::jucePlugInClientCurrentWrapperType = juce::AudioProcessor::wrapperType_AudioUnit;
+        auto p = std::make_unique<syd::SydVocoderProcessor>();
+        juce::PluginHostType::jucePlugInClientCurrentWrapperType = juce::AudioProcessor::wrapperType_Undefined;
+        p->enableAllBuses(); // as JUCE's AU wrapper does
+        p->prepareToPlay (48000.0, 256);
+        auto run = [&p] (bool note, float level) {
+            juce::AudioBuffer<float> buf (4, 256);
+            buf.clear();
+            for (int i = 0; i < 256; ++i)
+                buf.setSample (2, i, level * std::sin (0.05f * static_cast<float> (i)));
+            juce::MidiBuffer midi;
+            if (note)
+                midi.addEvent (juce::MidiMessage::noteOn (1, 60, (juce::uint8) 100), 0);
+            p->processBlock (buf, midi);
+        };
+        auto ed = std::unique_ptr<juce::AudioProcessorEditor> (p->createEditor());
+        auto& editor = static_cast<syd::SydVocoderEditor&> (*ed);
+        auto ticks = [&editor] (int n) {
+            for (int i = 0; i < n; ++i)
+                editor.refresh();
+        };
+        run (false, 0.0f);
+        ticks (90);
+        expect (! editor.isNoVoiceShown(), "AU: no message before any MIDI has come in");
+        run (true, 0.0f);
+        ticks (30);
+        expect (! editor.isNoVoiceShown(), "AU: no message within the first 2 s");
+        ticks (31);
+        expect (editor.isNoVoiceShown(), "AU: the message shows after 2 s of MIDI without any input signal");
+        run (true, 0.3f);
+        ticks (1);
+        expect (! editor.isNoVoiceShown(), "AU: the message closes as soon as an input carries the voice");
+        run (true, 0.0f);
+        ticks (90);
+        expect (! editor.isNoVoiceShown(), "AU: a pause in the vocal does not bring the message back");
     }
 
     // The update notice: never started without a host, shown for a version from lloydstellar.nl.

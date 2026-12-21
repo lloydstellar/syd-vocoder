@@ -43,7 +43,8 @@ juce::AudioProcessor::BusesProperties SydVocoderProcessor::busesFor (WrapperType
 
 SydVocoderProcessor::SydVocoderProcessor()
     : AudioProcessor (busesFor (juce::PluginHostType::getPluginLoadedAs())),
-      parameters (*this, nullptr, "SydVocoder", createParameterLayout())
+      parameters (*this, nullptr, "SydVocoder", createParameterLayout()),
+      sumInputs (juce::PluginHostType::getPluginLoadedAs() == wrapperType_AudioUnit)
 {
     for (int k = 0; k < Preset::numKnobs; ++k)
         knobValues[static_cast<std::size_t> (k)] = parameters.getRawParameterValue (knobIds[k]);
@@ -384,18 +385,39 @@ void SydVocoderProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
     }
     diagnostics.blocks += 1;
     diagnostics.midiEvents += midi.getNumEvents();
+    // Anything above -80 dBFS on an input counts as a routed voice (or a live microphone's
+    // noise floor), for the "No voice input" message of the Audio Unit.
+    if (std::max (peak[0], peak[1]) > 1.0e-4f && ! diagnostics.voiceSeen.load (std::memory_order_relaxed))
+        diagnostics.voiceSeen = true;
 
     // Voice input. Ableton Live (12.4, VST3 instrument) delivers its sidechain on the main
     // input bus and leaves the aux bus disabled (checked with these diagnostics).
     // Rule: use the aux sidechain bus when the host has enabled it with
     // channels, otherwise the main input. Chosen by bus state, never by signal level,
     // so the source cannot switch in the middle of a phrase.
+    // The Audio Unit has no disabled buses (JUCE's AU wrapper enables them all), so there
+    // the bus state says nothing about where the host puts the voice; which bus Logic Pro
+    // feeds from its Side Chain menu is not known. The AU therefore plays the sum of both
+    // buses, adding the sidechain to the main input in place. A bus the host routes nothing
+    // to carries silence.
     int source = -1;
-    if (channels[1] > 0)
-        source = 1;
-    else if (channels[0] > 0)
+    if (sumInputs && channels[0] > 0 && channels[1] > 0)
+    {
+        auto mainIn = getBusBuffer (buffer, true, 0);
+        const auto side = getBusBuffer (buffer, true, 1);
+        for (int ch = 0; ch < mainIn.getNumChannels() && ch < side.getNumChannels(); ++ch)
+            mainIn.addFrom (ch, 0, side, ch, 0, numSamples);
         source = 0;
-    diagnostics.voiceSource = source;
+        diagnostics.voiceSource = 2;
+    }
+    else
+    {
+        if (channels[1] > 0)
+            source = 1;
+        else if (channels[0] > 0)
+            source = 0;
+        diagnostics.voiceSource = source;
+    }
 
     // Left = voice (Nord Input L), right = the voice's right channel (Nord Input R). A
     // mono bus gives silence on the right. INPUT plus the preset's input trim (smoothed, not

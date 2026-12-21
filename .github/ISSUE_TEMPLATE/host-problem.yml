@@ -1,0 +1,54 @@
+name: Problem in a host
+description: Syd Vocoder does not work as expected in your DAW (no sound, no sidechain, a crash).
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Syd Vocoder has only been tested in Ableton Live, so reports from other hosts help a lot.
+        The routing steps per host are in the manual, section 4 (Other hosts).
+  - type: input
+    id: host
+    attributes:
+      label: Host and version
+      placeholder: Logic Pro 11.2
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Plugin format
+      options:
+        - Audio Unit
+        - VST3
+        - LV2
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and computer
+      placeholder: macOS 15.5, MacBook Pro M3 (or Windows 11, Intel iMac, ...)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Syd Vocoder version
+      description: Shown in ABOUT on the panel.
+      placeholder: 1.1.3
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you did and what happened
+      description: How the voice is routed to Syd Vocoder (sidechain menu, send, input) and what you hear or see.
+    validations:
+      required: true
+  - type: textarea
+    id: diag
+    attributes:
+      label: DIAG screenshot
+      description: Click DIAG on the panel while you play notes and the vocal plays, and paste a screenshot here. It shows which inputs carry a signal.
+    validations:
+      required: false

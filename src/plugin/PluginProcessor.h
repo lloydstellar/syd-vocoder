@@ -116,13 +116,17 @@ public:
         std::array<std::atomic<int>, 2> inputChannels {};
         std::array<std::atomic<float>, 2> inputPeak {}; // max |x| since last read by the editor
         std::atomic<int> outputChannels { 0 };
-        std::atomic<int> voiceSource { -1 };            // input bus used for the voice, -1 = none
+        std::atomic<int> voiceSource { -1 };            // input bus used for the voice, -1 = none, 2 = both summed
+        std::atomic<bool> voiceSeen { false };          // an input has carried a signal since the plugin was created
         std::atomic<int> latency { 0 };                 // latency of the mode in use, host samples
         std::atomic<bool> micro { false };              // hardware character in use
         std::atomic<bool> rateSupported { false };
         std::atomic<float> outputPeak { 0.0f };         // max |out| since last read by the editor
     };
     Diagnostics diagnostics;
+
+    // True in the Audio Unit, which plays the sum of the main input and the sidechain.
+    bool sumsInputs() const noexcept { return sumInputs; }
 
     static constexpr const char* knobIds[Preset::numKnobs] = { "knob1", "knob2", "knob3", "knob4",
                                                                "knob5", "knob6", "knob7" };
@@ -149,6 +153,7 @@ private:
     void applyControls (const Controls& c) noexcept;
     void timerCallback() override { updateLatency(); }
 
+    const bool sumInputs; // the Audio Unit: all buses are always enabled (processBlock)
     Engine engine; // all buffers sized in prepareToPlay; processBlock does not allocate
 
     std::vector<std::unique_ptr<Preset>> presets; // immutable after the constructor

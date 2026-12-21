@@ -1,4 +1,4 @@
-# Syd Vocoder 1.1.2 user manual
+# Syd Vocoder 1.1.3 user manual
 
 Syd Vocoder is a free vocoder plugin (VST3, Audio Unit and LV2 instrument) by Lloyd Stellar ([lloydstellar.nl](https://lloydstellar.nl)). It is inspired by the classic vocoder of the Clavia Nord Modular and recreates its sound as closely as possible.
 
@@ -55,7 +55,7 @@ The installer puts the VST3 in `/Library/Audio/Plug-Ins/VST3/` and the Audio Uni
 
 To uninstall, choose Go, Go to Folder in the Finder, type `/Library/Audio/Plug-Ins/VST3` and drag `Syd Vocoder.vst3` to the Bin. Do the same with `Syd Vocoder.component` in `/Library/Audio/Plug-Ins/Components`.
 
-The VST3 was tested on a recent MacBook with Ableton Live 12.4. The Audio Unit passes Apple's validation (auval) but has not been tested in Logic Pro yet.
+The VST3 was tested on a recent MacBook with Ableton Live 12.4. The Audio Unit passes Apple's validation (auval) but has not been tested in Logic Pro yet. If the side chain does not work in Logic, please open an issue on GitHub with a screenshot of the DIAG panel and your Logic and macOS versions ([section 12](#12-credits-licence-and-source-code)).
 
 ### Windows
 
@@ -99,6 +99,8 @@ When no voice reaches Syd Vocoder for two seconds, a message covers the panel. I
 
 In other hosts the message is shorter and points to [section 4](#4-other-hosts). Most other hosts keep the main input switched on, so they never show it.
 
+The Audio Unit (Logic Pro and other Mac hosts that load Audio Units) always has both inputs switched on, so there the message works differently. It shows when the instrument has received MIDI for two seconds and no signal has come in on either input since the plugin was loaded. In Logic Pro it explains the Side Chain menu. Once a voice has come in, it does not come back, so pauses in the vocal do not bring it up.
+
 ### Monitoring
 
 - With the voice track on Monitor In and its output on Master, you hear your dry voice next to the vocoder. If you do not want that, set the voice track's Audio To to Sends Only. The sidechain still gets the signal.
@@ -129,6 +131,8 @@ Only Ableton Live 12.4 has been tested, on Windows and on macOS, with the VST3. 
 
 Syd Vocoder has a stereo main input and a stereo sidechain input. When the host has switched the sidechain input on, the voice is read from the sidechain. Otherwise it is read from the main input. The choice depends only on which input the host has enabled, never on the signal, so it cannot switch in the middle of a phrase.
 
+The Audio Unit is the exception. Audio Units cannot switch an input off, so the plugin cannot tell from the host which input carries the voice. It adds the two inputs together, and the voice plays from whichever input the host uses. DIAG then shows "Main input + Sidechain (Audio Unit)".
+
 The left channel carries the voice. Two presets (cylon vocoder and Vocoder 2) mix the left and right channels; a mono voice sent to both channels, which is what a mono track does in most hosts, is right for every preset.
 
 The LV2 version (Linux) has only the stereo input, no separate sidechain: route the voice to its two audio inputs. LV2 has no way for a host to switch an input on or off, so with two inputs the plugin could not tell which one carries the voice.
@@ -143,7 +147,7 @@ In every host, the instrument track must also receive MIDI from your keyboard.
 | Host | Status | How it should work |
 |---|---|---|
 | Ableton Live 12 | tested (12.4, Windows and macOS) | [Section 3](#3-setting-it-up-in-ableton-live). |
-| Logic Pro (Audio Unit) | untested | Create a software instrument track with Syd Vocoder (AU Instruments, Lloyd Stellar). In the header of the plugin window, choose the voice track or input in the Side Chain menu. |
+| Logic Pro (Audio Unit) | untested | Create a software instrument track with Syd Vocoder (AU Instruments, Lloyd Stellar). In the header of the plugin window, choose the voice track or input in the Side Chain menu. Version 1.1.2 and older read the voice from one fixed input of the Audio Unit, which may be the wrong one in Logic; update to 1.1.3 or newer. |
 | Reaper | untested | Put Syd Vocoder on a track that receives MIDI. Send the voice track to it: to channels 1/2 for the main input, or to 3/4 and use the plugin's sidechain pins (VST3; the LV2 version only has channels 1/2). |
 | Ardour (LV2 or VST3) | untested | Put Syd Vocoder on a MIDI track. In the plugin's Pin Connections, add a sidechain input, feed it from the voice track and connect it to the plugin's audio inputs. |
 | Bitwig Studio | untested | Put Syd Vocoder on an instrument track and pick the voice track as the sidechain source in the device. |
@@ -261,7 +265,7 @@ DIAG shows what the plugin receives from the host. Use it when you hear nothing.
 - the host name, the sample rate and the block size;
 - the number of audio blocks and MIDI events received (the MIDI count should rise when you play);
 - for the main input and the sidechain: enabled or disabled, number of channels, and the peak level;
-- "Voice read from": the input the voice comes from;
+- "Voice read from": the input the voice comes from (in the Audio Unit both inputs added together);
 - the vocoder output level, the hardware mode and the latency reported to the host;
 - Morph as played, the internal name of the preset and its level trims.
 
@@ -516,7 +520,7 @@ Syd Vocoder is free software: you can redistribute it and modify it under the te
 
 ### Source code
 
-The source code is on GitHub: [github.com/lloydstellar/syd-vocoder](https://github.com/lloydstellar/syd-vocoder). Bug reports and reports from other hosts are welcome there.
+The source code is on GitHub: [github.com/lloydstellar/syd-vocoder](https://github.com/lloydstellar/syd-vocoder). Bug reports and reports from other hosts are welcome there: click Issues, then New issue. If something does not work in a host, add a screenshot of the DIAG panel while you play and sing, and the versions of the host and your operating system.
 
 ### Trademarks
 

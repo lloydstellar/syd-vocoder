@@ -311,6 +311,43 @@ int main()
         expect (hw != nullptr && ! hw->isAutomatable(), "the Hardware switch is not automatable");
     }
 
+    // Audio Unit: JUCE's AU wrapper enables every bus, so the voice is the sum of both
+    // inputs and plays on whichever bus the host uses.
+    {
+        juce::PluginHostType::jucePlugInClientCurrentWrapperType = juce::AudioProcessor::wrapperType_AudioUnit;
+        auto p = std::make_unique<syd::SydVocoderProcessor>();
+        juce::PluginHostType::jucePlugInClientCurrentWrapperType = juce::AudioProcessor::wrapperType_Undefined;
+        expect (p->sumsInputs() && p->getBusCount (true) == 2, "the Audio Unit has two input buses and sums them");
+        p->enableAllBuses();
+        p->prepareToPlay (48000.0, 256);
+        auto rmsWithVoiceOn = [&p] (int channel) {
+            double sum = 0.0;
+            for (int n = 0; n < 40; ++n)
+            {
+                juce::AudioBuffer<float> buf (4, 256);
+                buf.clear();
+                for (int i = 0; i < 256; ++i)
+                    buf.setSample (channel, i, 0.3f * std::sin (0.05f * static_cast<float> (n * 256 + i)));
+                juce::MidiBuffer events;
+                if (n == 0)
+                    events.addEvent (juce::MidiMessage::noteOn (1, 60, (juce::uint8) 100), 0);
+                p->processBlock (buf, events);
+                if (n >= 20)
+                    for (int i = 0; i < 256; ++i)
+                        sum += static_cast<double> (buf.getSample (0, i)) * buf.getSample (0, i);
+            }
+            juce::MidiBuffer off;
+            off.addEvent (juce::MidiMessage::allNotesOff (1), 0);
+            juce::AudioBuffer<float> silent (4, 256);
+            silent.clear();
+            p->processBlock (silent, off);
+            return std::sqrt (sum / (20.0 * 256.0));
+        };
+        expect (rmsWithVoiceOn (2) > 1e-4, "AU: the voice on the sidechain bus is played");
+        expect (p->diagnostics.voiceSource.load() == 2, "AU: DIAG reports both buses summed");
+        expect (rmsWithVoiceOn (0) > 1e-4, "AU: the voice on the main input is played");
+    }
+
     // LV2: one stereo input and no sidechain bus, because the LV2 wrapper enables every bus.
     // With all buses on, the voice on the first two ports must still be played.
     {

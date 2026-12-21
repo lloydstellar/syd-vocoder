@@ -41,7 +41,8 @@ public:
     void closeOverlays();
     void refresh(); // one editor timer tick
     bool isNoVoiceShown() const;
-    void setNoVoiceForLive (bool); // the Ableton Live text, normally chosen by the host
+    enum class VoiceHelp { generic, live, logic }; // the routing steps in "No voice input"
+    void setNoVoiceHelp (VoiceHelp); // normally chosen by the host
     bool isUpdateShown() const;
     void showUpdate (const juce::String& version); // as if lloydstellar.nl had this version
 

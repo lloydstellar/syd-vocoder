@@ -1,6 +1,6 @@
 # Syd Vocoder
 
-By Lloyd Stellar. Version 1.1.2.
+By Lloyd Stellar. Version 1.1.3.
 
 A free, open-source vocoder plugin (VST3, Audio Unit and LV2) inspired by the classic vocoder of the Clavia Nord Modular G1 and Nord Micro Modular.
 

@@ -248,17 +248,20 @@ private:
     juce::Rectangle<int> hardwareTitle;
 };
 
-// Shown over the panel while no voice comes in (no input bus enabled), which in Ableton Live
-// means the sidechain is not set up. It explains where the plugin belongs and how to route
-// the voice, with the steps for Live when the host is Live.
+// Shown over the panel while no voice comes in (no input bus enabled, or in the Audio Unit
+// no signal yet), which usually means the sidechain is not set up. It explains where the
+// plugin belongs and how to route the voice, with the steps for Live or Logic Pro when the
+// host is one of them.
 class NoVoiceOverlay final : public ui::Overlay
 {
 public:
+    using Help = SydVocoderEditor::VoiceHelp;
+
     NoVoiceOverlay() { setPanel(); }
 
-    void setForLive (bool live)
+    void setHelp (Help h)
     {
-        if (std::exchange (forLive, live) == live)
+        if (std::exchange (help, h) == h)
             return;
         setPanel();
         resized();
@@ -275,13 +278,21 @@ public:
         r.removeFromTop (8);
 
         juce::StringArray paragraphs;
-        if (forLive)
+        if (help == Help::live)
             paragraphs = { "Syd Vocoder is an instrument. It belongs on a MIDI track, not on your vocal track. "
                            "The MIDI track plays the synth, and your voice reaches Syd Vocoder through its sidechain.",
                            "To connect your voice:",
                            "1.  In the title bar of the Syd Vocoder device, click the sidechain toggle and switch Sidechain on.",
                            "2.  Set Audio From to the audio track with your dry vocal.",
                            "3.  On that audio track, set Monitor to In.",
+                           "This message closes by itself as soon as your voice comes in." };
+        else if (help == Help::logic)
+            paragraphs = { "Syd Vocoder is an instrument. It belongs on a software instrument track, not on your vocal track. "
+                           "The instrument track plays the synth, and your voice reaches Syd Vocoder through its side chain.",
+                           "To connect your voice:",
+                           "1.  In the header of the Syd Vocoder plug-in window, open the Side Chain menu.",
+                           "2.  Choose the audio track with your dry vocal, or the audio input of your microphone.",
+                           "3.  Play the vocal and some notes on the instrument track.",
                            "This message closes by itself as soon as your voice comes in." };
         else
             paragraphs = { "Syd Vocoder is an instrument. Put it on an instrument (MIDI) track, not on your vocal track, "
@@ -302,10 +313,10 @@ public:
     }
 
 private:
-    // The Live text has the routing steps and needs a taller panel.
-    void setPanel() { panel = centred (600, forLive ? 330 : 240, SydVocoderEditor::baseWidth / 2, SydVocoderEditor::baseHeight / 2); }
+    // The Live and Logic texts have the routing steps and need a taller panel.
+    void setPanel() { panel = centred (600, help != Help::generic ? 330 : 240, SydVocoderEditor::baseWidth / 2, SydVocoderEditor::baseHeight / 2); }
 
-    bool forLive = false;
+    Help help = Help::generic;
 };
 } // namespace
 
@@ -400,7 +411,10 @@ public:
             noVoice.setVisible (false);
             noVoiceClosed = true;
         };
-        noVoice.setForLive (juce::PluginHostType().isAbletonLive());
+        const juce::PluginHostType host;
+        noVoice.setHelp (host.isAbletonLive() ? SydVocoderEditor::VoiceHelp::live
+                         : host.isLogic()     ? SydVocoderEditor::VoiceHelp::logic
+                                              : SydVocoderEditor::VoiceHelp::generic);
         addChildComponent (about);
         addChildComponent (diag);
         addChildComponent (noVoice);
@@ -484,7 +498,7 @@ public:
         updateNotice.setVersion (version);
         about.setUpdate (version);
     }
-    void setNoVoiceForLive (bool live) { noVoice.setForLive (live); }
+    void setNoVoiceHelp (SydVocoderEditor::VoiceHelp h) { noVoice.setHelp (h); }
 
     void openOverlay (bool showAbout)
     {
@@ -707,10 +721,16 @@ private:
     // plugin without any input bus enabled, closed as soon as an input carries the voice.
     // Closed by hand, it stays closed until a voice input has come and gone again. ABOUT
     // and DIAG take precedence, so DIAG can be used to check the routing.
+    // The Audio Unit always has both buses enabled, so there the test is the signal: the
+    // host has sent MIDI but no input has carried anything since the plugin was created.
+    // Once a voice has come in it never shows again, so pauses in the vocal do not bring
+    // it back.
     void updateNoVoice()
     {
         const auto& d = processor.diagnostics;
-        const bool missing = d.blocks.load() > 0 && d.voiceSource.load() < 0;
+        const bool missing = d.blocks.load() > 0
+                          && (processor.sumsInputs() ? d.midiEvents.load() > 0 && ! d.voiceSeen.load()
+                                                     : d.voiceSource.load() < 0);
         noVoiceTicks = missing ? noVoiceTicks + 1 : 0;
         if (! missing)
             noVoiceClosed = false;
@@ -742,7 +762,9 @@ private:
         }
         t << "Output: " << d.outputChannels.load() << " ch\n";
         const int src = d.voiceSource.load();
-        t << "Voice read from: " << (src == 1 ? "Sidechain" : src == 0 ? "Main input" : "nothing (no input bus enabled)") << "\n";
+        t << "Voice read from: "
+          << (src == 2 ? "Main input + Sidechain (Audio Unit)" : src == 1 ? "Sidechain" : src == 0 ? "Main input" : "nothing (no input bus enabled)")
+          << "\n";
         t << "Vocoder output: " << db (d.outputPeak.exchange (0.0f)) << "   Hardware: " << (d.micro.load() ? "Micro" : "Off")
           << "   Latency: " << d.latency.load() << " samples"
           << (d.rateSupported.load() ? "" : "   SAMPLE RATE NOT SUPPORTED") << "\n";
@@ -867,7 +889,7 @@ void SydVocoderEditor::closeOverlays() { panel->closeOverlays(); }
 
 bool SydVocoderEditor::isNoVoiceShown() const { return panel->isNoVoiceShown(); }
 
-void SydVocoderEditor::setNoVoiceForLive (bool live) { panel->setNoVoiceForLive (live); }
+void SydVocoderEditor::setNoVoiceHelp (VoiceHelp h) { panel->setNoVoiceHelp (h); }
 
 bool SydVocoderEditor::isUpdateShown() const { return panel->isUpdateShown(); }
 

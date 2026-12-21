@@ -154,8 +154,8 @@ To make a release:
 2. Tag and push:
 
    ```sh
-   git tag v1.1.2
-   git push origin v1.1.2
+   git tag v1.1.3
+   git push origin v1.1.3
    ```
 
 3. The workflow creates a GitHub release for the tag with the three packages attached.
